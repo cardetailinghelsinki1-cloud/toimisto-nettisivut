@@ -1,0 +1,50 @@
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, prefersReducedMotion } from "@/lib/motion";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const LenisContext = createContext<Lenis | null>(null);
+export const useLenis = () => useContext(LenisContext);
+
+/**
+ * Pehmeä skrollaus (Lenis), joka on synkronoitu GSAP:n ScrollTriggerin kanssa.
+ * Ei käytössä, jos käyttäjä on pyytänyt vähemmän liikettä.
+ */
+export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const [lenis, setLenis] = useState<Lenis | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const instance = new Lenis({
+      duration: motion.lenis.duration,
+      wheelMultiplier: motion.lenis.wheelMultiplier,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+    instance.on("scroll", ScrollTrigger.update);
+    const tick = (time: number) => instance.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Lenis luodaan vain selaimessa
+    setLenis(instance);
+    return () => {
+      gsap.ticker.remove(tick);
+      instance.destroy();
+      setLenis(null);
+    };
+  }, []);
+
+  // Sivunvaihdossa takaisin ylös
+  useEffect(() => {
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [pathname, lenis]);
+
+  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
+}
