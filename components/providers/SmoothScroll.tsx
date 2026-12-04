@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -40,7 +40,12 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     };
   }, []);
 
-  // Sivunvaihdossa takaisin ylös
+  // Sivunvaihdossa takaisin ylös ja merkintä sivunvaihtoanimaatiota varten
+  const initialPath = useRef(pathname);
+  useEffect(() => {
+    if (pathname !== initialPath.current) document.documentElement.dataset.navigated = "true";
+  }, [pathname]);
+
   useEffect(() => {
     lenis?.scrollTo(0, { immediate: true, force: true });
     requestAnimationFrame(() => ScrollTrigger.refresh());

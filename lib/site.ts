@@ -11,6 +11,7 @@ export const site = {
     "Northglass Digital suunnittelee ja rakentaa elokuvamaisia, nopeita ja hakukoneystävällisiä verkkosivuja suomalaisille yrityksille – avaimet käteen.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://toimisto-nettisivut.vercel.app",
   locale: "fi_FI",
+  copyrightYear: 2026,
   contact: {
     phone: "+358 44 2300456",
     phoneHref: "tel:+358442300456",

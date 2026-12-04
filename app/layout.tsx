@@ -4,6 +4,9 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Grain from "@/components/ui/Grain";
+import Cursor from "@/components/ui/Cursor";
+import Navbar from "@/components/layout/Navbar";
+import ContactFooter from "@/components/sections/ContactFooter";
 
 // Kaikki kolme fonttia sisältävät ääkköset latin-osajoukossa.
 const serif = Instrument_Serif({
@@ -55,9 +58,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Siirry sisältöön
         </a>
         <SmoothScroll>
+          <Navbar />
           <main id="sisalto">{children}</main>
+          <ContactFooter />
         </SmoothScroll>
         <Grain />
+        <Cursor />
       </body>
     </html>
   );
