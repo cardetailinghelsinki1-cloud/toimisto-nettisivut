@@ -8,14 +8,22 @@ export type Project = {
   name: string;
   industry: string;
   year: string;
+  /** Projektikortin iso kuva (2048 px) */
   image: string;
+  /** Tunnelin tekstuuri desktopille (1344 px) */
+  texture: string;
+  /** Tunnelin tekstuuri mobiilille (672 px) */
   imageSm: string;
   summary: string;
   tags: string[];
   concept: boolean;
 };
 
-const img = (n: string) => ({ image: `/media/projektit/${n}.webp`, imageSm: `/media/projektit/${n}-sm.webp` });
+const img = (n: string) => ({
+  image: `/media/projektit/${n}.webp`,
+  texture: `/media/projektit/${n}-tex.webp`,
+  imageSm: `/media/projektit/${n}-sm.webp`,
+});
 
 export const projects: Project[] = [
   {

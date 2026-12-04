@@ -120,7 +120,8 @@ export default function AnimatedText({
             col,
             { yPercent: 0 },
             {
-              yPercent: -100 * (d + 10),
+              // Sarake on 20 numeroa korkea → yksi numero = 5 % sarakkeesta
+              yPercent: -5 * (d + 10),
               duration: motion.duration.slow + i * 0.15,
               ease: motion.ease.out,
               delay,

@@ -1,6 +1,12 @@
 import HeroTunnel from "@/components/sections/HeroTunnel";
 import ParticleLogoSection from "@/components/sections/ParticleLogoSection";
+import ServicesGrid from "@/components/sections/ServicesGrid";
+import SelectedWorks from "@/components/sections/SelectedWorks";
+import Stats from "@/components/sections/Stats";
+import TestimonialsPreview from "@/components/sections/TestimonialsPreview";
 import { projects } from "@/lib/projects";
+import { services } from "@/lib/site";
+import { testimonials } from "@/lib/testimonials";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -25,6 +31,14 @@ const phrases = [
   },
 ];
 
+// Lupaukset, eivät keksittyjä tuloksia
+const stats = [
+  { value: 6, label: "Palvelua", note: "Brändistä kuvauksiin ja ylläpitoon – kaikki yhdeltä tekijältä." },
+  { value: 90, suffix: "+", label: "Lighthouse", note: "Tavoitteemme jokaisen sivuston suorituskyvylle." },
+  { value: 24, suffix: " h", label: "Vastausaika", note: "Vastaamme yhteydenottoihin arkipäivisin vuorokauden sisällä." },
+  { value: 0, label: "Valmispohjaa", note: "Jokainen sivusto suunnitellaan alusta asti juuri sinulle." },
+];
+
 export default function Home() {
   return (
     <>
@@ -37,12 +51,24 @@ export default function Home() {
         }
         intro="Suunnittelemme ja rakennamme premium-verkkosivut suomalaisille yrityksille – brändistä kuvauksiin, avaimet käteen."
         phrases={phrases}
-        images={{ high: projects.map((p) => p.image), low: projects.map((p) => p.imageSm) }}
+        images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       <ParticleLogoSection
         title="Lasinkirkasta suunnittelua pohjoisesta."
         text="Jokainen yksityiskohta on harkittu – typografiasta latausaikaan. Siksi sivumme näyttävät hyvältä ja toimivat vielä paremmin."
       />
+      <ServicesGrid
+        services={services}
+        title="Mitä teemme."
+        text="Kuusi palvelua, yksi tekijä. Valitse tarvitsemasi – tai anna meidän hoitaa kaikki avaimet käteen."
+        link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
+      />
+      <SelectedWorks
+        projects={projects}
+        text="Konsepteja eri toimialoille – näin ajattelemme. Oikeat asiakasreferenssit päivittyvät tähän pian."
+      />
+      <Stats stats={stats} />
+      <TestimonialsPreview testimonials={testimonials} />
     </>
   );
 }
