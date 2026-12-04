@@ -1,13 +1,48 @@
+import HeroTunnel from "@/components/sections/HeroTunnel";
+import ParticleLogoSection from "@/components/sections/ParticleLogoSection";
+import { projects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Premium-verkkosivut yrityksille",
+  description:
+    "Northglass Digital tekee elokuvamaisia, nopeita ja hakukoneystävällisiä verkkosivuja suomalaisille yrityksille – brändistä kuvauksiin, avaimet käteen.",
+  path: "/",
+});
+
+const phrases = [
+  {
+    title: "Ensivaikutelma ratkaisee.",
+    text: "Kävijä päättää sekunneissa, jääkö hän. Teemme sivuista elokuvamaisia, nopeita ja mieleenpainuvia.",
+  },
+  {
+    title: "Design, joka myy.",
+    text: "Kaunis ei riitä. Jokainen osio ohjaa kävijää kohti yhteydenottoa, tarjouspyyntöä tai ostosta.",
+  },
+  {
+    title: "Avaimet käteen.",
+    text: "Brändistä ja kuvauksista sivuihin ja hakunäkyvyyteen. Sinä keskityt liiketoimintaan – me hoidamme loput.",
+  },
+];
+
 export default function Home() {
   return (
-    <section className="container-x flex min-h-dvh flex-col justify-center gap-6">
-      <p className="label">01 — Northglass Digital</p>
-      <h1 className="display text-[clamp(3rem,11vw,10rem)]">
-        Sivut, jotka <em className="text-shine">jäävät mieleen.</em>
-      </h1>
-      <p className="max-w-xl text-lg text-muted">
-        Premium-verkkosivut suomalaisille yrityksille. Pohja on valmis – hero, tunneli ja osiot rakentuvat seuraavissa vaiheissa.
-      </p>
-    </section>
+    <>
+      <HeroTunnel
+        eyebrow="Northglass Digital — Web-toimisto, Helsinki"
+        title={
+          <>
+            Sivut, jotka <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
+          </>
+        }
+        intro="Suunnittelemme ja rakennamme premium-verkkosivut suomalaisille yrityksille – brändistä kuvauksiin, avaimet käteen."
+        phrases={phrases}
+        images={{ high: projects.map((p) => p.image), low: projects.map((p) => p.imageSm) }}
+      />
+      <ParticleLogoSection
+        title="Lasinkirkasta suunnittelua pohjoisesta."
+        text="Jokainen yksityiskohta on harkittu – typografiasta latausaikaan. Siksi sivumme näyttävät hyvältä ja toimivat vielä paremmin."
+      />
+    </>
   );
 }
