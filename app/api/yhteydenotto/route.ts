@@ -49,7 +49,7 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: process.env.CONTACT_FROM_EMAIL ?? "Northglass Digital <onboarding@resend.dev>",
+          from: process.env.CONTACT_FROM_EMAIL || "Northglass Digital <onboarding@resend.dev>",
           to: [to],
           reply_to: clean.email,
           subject: `Uusi yhteydenotto: ${clean.name}${clean.company ? ` (${clean.company})` : ""}`,

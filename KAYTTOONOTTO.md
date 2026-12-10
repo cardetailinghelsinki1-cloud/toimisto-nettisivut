@@ -61,11 +61,22 @@ Vercel → projekti *toimisto-nettisivut* → Settings → Environment Variables
 1. Luo lomake osoitteessa formspree.io ja kopioi sen osoite (`https://formspree.io/f/xxxx`).
 2. Lisää `CONTACT_FORM_ENDPOINT` = tuo osoite.
 
-**B) Resend** (viesti suoraan omaan postilaatikkoon)
-1. Luo tili resend.com:ssa ja API-avain.
-2. Lisää `RESEND_API_KEY` = avain ja `CONTACT_TO_EMAIL` = osoite, johon viestit tulevat.
-3. Valinnainen: `CONTACT_FROM_EMAIL` = lähettäjä omasta domainista (vaatii domainin
-   vahvistuksen Resendissä). Ilman sitä lähettäjänä on Resendin testiosoite.
+**B) Resend** (valittu – viesti suoraan omaan postilaatikkoon)
+1. Luo tili osoitteessa resend.com.
+2. Resend → API Keys → Create API Key (oikeus: *Sending access*). Kopioi avain talteen,
+   se näytetään vain kerran.
+3. Lisää Verceliin (Production):
+   - `RESEND_API_KEY` = avain (merkitse *Sensitive*)
+   - `CONTACT_TO_EMAIL` = osoite, johon viestit tulevat
+4. **Testitilan rajoitus:** ennen kuin oma domain on vahvistettu Resendissä, viestejä voi
+   lähettää vain siihen osoitteeseen, jolla Resend-tili luotiin. Laita siis
+   `CONTACT_TO_EMAIL`-arvoksi sama sähköposti kuin Resend-tilissä.
+5. Kun oma domain on käytössä: Resend → Domains → Add Domain, lisää Resendin näyttämät
+   DNS-tietueet (SPF, DKIM) domainin hallintaan ja odota vahvistusta. Lisää sitten
+   `CONTACT_FROM_EMAIL` = esim. `Northglass Digital <lomake@northglass.fi>`.
+   Ilman sitä lähettäjänä on Resendin testiosoite `onboarding@resend.dev`.
+
+Viestin "Vastaa"-painike vastaa suoraan lomakkeen täyttäjälle (reply-to).
 
 Tallenna ja tee uusi julkaisu (Deployments → … → Redeploy), jotta muuttujat tulevat voimaan.
 
