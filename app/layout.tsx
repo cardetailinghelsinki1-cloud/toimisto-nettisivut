@@ -7,24 +7,28 @@ import Grain from "@/components/ui/Grain";
 import Cursor from "@/components/ui/Cursor";
 import Navbar from "@/components/layout/Navbar";
 import ContactFooter from "@/components/sections/ContactFooter";
+import JsonLd from "@/components/ui/JsonLd";
+import { services } from "@/lib/site";
 
-// Kaikki kolme fonttia sisältävät ääkköset latin-osajoukossa.
+// Ääkköset kuuluvat latin-osajoukkoon: esiladataan vain se (latin-ext ladataan tarvittaessa).
+// Mono-fonttia käytetään vain pienissä otsakkeissa, joten sitä ei esiladata.
 const serif = Instrument_Serif({
   variable: "--font-instrument-serif",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });
 const sans = Inter_Tight({
   variable: "--font-inter-tight",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   display: "swap",
 });
 const mono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -62,6 +66,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="sisalto">{children}</main>
           <ContactFooter />
         </SmoothScroll>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "@id": `${site.url}/#yritys`,
+            name: site.name,
+            description: site.description,
+            url: site.url,
+            image: `${site.url}/opengraph-image`,
+            telephone: site.contact.phone,
+            email: site.contact.email,
+            taxID: site.contact.businessId,
+            address: { "@type": "PostalAddress", addressLocality: "Helsinki", addressCountry: "FI" },
+            areaServed: ["Helsinki", "Espoo", "Vantaa", "Suomi"],
+            knowsLanguage: "fi",
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Palvelut",
+              itemListElement: services.map((s) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: s.title, description: s.short, url: `${site.url}/palvelut#${s.slug}` },
+              })),
+            },
+          }}
+        />
         <Grain />
         <Cursor />
       </body>

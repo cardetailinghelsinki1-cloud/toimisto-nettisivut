@@ -45,99 +45,127 @@ export default function AnimatedText({
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
-    () => {
+    (_ctx, contextSafe) => {
       const el = ref.current;
-      if (!el || trigger === "manual") return;
-      const st =
-        trigger === "scroll" ? { trigger: el, start: motion.start, once: true } : undefined;
+      if (!el || trigger === "manual" || !contextSafe) return;
+      const run = contextSafe(() => {
+        // Vähennetty liike: pelkkä häivytys
+        if (prefersReducedMotion()) {
+          gsap.set(el, { visibility: "visible" });
+          gsap.from(el, { opacity: 0, duration: 0.6, delay });
+          return;
+        }
 
-      // Vähennetty liike: pelkkä häivytys
-      if (prefersReducedMotion()) {
-        gsap.from(el, { opacity: 0, duration: 0.6, delay, scrollTrigger: st });
-        return;
-      }
+        if (variant === "mask") {
+          gsap.set(el, { visibility: "visible" });
+          SplitText.create(el, {
+            type: "lines",
+            // Rivit ja sanat pysyvät ehjinä, joten ruudunlukija lukee tekstin sellaisenaan
+            aria: "none",
+            mask: "lines",
+            linesClass: "split-line",
+            autoSplit: true,
+            onSplit: (self) =>
+              gsap.from(self.lines, {
+                yPercent: 115,
+                duration: motion.duration.slow,
+                ease: motion.ease.out,
+                stagger: motion.stagger.line,
+                delay,
+              }),
+          });
+        }
 
-      if (variant === "mask") {
-        gsap.set(el, { visibility: "visible" });
-        SplitText.create(el, {
-          type: "lines",
-          mask: "lines",
-          linesClass: "split-line",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.lines, {
-              yPercent: 115,
-              duration: motion.duration.slow,
-              ease: motion.ease.out,
-              stagger: motion.stagger.line,
-              delay,
-              scrollTrigger: st,
-            }),
-        });
-      }
+        if (variant === "blur") {
+          gsap.set(el, { visibility: "visible" });
+          SplitText.create(el, {
+            type: "words",
+            aria: "none",
+            autoSplit: true,
+            onSplit: (self) =>
+              gsap.from(self.words, {
+                opacity: 0,
+                filter: "blur(10px)",
+                y: 8,
+                duration: motion.duration.base,
+                ease: motion.ease.soft,
+                stagger: motion.stagger.word,
+                delay,
+              }),
+          });
+        }
 
-      if (variant === "blur") {
-        gsap.set(el, { visibility: "visible" });
-        SplitText.create(el, {
-          type: "words",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.words, {
-              opacity: 0,
-              filter: "blur(10px)",
-              y: 8,
-              duration: motion.duration.base,
-              ease: motion.ease.soft,
-              stagger: motion.stagger.word,
-              delay,
-              scrollTrigger: st,
-            }),
-        });
-      }
+        if (variant === "shine") {
+          gsap.set(el, { visibility: "visible" });
+          gsap
+            .timeline({ delay })
+            .fromTo(
+              el,
+              { clipPath: "inset(0 100% 0 0)" },
+              {
+                clipPath: "inset(0 0% 0 0)",
+                duration: motion.duration.shine,
+                ease: motion.ease.inOut,
+              },
+            )
+            .fromTo(
+              el,
+              { backgroundPosition: "100% 50%" },
+              {
+                backgroundPosition: "0% 50%",
+                duration: motion.duration.shine * 1.4,
+                ease: motion.ease.soft,
+              },
+              0,
+            );
+        }
 
-      if (variant === "shine") {
-        gsap.set(el, { visibility: "visible" });
-        gsap
-          .timeline({ delay, scrollTrigger: st })
-          .fromTo(
-            el,
-            { clipPath: "inset(0 100% 0 0)" },
-            { clipPath: "inset(0 0% 0 0)", duration: motion.duration.shine, ease: motion.ease.inOut },
-          )
-          .fromTo(
-            el,
-            { backgroundPosition: "100% 50%" },
-            { backgroundPosition: "0% 50%", duration: motion.duration.shine * 1.4, ease: motion.ease.soft },
-            0,
-          );
-      }
+        if (variant === "counter") {
+          const cols = el.querySelectorAll<HTMLElement>("[data-digit]");
+          cols.forEach((col, i) => {
+            const d = Number(col.dataset.digit);
+            gsap.fromTo(
+              col,
+              { yPercent: 0 },
+              {
+                // Sarake on 20 numeroa korkea → yksi numero = 5 % sarakkeesta
+                yPercent: -5 * (d + 10),
+                duration: motion.duration.slow + i * 0.15,
+                ease: motion.ease.out,
+                delay,
+              },
+            );
+          });
+        }
+      });
 
-      if (variant === "counter") {
-        const cols = el.querySelectorAll<HTMLElement>("[data-digit]");
-        cols.forEach((col, i) => {
-          const d = Number(col.dataset.digit);
-          gsap.fromTo(
-            col,
-            { yPercent: 0 },
-            {
-              // Sarake on 20 numeroa korkea → yksi numero = 5 % sarakkeesta
-              yPercent: -5 * (d + 10),
-              duration: motion.duration.slow + i * 0.15,
-              ease: motion.ease.out,
-              delay,
-              scrollTrigger: st,
-            },
-          );
-        });
-      }
+      if (trigger === "load") return run();
+
+      // "scroll": teksti pilkotaan ja animoidaan vasta, kun se on tulossa näkyviin
+      // (vastaa ScrollTriggerin "top 85%"). Näin sivun käynnistys ei pakota satoja
+      // asettelulaskentoja kerralla, mikä pitää mobiilin pääsäikeen vapaana.
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+          io.disconnect();
+          run();
+        },
+        { rootMargin: "0px 0px -15% 0px" },
+      );
+      io.observe(el);
+      return () => io.disconnect();
     },
-    { scope: ref, dependencies: [variant, value] },
+    { scope: ref, dependencies: [variant, value, trigger, delay] },
   );
 
   if (variant === "counter") {
     const digits = String(value).split("");
     return (
-      <Tag ref={ref} id={id} className={`inline-flex tabular-nums ${className}`}>
+      <Tag
+        ref={ref}
+        id={id}
+        className={`inline-flex tabular-nums ${className}`}
+      >
         <span className="sr-only">
           {value}
           {suffix}
@@ -145,7 +173,10 @@ export default function AnimatedText({
         <span aria-hidden className="inline-flex overflow-hidden leading-none">
           {digits.map((ch, i) =>
             /\d/.test(ch) ? (
-              <span key={i} className="relative inline-block h-[1em] overflow-hidden">
+              <span
+                key={i}
+                className="relative inline-block h-[1em] overflow-hidden"
+              >
                 <span data-digit={ch} className="flex flex-col">
                   {/* Kaksi kierrosta numeroita, jotta rulla pyörähtää kunnolla */}
                   {Array.from({ length: 20 }, (_, n) => (

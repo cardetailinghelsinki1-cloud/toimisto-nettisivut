@@ -113,7 +113,7 @@ export default function ServicesGrid({
 }: Props) {
   const root = useRef<HTMLElement>(null);
   const { tier, reduced, webgl } = useDeviceTier();
-  const idle = useIdleMount();
+  const idle = useIdleMount(200, tier !== "high");
   const show3d = Boolean(webgl && tier && idle);
 
   useGSAP(

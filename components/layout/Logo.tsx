@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
 
 /** Tunnusmerkki: pohjoiseen osoittava, fasetoitu lasisärö. */
 export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
@@ -20,12 +19,15 @@ export default function Logo({ onClick }: { onClick?: () => void }) {
       href="/"
       onClick={onClick}
       className="group inline-flex items-center gap-3"
-      aria-label={`${site.name} – etusivu`}
     >
       <LogoMark className="h-7 w-7 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:rotate-90" />
       <span className="flex items-baseline gap-2">
         <span className="font-serif text-[1.6rem] leading-none tracking-tight">Northglass</span>
-        <span className="font-mono text-[0.6rem] tracking-[0.3em] text-muted">DIGITAL</span>
+        <span className="font-mono text-[0.6rem] tracking-[0.3em] text-muted">
+          {" "}
+          DIGITAL
+        </span>
+        <span className="sr-only"> – etusivu</span>
       </span>
     </Link>
   );

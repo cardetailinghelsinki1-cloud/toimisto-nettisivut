@@ -30,22 +30,40 @@ export function useDeviceTier() {
   return { tier, reduced, webgl };
 }
 
-/** Odottaa, että selain on ensin piirtänyt sivun, ja kutsuu sitten vapaa-ajalla. */
-export function useIdleMount(delay = 200) {
+const INPUT_EVENTS = ["pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+
+/**
+ * Odottaa, että selain on ensin piirtänyt sivun, ja kutsuu sitten vapaa-ajalla.
+ * `waitForInput`: kevyillä laitteilla raskas 3D ladataan vasta ensimmäisestä
+ * vuorovaikutuksesta (vieritys, kosketus, näppäin), jotta sivu on heti käytettävä.
+ */
+export function useIdleMount(delay = 200, waitForInput = false) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let id: number | undefined;
-    const go = () => {
+    const schedule = () => {
       const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
       if (w.requestIdleCallback) id = w.requestIdleCallback(() => setReady(true), { timeout: 1500 });
       else id = window.setTimeout(() => setReady(true), delay);
+    };
+    const onInput = () => {
+      INPUT_EVENTS.forEach((e) => window.removeEventListener(e, onInput));
+      schedule();
+    };
+    const go = () => {
+      if (!waitForInput) return schedule();
+      INPUT_EVENTS.forEach((e) => window.addEventListener(e, onInput, { passive: true, once: true }));
     };
     if (document.readyState === "complete") go();
     else window.addEventListener("load", go, { once: true });
     return () => {
       window.removeEventListener("load", go);
-      if (id) window.clearTimeout(id);
+      INPUT_EVENTS.forEach((e) => window.removeEventListener(e, onInput));
+      if (id === undefined) return;
+      const w = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (w.cancelIdleCallback) w.cancelIdleCallback(id);
+      window.clearTimeout(id);
     };
-  }, [delay]);
+  }, [delay, waitForInput]);
   return ready;
 }

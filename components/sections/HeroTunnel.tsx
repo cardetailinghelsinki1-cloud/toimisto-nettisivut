@@ -40,7 +40,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
   const section = useRef<HTMLElement>(null);
   const state = useRef<TunnelState>({ progress: 0, px: 0, py: 0 });
   const { tier, reduced, webgl } = useDeviceTier();
-  const idle = useIdleMount();
+  const idle = useIdleMount(200, tier !== "high");
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
   const [index, setIndex] = useState(-1);
@@ -119,7 +119,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
           let words: HTMLElement[] = [];
           if (text) {
             if (!splits.current.has(text)) {
-              splits.current.set(text, SplitText.create(text, { type: "words" }).words as HTMLElement[]);
+              splits.current.set(text, SplitText.create(text, { type: "words", aria: "none" }).words as HTMLElement[]);
             }
             words = splits.current.get(text)!;
           }

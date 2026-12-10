@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function Stars({ rating }: { rating: number }) {
   return (
-    <p className="flex gap-1 text-fg" aria-label={`${rating} / 5 tähteä`}>
+    <p role="img" className="flex gap-1 text-fg" aria-label={`${rating} / 5 tähteä`}>
       {Array.from({ length: 5 }, (_, i) => (
         <svg key={i} viewBox="0 0 20 20" className={`h-3.5 w-3.5 ${i < rating ? "fill-current" : "fill-white/15"}`} aria-hidden>
           <path d="m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7L10 1.5Z" />
