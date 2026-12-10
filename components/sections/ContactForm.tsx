@@ -1,0 +1,219 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
+import { site } from "@/lib/site";
+import { prefersReducedMotion } from "@/lib/motion";
+
+type Status = "idle" | "sending" | "sent" | "not_configured" | "error";
+
+const empty: ContactData = { name: "", email: "", phone: "", company: "", budget: "", message: "", website: "" };
+
+const fields: { key: keyof ContactData; label: string; type?: string; required?: boolean; autoComplete?: string; placeholder?: string }[] = [
+  { key: "name", label: "Nimi", required: true, autoComplete: "name", placeholder: "Etunimi Sukunimi" },
+  { key: "email", label: "Sähköposti", type: "email", required: true, autoComplete: "email", placeholder: "nimi@yritys.fi" },
+  { key: "phone", label: "Puhelin", type: "tel", autoComplete: "tel", placeholder: "+358 40 123 4567" },
+  { key: "company", label: "Yritys", autoComplete: "organization", placeholder: "Yritys Oy" },
+];
+
+/** Yhteydenottolomake: selkeä validointi suomeksi, saavutettavat virheilmoitukset ja onnistumisviesti. */
+export default function ContactForm() {
+  const [data, setData] = useState<ContactData>(empty);
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<keyof ContactData, boolean>>>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+
+  // Paketti esivalitaan, jos tultiin Palvelut-sivun painikkeesta (?paketti=growth)
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("paketti");
+    const match = p && budgets.find((b) => b.toLowerCase().startsWith(p.toLowerCase()));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- luetaan URL vain selaimessa
+    if (match) setData((d) => ({ ...d, budget: match }));
+  }, []);
+
+  useEffect(() => {
+    if (status === "sent" && doneRef.current) {
+      doneRef.current.focus();
+      if (!prefersReducedMotion()) gsap.from(doneRef.current.children, { opacity: 0, y: 30, stagger: 0.08, duration: 0.9, ease: "expo.out" });
+    }
+  }, [status]);
+
+  const update = (k: keyof ContactData, v: string) => {
+    const next = { ...data, [k]: v };
+    setData(next);
+    if (touched[k]) setErrors(validateContact(next));
+  };
+  const blur = (k: keyof ContactData) => {
+    setTouched((t) => ({ ...t, [k]: true }));
+    setErrors(validateContact(data));
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const errs = validateContact(data);
+    setErrors(errs);
+    setTouched({ name: true, email: true, phone: true, company: true, budget: true, message: true });
+    if (Object.keys(errs).length) {
+      const first = Object.keys(errs)[0];
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setStatus("sending");
+    try {
+      const r = await fetch("/api/yhteydenotto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (r.ok) setStatus("sent");
+      else if (r.status === 503) setStatus("not_configured");
+      else if (r.status === 400) {
+        const j = await r.json().catch(() => ({}));
+        if (j.errors) setErrors(j.errors);
+        setStatus("idle");
+      } else setStatus("error");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(`Yhteydenotto: ${data.name}`)}&body=${encodeURIComponent(formatContact(data))}`;
+
+  if (status === "sent") {
+    return (
+      <div ref={doneRef} tabIndex={-1} role="status" className="rounded-[1.75rem] border border-line-strong bg-ink-2 p-10 outline-none md:p-14">
+        <p className="label">Viesti lähetetty</p>
+        <p className="display mt-6 text-[clamp(2.6rem,5vw,4.4rem)]">Kiitos, {data.name.split(" ")[0]}!</p>
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+          Saimme viestisi ja palaamme asiaan yhden arkipäivän sisällä osoitteeseen {data.email}. Kiireellisissä asioissa soita: {site.contact.phone}.
+        </p>
+        <button type="button" onClick={() => { setData(empty); setTouched({}); setStatus("idle"); }} className="mt-10 border-b border-line-strong pb-1 text-sm hover:border-fg">
+          Lähetä uusi viesti
+        </button>
+      </div>
+    );
+  }
+
+  const fieldCls = (k: keyof ContactData) =>
+    `peer w-full border-b bg-transparent pb-3 pt-2 text-lg outline-none transition-colors placeholder:text-dim/70 focus:border-fg focus-visible:outline-none focus-visible:border-fg ${
+      errors[k] && touched[k] ? "border-[#ff8a80]" : "border-line-strong"
+    }`;
+
+  const err = (k: keyof ContactData) =>
+    errors[k] && touched[k] ? (
+      <p id={`${k}-virhe`} className="mt-2 text-sm text-[#ff8a80]">
+        {errors[k]}
+      </p>
+    ) : null;
+
+  return (
+    <form ref={formRef} onSubmit={submit} noValidate aria-describedby="lomake-ohje" className="grid gap-9">
+      <p id="lomake-ohje" className="text-sm text-dim">
+        Pakolliset kentät on merkitty tähdellä (*).
+      </p>
+      <div className="grid gap-9 md:grid-cols-2">
+        {fields.map((f) => (
+          <div key={f.key}>
+            <label htmlFor={f.key} className="label block">
+              {f.label} {f.required && <span aria-hidden>*</span>}
+            </label>
+            <input
+              id={f.key}
+              name={f.key}
+              type={f.type ?? "text"}
+              autoComplete={f.autoComplete}
+              placeholder={f.placeholder}
+              required={f.required}
+              aria-required={f.required}
+              aria-invalid={Boolean(errors[f.key] && touched[f.key])}
+              aria-describedby={errors[f.key] && touched[f.key] ? `${f.key}-virhe` : undefined}
+              value={data[f.key] ?? ""}
+              onChange={(e) => update(f.key, e.target.value)}
+              onBlur={() => blur(f.key)}
+              className={fieldCls(f.key)}
+            />
+            {err(f.key)}
+          </div>
+        ))}
+      </div>
+
+      <fieldset>
+        <legend className="label">
+          Budjetti <span aria-hidden>*</span>
+        </legend>
+        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-required aria-describedby={errors.budget && touched.budget ? "budget-virhe" : undefined}>
+          {budgets.map((b) => (
+            <label key={b} className="cursor-pointer">
+              <input
+                type="radio"
+                name="budget"
+                value={b}
+                checked={data.budget === b}
+                onChange={() => { update("budget", b); setTouched((t) => ({ ...t, budget: true })); }}
+                className="peer sr-only"
+              />
+              <span className="inline-block rounded-full border border-line-strong px-4 py-2.5 text-sm text-muted transition-colors peer-checked:border-fg peer-checked:bg-fg peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:text-fg">
+                {b}
+              </span>
+            </label>
+          ))}
+        </div>
+        {err("budget")}
+      </fieldset>
+
+      <div>
+        <label htmlFor="message" className="label block">
+          Viesti <span aria-hidden>*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows={5}
+          required
+          aria-required
+          aria-invalid={Boolean(errors.message && touched.message)}
+          aria-describedby={errors.message && touched.message ? "message-virhe" : undefined}
+          placeholder="Kerro lyhyesti yrityksestäsi ja siitä, mitä tarvitset."
+          value={data.message}
+          onChange={(e) => update("message", e.target.value)}
+          onBlur={() => blur("message")}
+          className={`${fieldCls("message")} resize-y`}
+        />
+        {err("message")}
+      </div>
+
+      {/* Roskapostiansa – piilossa ihmisiltä */}
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Älä täytä tätä kenttää</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" value={data.website} onChange={(e) => update("website", e.target.value)} />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-6">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex items-center gap-3 rounded-full bg-fg px-8 py-4 font-medium text-ink shadow-[0_0_40px_-12px_rgba(255,255,255,0.45)] transition-colors hover:bg-white disabled:opacity-60"
+        >
+          {status === "sending" ? "Lähetetään…" : "Lähetä viesti"} <span aria-hidden>→</span>
+        </button>
+        <p className="max-w-sm text-sm text-dim">
+          Käytämme tietojasi vain yhteydenottoosi vastaamiseen. [TÄYDENNÄ: linkki tietosuojaselosteeseen]
+        </p>
+      </div>
+
+      <div aria-live="assertive">
+        {status === "not_configured" && (
+          <p className="rounded-2xl border border-line-strong p-5 text-sm leading-relaxed">
+            Lomakkeen lähetys ei ole vielä käytössä. Viestisi ei lähtenyt – voit lähettää sen sähköpostilla:{" "}
+            <a href={mailto} className="underline underline-offset-4">avaa valmis sähköpostiviesti</a> tai soita {site.contact.phone}.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="rounded-2xl border border-[#ff8a80]/50 p-5 text-sm leading-relaxed text-[#ffb4ab]">
+            Lähetys epäonnistui. Yritä hetken päästä uudelleen tai{" "}
+            <a href={mailto} className="underline underline-offset-4">lähetä viesti sähköpostilla</a>.
+          </p>
+        )}
+      </div>
+    </form>
+  );
+}

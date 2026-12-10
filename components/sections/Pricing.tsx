@@ -1,0 +1,120 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { packages } from "@/lib/site";
+import { motion, prefersReducedMotion } from "@/lib/motion";
+import SectionHeader from "@/components/ui/SectionHeader";
+import MagneticButton from "@/components/ui/MagneticButton";
+
+gsap.registerPlugin(useGSAP);
+
+const eur = (n: number) => new Intl.NumberFormat("fi-FI").format(n);
+
+type Props = { index?: string };
+
+/** Paketit Base / Growth / Maximum, kytkin kuukausimaksun ja kertamaksun välillä. */
+export default function Pricing({ index = "03" }: Props) {
+  const [mode, setMode] = useState<"monthly" | "once">("monthly");
+  const root = useRef<HTMLElement>(null);
+  const id = useId();
+
+  // Hinnat vaihtuvat pienellä rullauksella
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      gsap.fromTo("[data-price]", { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: motion.ease.out, stagger: 0.06 });
+    },
+    { scope: root, dependencies: [mode] },
+  );
+
+  return (
+    <section ref={root} aria-labelledby="paketit-otsikko" className="section-y border-t border-line">
+      <div className="container-x">
+        <SectionHeader
+          index={index}
+          label="Paketit"
+          title="Valitse sopiva paketti."
+          text="Kaikissa paketeissa voit valita kuukausimaksun tai kertamaksun. Sisällöt ovat suuntaa antavia – räätälöimme aina tarpeen mukaan."
+          id="paketit-otsikko"
+        />
+
+        {/* Kytkin */}
+        <div role="radiogroup" aria-label="Maksutapa" className="mt-12 inline-flex rounded-full border border-line-strong p-1">
+          {(
+            [
+              ["monthly", "Kuukausimaksu"],
+              ["once", "Kertamaksu"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="radio"
+              aria-checked={mode === value}
+              onClick={() => setMode(value)}
+              className={`relative rounded-full px-5 py-2.5 text-sm transition-colors duration-300 ${
+                mode === value ? "bg-fg text-ink" : "text-muted hover:text-fg"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p id={`${id}-note`} className="mt-4 text-sm text-dim">
+          {mode === "monthly"
+            ? "Kuukausimaksu sisältää ylläpidon, päivitykset ja tuen. Hinnat alv 0 %. [TÄYDENNÄ: sopimuskausi]"
+            : "Kertamaksulla sivusto on kokonaan sinun. Ylläpito erikseen sovittaessa. Hinnat alv 0 %."}
+        </p>
+
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          {packages.map((pkg) => {
+            const hl = "highlighted" in pkg && pkg.highlighted;
+            return (
+              <article
+                key={pkg.name}
+                aria-labelledby={`${id}-${pkg.name}`}
+                className={`relative flex flex-col rounded-[1.75rem] border p-8 md:p-10 ${
+                  hl ? "border-fg/40 bg-ink-3 shadow-[0_0_80px_-30px_rgba(255,255,255,0.35)]" : "border-line bg-ink-2"
+                }`}
+              >
+                {hl && (
+                  <span className="absolute right-6 top-6 rounded-full bg-fg px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ink">
+                    Suosituin
+                  </span>
+                )}
+                <h3 id={`${id}-${pkg.name}`} className="display text-5xl">
+                  {pkg.name}
+                </h3>
+                <p className="mt-3 min-h-[3em] text-muted">{pkg.summary}</p>
+                <div className="mt-8 overflow-hidden border-y border-line py-6" aria-live="polite">
+                  <p data-price className="flex items-baseline gap-2">
+                    <span className="font-serif text-6xl tabular-nums">{eur(mode === "monthly" ? pkg.monthly : pkg.once)} €</span>
+                    <span className="text-sm text-muted">{mode === "monthly" ? "/ kk" : "kertamaksu"}</span>
+                  </p>
+                </div>
+                <ul className="mt-8 grid gap-3" aria-label={`${pkg.name} sisältää`}>
+                  {pkg.features.map((f) => (
+                    <li key={f} className="flex gap-3">
+                      <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-fg" aria-hidden>
+                        <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                      </svg>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-dim">[ESIMERKKI] Sisältö luonnos</p>
+                <div className="mt-auto pt-10">
+                  <MagneticButton href={`/yhteystiedot?paketti=${pkg.name.toLowerCase()}`} variant={hl ? "solid" : "outline"} className="w-full">
+                    Valitse {pkg.name} <span aria-hidden>→</span>
+                  </MagneticButton>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

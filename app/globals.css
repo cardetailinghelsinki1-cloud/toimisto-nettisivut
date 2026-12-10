@@ -234,3 +234,28 @@ html:not([data-navigated]) .page-enter {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
 }
+
+/* Alasivujen heron hienovarainen pystyviivoitus */
+.hero-lines {
+  background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
+  background-size: calc((100% - 2 * var(--gutter)) / 6) 100%;
+  background-position: var(--gutter) 0;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Aikajanan aktiivinen vaihe */
+.process-step.is-active .process-dot,
+.process-step.is-done .process-dot {
+  background: var(--color-fg);
+  color: var(--color-ink);
+  border-color: var(--color-fg);
+  box-shadow: 0 0 30px -4px rgb(255 255 255 / 0.5);
+}
+
+/* Juokseva logonauha */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}

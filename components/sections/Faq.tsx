@@ -1,0 +1,81 @@
+"use client";
+
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { prefersReducedMotion } from "@/lib/motion";
+
+export type FaqItem = { q: string; a: string };
+
+type Props = { items: FaqItem[]; index?: string; title?: string };
+
+function Item({ item, i }: { item: FaqItem; i: number }) {
+  const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const id = `ukk-${i}`;
+
+  const toggle = () => {
+    const el = panel.current;
+    if (!el) return;
+    const next = !open;
+    setOpen(next);
+    const d = prefersReducedMotion() ? 0 : 0.6;
+    if (next) {
+      gsap.fromTo(el, { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: d, ease: "expo.out" });
+    } else {
+      gsap.to(el, { height: 0, opacity: 0, duration: d * 0.7, ease: "power3.inOut" });
+    }
+  };
+
+  return (
+    <li className="border-b border-line">
+      <h3>
+        <button
+          type="button"
+          id={`${id}-btn`}
+          aria-expanded={open}
+          aria-controls={`${id}-panel`}
+          onClick={toggle}
+          className="group flex w-full items-center justify-between gap-6 py-7 text-left"
+        >
+          <span className="flex items-baseline gap-5">
+            <span className="font-mono text-[0.68rem] tracking-[0.16em] text-dim">{String(i + 1).padStart(2, "0")}</span>
+            <span className="text-[clamp(1.15rem,2vw,1.5rem)] transition-colors group-hover:text-silver">{item.q}</span>
+          </span>
+          <span aria-hidden className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong transition-colors group-hover:border-fg">
+            <span className="absolute h-px w-3.5 bg-fg" />
+            <span className={`absolute h-px w-3.5 bg-fg transition-transform duration-500 ${open ? "rotate-0" : "rotate-90"}`} />
+          </span>
+        </button>
+      </h3>
+      <div
+        ref={panel}
+        id={`${id}-panel`}
+        role="region"
+        aria-labelledby={`${id}-btn`}
+        inert={!open}
+        className="h-0 overflow-hidden opacity-0"
+      >
+        <p className="max-w-3xl pb-8 pl-[2.6rem] leading-relaxed text-muted">{item.a}</p>
+      </div>
+    </li>
+  );
+}
+
+/** UKK haitarina. Vastaukset ovat HTML:ssä (hakukoneet ja tekoälyhaut näkevät ne). */
+export default function Faq({ items, index = "05", title = "Usein kysyttyä." }: Props) {
+  return (
+    <section aria-labelledby="ukk-otsikko" className="section-y border-t border-line">
+      <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeader index={index} label="UKK" title={title} id="ukk-otsikko" />
+        </div>
+        <ul className="border-t border-line">
+          {items.map((item, i) => (
+            <Item key={item.q} item={item} i={i} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
