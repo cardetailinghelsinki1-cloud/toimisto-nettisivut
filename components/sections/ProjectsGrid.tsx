@@ -74,7 +74,7 @@ export default function ProjectsGrid({ projects, index = "02" }: Props) {
                     className="object-cover object-top grayscale-[35%] transition-[transform,filter] duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:grayscale-0"
                   />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
-                  <p className="absolute bottom-5 left-5 right-5 translate-y-3 text-sm text-white/90 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  <p className="absolute bottom-5 left-5 right-5 translate-y-3 text-sm text-white/90 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
                     {p.summary}
                   </p>
                   {p.concept && (
