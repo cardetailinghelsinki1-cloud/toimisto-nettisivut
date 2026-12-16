@@ -50,7 +50,7 @@ function ServiceCard({
       onPointerLeave={() => (hovered.current = false)}
       onFocus={() => (hovered.current = true)}
       onBlur={() => (hovered.current = false)}
-      className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 p-7 transition-[border-color,background-color] duration-500 hover:border-line-strong hover:bg-ink-3 md:p-9"
+      className="card-lift group flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 p-7 hover:border-line-strong hover:bg-ink-3 md:p-9"
     >
       {/* Kiilto reunalla hoverissa */}
       <div

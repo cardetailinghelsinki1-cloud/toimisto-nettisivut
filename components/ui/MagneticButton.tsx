@@ -68,7 +68,7 @@ export default function MagneticButton({
   const external = /^(tel:|mailto:|https?:)/.test(href);
 
   return (
-    <span ref={wrap} className={`${className.includes("w-full") ? "block" : "inline-block"} will-change-transform`} data-cursor="magnetic">
+    <span ref={wrap} className={`${className.includes("w-full") ? "block" : "inline-block"} will-change-transform`}>
       {external ? (
         <a href={href} className={cls} onClick={onClick} aria-label={ariaLabel}>{content}</a>
       ) : (

@@ -37,7 +37,7 @@ export default function Team({ team, index = "03" }: Props) {
         <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((m) => (
             <li key={m.role} data-member className="group">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-line bg-ink-2">
+              <div className="card-lift aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-line bg-ink-2">
                 {m.image ? (
                   <Image
                     src={m.image}

@@ -157,33 +157,24 @@ html.lenis body {
   }
 }
 
-/* ---------- Mukautettu kursori ---------- */
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button,
-html.has-cursor [data-cursor] {
-  cursor: none;
+/* ---------- Korttien nosto hiiren alla ---------- */
+/* Käyttää erillistä scale-ominaisuutta, joten se ei riitele GSAP:n transform-animaatioiden kanssa.
+   !important tarvitaan, koska GSAP kirjoittaa animoimilleen elementeille inline-tyylin `scale: none`. */
+.card-lift {
+  position: relative;
+  transition-property: scale, border-color, background-color;
+  transition-duration: 0.5s;
+  transition-timing-function: var(--ease-out-expo);
 }
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  mix-blend-mode: difference;
-  transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo),
-    background-color 0.35s, border-color 0.35s;
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    scale: 1.03 !important;
+    z-index: 10;
+  }
 }
-.cursor-ring[data-state="hover"] {
-  width: 72px;
-  height: 72px;
-  background: rgb(255 255 255 / 0.95);
-  border-color: transparent;
-}
-.cursor-ring[data-state="text"] {
-  width: 4px;
-  height: 28px;
-  border-radius: 2px;
-  background: white;
+.card-lift:has(:focus-visible) {
+  scale: 1.03 !important;
+  z-index: 10;
 }
 
 /* ---------- Sivunvaihto ---------- */

@@ -75,7 +75,7 @@ export default function Pricing({ index = "03" }: Props) {
               <article
                 key={pkg.name}
                 aria-labelledby={`${id}-${pkg.name}`}
-                className={`relative flex flex-col rounded-[1.75rem] border p-8 md:p-10 ${
+                className={`card-lift flex flex-col rounded-[1.75rem] border p-8 md:p-10 ${
                   hl ? "border-fg/40 bg-ink-3 shadow-[0_0_80px_-30px_rgba(255,255,255,0.35)]" : "border-line bg-ink-2"
                 }`}
               >

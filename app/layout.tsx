@@ -4,7 +4,6 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Grain from "@/components/ui/Grain";
-import Cursor from "@/components/ui/Cursor";
 import Navbar from "@/components/layout/Navbar";
 import ContactFooter from "@/components/sections/ContactFooter";
 import JsonLd from "@/components/ui/JsonLd";
@@ -92,7 +91,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <Grain />
-        <Cursor />
       </body>
     </html>
   );
