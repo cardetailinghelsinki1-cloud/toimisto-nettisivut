@@ -150,7 +150,7 @@ export const packages = [
     ],
   },
   {
-    name: "Growth",
+    name: "Peak",
     monthly: 249,
     once: 2779,
     highlighted: true,

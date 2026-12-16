@@ -14,7 +14,7 @@ const eur = (n: number) => new Intl.NumberFormat("fi-FI").format(n);
 
 type Props = { index?: string };
 
-/** Paketit Base / Growth / Maximum, kytkin kuukausimaksun ja kertamaksun välillä. */
+/** Paketit Base / Peak / Maximum, kytkin kuukausimaksun ja kertamaksun välillä. */
 export default function Pricing({ index = "03" }: Props) {
   const [mode, setMode] = useState<"monthly" | "once">("monthly");
   const root = useRef<HTMLElement>(null);

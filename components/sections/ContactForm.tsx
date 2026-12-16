@@ -26,7 +26,7 @@ export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
-  // Paketti esivalitaan, jos tultiin Palvelut-sivun painikkeesta (?paketti=growth)
+  // Paketti esivalitaan, jos tultiin Palvelut-sivun painikkeesta (?paketti=peak)
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("paketti");
     const match = p && budgets.find((b) => b.toLowerCase().startsWith(p.toLowerCase()));
