@@ -8,10 +8,11 @@ export function useDeviceTier() {
   const [tier, setTier] = useState<Tier | null>(null);
   const [reduced, setReduced] = useState(false);
   const [webgl, setWebgl] = useState(true);
+  const [small, setSmall] = useState(false);
 
   useEffect(() => {
     const nav = navigator as Navigator & { deviceMemory?: number };
-    const small = window.matchMedia("(max-width: 767px)").matches;
+    const isSmall = window.matchMedia("(max-width: 767px)").matches;
     const weak = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
     let ok = true;
     try {
@@ -21,13 +22,14 @@ export function useDeviceTier() {
       ok = false;
     }
     /* eslint-disable react-hooks/set-state-in-effect -- luetaan vain selaimessa */
-    setTier(small || weak ? "low" : "high");
+    setTier(isSmall || weak ? "low" : "high");
+    setSmall(isSmall);
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setWebgl(ok);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  return { tier, reduced, webgl };
+  return { tier, reduced, webgl, small };
 }
 
 const INPUT_EVENTS = ["pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;

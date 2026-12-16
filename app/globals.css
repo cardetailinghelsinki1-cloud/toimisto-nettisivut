@@ -221,6 +221,15 @@ html:not([data-navigated]) .page-enter {
     background-image: url("/media/hero-poster-sm.webp");
   }
 }
+/* Staattinen tunnelikuva alkaa liikkua heti ensimmäisestä piirrosta, kunnes WebGL-tunneli häivyttyy päälle */
+@keyframes hero-poster-dive {
+  from { transform: scale(1) rotate(0deg); }
+  to { transform: scale(1.12) rotate(4deg); }
+}
+.hero-poster-live {
+  animation: hero-poster-dive 14s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  will-change: transform;
+}
 @keyframes scrollhint {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }

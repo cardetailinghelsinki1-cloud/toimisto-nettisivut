@@ -12,8 +12,11 @@ import { motion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
-// WebGL ladataan vasta, kun ensimmäinen näkymä on piirretty (ei SSR:ää)
-const TunnelScene = dynamic(() => import("@/components/three/TunnelScene"), { ssr: false });
+// 3D-koodin lataus alkaa heti, kun sivun JavaScript suoritetaan (rinnakkain hydraation kanssa),
+// jotta tunneli käynnistyy mahdollisimman nopeasti. Ei SSR:ää.
+const loadScene = () => import("@/components/three/TunnelScene");
+if (typeof window !== "undefined") void loadScene();
+const TunnelScene = dynamic(loadScene, { ssr: false });
 
 export type Phrase = { title: string; text: string };
 
@@ -39,7 +42,7 @@ const WINDOWS: [number, number][] = [
 export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: Props) {
   const section = useRef<HTMLElement>(null);
   const state = useRef<TunnelState>({ progress: 0, px: 0, py: 0 });
-  const { tier, reduced, webgl } = useDeviceTier();
+  const { tier, reduced, webgl, small } = useDeviceTier();
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
   const [index, setIndex] = useState(-1);
@@ -148,7 +151,18 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
 
   // Tunneli käynnistyy heti hydraation jälkeen kaikilla laitteilla (kevyillä laitteilla kevyempänä versiona)
   const showCanvas = webgl && tier;
-  const imgs = tier === "low" ? images.low : images.high;
+  // Kuvien tarkkuus näytön leveyden mukaan (sama jako kuin esilatauksessa alla)
+  const imgs = small ? images.low : images.high;
+  const preload = (
+    <>
+      {images.high.map((src) => (
+        <link key={src} rel="preload" as="image" href={src} media="(min-width: 768px)" crossOrigin="anonymous" />
+      ))}
+      {images.low.map((src) => (
+        <link key={src} rel="preload" as="image" href={src} media="(max-width: 767px)" crossOrigin="anonymous" />
+      ))}
+    </>
+  );
 
   // ----- Vähennetty liike: ei sukellusta, sisältö tavallisena tekstinä -----
   if (reduced) {
@@ -179,14 +193,15 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
 
   return (
     <section ref={section} aria-label="Esittely" className="relative h-[460vh] md:h-[560vh]">
+      {preload}
       <div className="sticky top-0 h-dvh overflow-hidden">
-        {/* Ensimmäinen näkymä: kevyt CSS-tausta, joka näkyy heti ennen WebGL:ää */}
-        <div aria-hidden className="hero-poster absolute inset-0" />
+        {/* Ensimmäinen näkymä: kevyt CSS-tausta, joka näkyy ja liikkuu heti ennen WebGL:ää */}
+        <div aria-hidden className="hero-poster hero-poster-live absolute inset-0" />
 
         {showCanvas && (
           <div
             aria-hidden
-            className={`absolute inset-0 transition-opacity duration-[1600ms] ${ready ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
           >
             <TunnelScene state={state} tier={tier!} images={imgs} active={active} onReady={() => setReady(true)} />
           </div>
