@@ -32,6 +32,11 @@ const phrases = [
   },
 ];
 
+// Valitut työt -osiossa näytetään neljä projektia (kaikki seitsemän näkyvät Asiakaskertomukset-sivulla)
+const featured = ["saaristo-bistro", "nordvik-motors", "hotel-kaarna", "flowlane"]
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p) => p !== undefined);
+
 // Lupaukset, eivät keksittyjä tuloksia
 const stats = [
   { value: 6, label: "Palvelua", note: "Brändistä kuvauksiin ja ylläpitoon – kaikki yhdeltä tekijältä." },
@@ -66,7 +71,7 @@ export default function Home() {
       />
       <Pricing index="03" />
       <SelectedWorks
-        projects={projects}
+        projects={featured}
         index="04"
         text="Konsepteja eri toimialoille – näin ajattelemme. Oikeat asiakasreferenssit päivittyvät tähän pian."
       />
