@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import type { TunnelState } from "@/components/three/TunnelScene";
-import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
+import { useDeviceTier } from "@/hooks/useDeviceTier";
 import { motion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -40,7 +40,6 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
   const section = useRef<HTMLElement>(null);
   const state = useRef<TunnelState>({ progress: 0, px: 0, py: 0 });
   const { tier, reduced, webgl } = useDeviceTier();
-  const idle = useIdleMount(200, tier !== "high");
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
   const [index, setIndex] = useState(-1);
@@ -147,7 +146,8 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
     { scope: section, dependencies: [index, reduced] },
   );
 
-  const showCanvas = webgl && tier && idle;
+  // Tunneli käynnistyy heti hydraation jälkeen kaikilla laitteilla (kevyillä laitteilla kevyempänä versiona)
+  const showCanvas = webgl && tier;
   const imgs = tier === "low" ? images.low : images.high;
 
   // ----- Vähennetty liike: ei sukellusta, sisältö tavallisena tekstinä -----
