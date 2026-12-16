@@ -1,6 +1,7 @@
 import HeroTunnel from "@/components/sections/HeroTunnel";
 import ParticleLogoSection from "@/components/sections/ParticleLogoSection";
 import ServicesGrid from "@/components/sections/ServicesGrid";
+import Pricing from "@/components/sections/Pricing";
 import SelectedWorks from "@/components/sections/SelectedWorks";
 import Stats from "@/components/sections/Stats";
 import TestimonialsPreview from "@/components/sections/TestimonialsPreview";
@@ -63,8 +64,10 @@ export default function Home() {
         text="Kuusi palvelua, yksi tekijä. Valitse tarvitsemasi – tai anna meidän hoitaa kaikki avaimet käteen."
         link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
       />
+      <Pricing index="03" />
       <SelectedWorks
         projects={projects}
+        index="04"
         text="Konsepteja eri toimialoille – näin ajattelemme. Oikeat asiakasreferenssit päivittyvät tähän pian."
       />
       <Stats stats={stats} />
