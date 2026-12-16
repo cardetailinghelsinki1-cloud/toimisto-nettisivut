@@ -33,7 +33,7 @@ const phrases = [
 ];
 
 // Valitut työt -osiossa näytetään neljä projektia (kaikki seitsemän näkyvät Asiakaskertomukset-sivulla)
-const featured = ["saaristo-bistro", "nordvik-motors", "hotel-kaarna", "flowlane"]
+const featured = ["saaristo-bistro", "nordvik-motors", "hotel-kaarna", "rakennus-vahva"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
 
