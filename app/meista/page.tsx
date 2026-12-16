@@ -30,7 +30,7 @@ const reasons = [
   { title: "Kaikki yhdeltä tekijältä", text: "Brändi, kuvaukset, tekstit, sivut ja ylläpito. Yksi yhteyshenkilö, ei pallottelua eri toimittajien välillä." },
   { title: "Räätälöity, ei pohjaa", text: "Jokainen sivusto suunnitellaan alusta asti sinun yrityksellesi. Siksi se myös erottuu." },
   { title: "Nopeat ja löydettävät", text: "Tekninen laatu, hakukoneoptimointi ja tekoälyoptimointi kuuluvat jokaiseen projektiin – eivät ole lisämaksullisia jälkiajatuksia." },
-  { title: "Selkeä hinta", text: "Kolme pakettia, kuukausi- tai kertamaksu. Saat kiinteän tarjouksen ennen kuin mitään aloitetaan." },
+  { title: "Selkeä hinta", text: "Kolme pakettia, kuukausi- tai vuosimaksu. Saat kiinteän tarjouksen ennen kuin mitään aloitetaan." },
 ];
 
 export default function Page() {

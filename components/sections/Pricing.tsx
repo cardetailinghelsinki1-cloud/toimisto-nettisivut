@@ -14,9 +14,9 @@ const eur = (n: number) => new Intl.NumberFormat("fi-FI").format(n);
 
 type Props = { index?: string };
 
-/** Paketit Base / Peak / Maximum, kytkin kuukausimaksun ja kertamaksun välillä. */
+/** Paketit Base / Peak / Maximum, kytkin kuukausimaksun ja vuosimaksun välillä. */
 export default function Pricing({ index = "03" }: Props) {
-  const [mode, setMode] = useState<"monthly" | "once">("monthly");
+  const [mode, setMode] = useState<"monthly" | "yearly">("monthly");
   const root = useRef<HTMLElement>(null);
   const id = useId();
 
@@ -36,7 +36,7 @@ export default function Pricing({ index = "03" }: Props) {
           index={index}
           label="Paketit"
           title="Valitse sopiva paketti."
-          text="Kaikissa paketeissa voit valita kuukausimaksun tai kertamaksun. Sisällöt ovat suuntaa antavia – räätälöimme aina tarpeen mukaan."
+          text="Kaikissa paketeissa voit valita kuukausimaksun tai vuosimaksun. Sisällöt ovat suuntaa antavia – räätälöimme aina tarpeen mukaan."
           id="paketit-otsikko"
         />
 
@@ -45,7 +45,7 @@ export default function Pricing({ index = "03" }: Props) {
           {(
             [
               ["monthly", "Kuukausimaksu"],
-              ["once", "Kertamaksu"],
+              ["yearly", "Vuosimaksu"],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -65,7 +65,7 @@ export default function Pricing({ index = "03" }: Props) {
         <p id={`${id}-note`} className="mt-4 text-sm text-dim">
           {mode === "monthly"
             ? "Kuukausimaksu sisältää ylläpidon, päivitykset ja tuen. Hinnat alv 0 %. [TÄYDENNÄ: sopimuskausi]"
-            : "Kertamaksulla sivusto on kokonaan sinun. Ylläpito erikseen sovittaessa. Hinnat alv 0 %."}
+            : "Vuosimaksu laskutetaan kerran vuodessa – edullisempi kuin kuukausimaksu. Hinnat alv 0 %. [TÄYDENNÄ: mitä vuosimaksuun sisältyy]"}
         </p>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
@@ -90,8 +90,8 @@ export default function Pricing({ index = "03" }: Props) {
                 <p className="mt-3 min-h-[3em] text-muted">{pkg.summary}</p>
                 <div className="mt-8 overflow-hidden border-y border-line py-6" aria-live="polite">
                   <p data-price className="flex items-baseline gap-2">
-                    <span className="font-serif text-6xl tabular-nums">{eur(mode === "monthly" ? pkg.monthly : pkg.once)} €</span>
-                    <span className="text-sm text-muted">{mode === "monthly" ? "/ kk" : "kertamaksu"}</span>
+                    <span className="font-serif text-6xl tabular-nums">{eur(mode === "monthly" ? pkg.monthly : pkg.yearly)} €</span>
+                    <span className="text-sm text-muted">{mode === "monthly" ? "/ kk" : "/ vuosi"}</span>
                   </p>
                 </div>
                 <ul className="mt-8 grid gap-3" aria-label={`${pkg.name} sisältää`}>

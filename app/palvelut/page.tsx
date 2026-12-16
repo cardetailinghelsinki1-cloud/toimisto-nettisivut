@@ -11,7 +11,7 @@ import JsonLd from "@/components/ui/JsonLd";
 export const metadata = pageMetadata({
   title: "Palvelut ja hinnat",
   description:
-    "Verkkosivut, brändi, hakukone- ja tekoälyoptimointi, tilakuvaukset ja avaimet käteen -toteutukset. Paketit alkaen 129 €/kk tai 1 119 € kertamaksuna.",
+    "Verkkosivut, brändi, hakukone- ja tekoälyoptimointi, tilakuvaukset ja avaimet käteen -toteutukset. Paketit alkaen 129 €/kk tai 1 119 €/vuosi.",
   path: "/palvelut",
 });
 

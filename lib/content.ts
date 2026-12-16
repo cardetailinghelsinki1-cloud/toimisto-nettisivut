@@ -33,15 +33,15 @@ export const processSteps: Step[] = [
 export const faqs: FaqItem[] = [
   {
     q: "Paljonko uudet verkkosivut maksavat?",
-    a: "Paketit alkavat 129 €/kk tai 1 119 € kertamaksuna (alv 0 %). Lopullinen hinta riippuu sivujen määrästä ja tarvittavista lisäpalveluista – saat aina kiinteän tarjouksen ennen aloitusta.",
+    a: "Paketit alkavat 129 €/kk tai 1 119 €/vuosi (alv 0 %). Lopullinen hinta riippuu sivujen määrästä ja tarvittavista lisäpalveluista – saat aina kiinteän tarjouksen ennen aloitusta.",
   },
   {
     q: "Kauanko sivuston tekeminen kestää?",
     a: "Tyypillinen projekti valmistuu 4–8 viikossa. Pienet kotisivut voivat valmistua nopeamminkin, laajemmat kokonaisuudet ja brändityö vievät enemmän aikaa. Sovimme aikataulun yhdessä heti alussa.",
   },
   {
-    q: "Mitä eroa on kuukausimaksulla ja kertamaksulla?",
-    a: "Kuukausimaksussa hinta jakautuu tasaisesti ja siihen sisältyvät ylläpito, päivitykset ja tuki. Kertamaksulla maksat sivuston kerralla, ja ylläpidosta voidaan sopia erikseen.",
+    q: "Mitä eroa on kuukausimaksulla ja vuosimaksulla?",
+    a: "Kuukausimaksussa maksat kuukausittain, vuosimaksussa koko vuoden kerralla – ja edullisemmin. Esimerkiksi Base maksaa vuosimaksuna 1 119 €, kun kuukausimaksulla vuosi maksaa 12 × 129 € = 1 548 €.",
   },
   {
     q: "Voinko päivittää sivuja itse?",

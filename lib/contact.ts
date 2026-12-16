@@ -14,9 +14,9 @@ export type ContactErrors = Partial<Record<keyof ContactData, string>>;
 
 export const budgets = [
   "En osaa vielä sanoa",
-  "Base – 129 €/kk tai 1 119 €",
-  "Peak – 249 €/kk tai 2 779 €",
-  "Maximum – 369 €/kk tai 3 869 €",
+  "Base – 129 €/kk tai 1 119 €/v",
+  "Peak – 249 €/kk tai 2 779 €/v",
+  "Maximum – 369 €/kk tai 3 869 €/v",
   "Räätälöity / yli 4 000 €",
 ] as const;
 
