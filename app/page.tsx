@@ -1,3 +1,4 @@
+import Faq from "@/components/sections/Faq";
 import HeroTunnel from "@/components/sections/HeroTunnel";
 import ParticleLogoSection from "@/components/sections/ParticleLogoSection";
 import ServicesGrid from "@/components/sections/ServicesGrid";
@@ -8,6 +9,7 @@ import TestimonialsPreview from "@/components/sections/TestimonialsPreview";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/site";
 import { testimonials } from "@/lib/testimonials";
+import { faqs } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -77,6 +79,7 @@ export default function Home() {
       />
       <Stats stats={stats} />
       <TestimonialsPreview testimonials={testimonials} />
+      <Faq items={faqs} index="06" />
     </>
   );
 }
