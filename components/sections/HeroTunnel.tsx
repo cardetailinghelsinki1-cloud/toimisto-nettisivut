@@ -9,6 +9,7 @@ import { useGSAP } from "@gsap/react";
 import type { TunnelState } from "@/components/three/TunnelScene";
 import { useDeviceTier } from "@/hooks/useDeviceTier";
 import { motion } from "@/lib/motion";
+import { TUNNEL, smooth } from "@/lib/tunnel";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -28,16 +29,11 @@ type Props = {
   images: { high: string[]; low: string[] };
 };
 
-/** Skrollin vaiheet, joilla kukin lause on näkyvissä (0–1). */
-const WINDOWS: [number, number][] = [
-  [0.14, 0.38],
-  [0.42, 0.64],
-  [0.68, 0.9],
-];
-
 /**
  * Etusivun hero: koko ruudun WebGL-tunneli, jota pitkin sukelletaan skrollaamalla,
  * sekä numeroidut lauseet, jotka ilmestyvät metallisen kiiltopyyhkäisyn kautta.
+ * Tunnelin pohjalla hehkuvan renkaan sisään muodostuu Northglass-partikkelilogo,
+ * jonka jälkeen tunneli häipyy mustaan ja sivu jatkuu seuraavaan osioon.
  */
 export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: Props) {
   const section = useRef<HTMLElement>(null);
@@ -47,6 +43,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
   const [active, setActive] = useState(true);
   const [index, setIndex] = useState(-1);
   const bar = useRef<HTMLDivElement>(null);
+  const hint = useRef<HTMLParagraphElement>(null);
   const splits = useRef(new Map<HTMLElement, HTMLElement[]>());
 
   // Hiiren parallaksi
@@ -78,30 +75,29 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
         end: "bottom bottom",
         onUpdate: (self) => {
           state.current.progress = self.progress;
-          if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
-          const i = WINDOWS.findIndex(([a, b]) => self.progress >= a && self.progress <= b);
+          const p = self.progress;
+          if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+          if (hint.current) {
+            const [a, b] = TUNNEL.hint;
+            hint.current.style.opacity = String(smooth(a, a + 0.02, p) * (1 - smooth(b - 0.02, b, p)));
+          }
+          const i = TUNNEL.phrases.findIndex(([a, b]) => p >= a && p <= b);
           setIndex(i);
         },
       });
       // Johdanto häipyy, kun sukellus alkaa
       gsap.to("[data-intro]", {
-        opacity: 0,
+        autoAlpha: 0,
         y: -60,
         filter: "blur(8px)",
         ease: "none",
-        scrollTrigger: { trigger: section.current, start: "top top", end: "10% top", scrub: true },
+        scrollTrigger: { trigger: section.current, start: "top top", end: "8% top", scrub: true },
       });
       gsap.to("[data-scrollhint]", {
         opacity: 0,
         ease: "none",
         scrollTrigger: { trigger: section.current, start: "top top", end: "4% top", scrub: true },
       });
-      // Loppuvaiheessa tunnelin hehku vaalenee kohti partikkelilogoa
-      gsap.fromTo(
-        "[data-outro]",
-        { opacity: 0 },
-        { opacity: 1, ease: "none", scrollTrigger: { trigger: section.current, start: "90% bottom", end: "bottom bottom", scrub: true } },
-      );
       return () => st.kill();
     },
     { scope: section, dependencies: [reduced] },
@@ -178,7 +174,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
           <h1 className="display max-w-[14ch] text-[clamp(3.2rem,10vw,9.5rem)]">{title}</h1>
           <p className="max-w-xl text-lg text-muted">{intro}</p>
         </div>
-        <ol className="container-x grid gap-12 pb-[var(--section-y)] md:grid-cols-3">
+        <ol className="container-x grid gap-12 pb-[var(--section-y)] md:grid-cols-2 xl:grid-cols-4">
           {phrases.map((ph, i) => (
             <li key={ph.title}>
               <span className="label">0{i + 1}</span>
@@ -192,7 +188,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
   }
 
   return (
-    <section ref={section} aria-label="Esittely" className="relative h-[460vh] md:h-[560vh]">
+    <section ref={section} aria-label="Esittely" className="relative h-[620vh] md:h-[720vh]">
       {preload}
       <div className="sticky top-0 h-dvh overflow-hidden">
         {/* Ensimmäinen näkymä: kevyt CSS-tausta, joka näkyy ja liikkuu heti ennen WebGL:ää */}
@@ -228,8 +224,8 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
             key={ph.title}
             data-phrase
             className={`invisible absolute isolate z-10 w-full max-w-[34rem] px-[var(--gutter)] opacity-0 ${
-              i % 2 === 0 ? "bottom-[14vh] left-0" : "bottom-[14vh] right-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:text-right"
-            }`}
+              i % 2 === 0 ? "bottom-[14vh] left-0" : "right-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:text-right"
+            } ${i % 2 === 1 ? (i === phrases.length - 1 ? "top-[calc(var(--nav-h)+3vh)]" : "bottom-[14vh]") : ""}`}
           >
             <div
               aria-hidden
@@ -259,7 +255,16 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
         <div aria-hidden className="absolute inset-x-0 bottom-0 z-10 h-px bg-line">
           <div ref={bar} className="h-full origin-left scale-x-0 bg-fg/70" />
         </div>
-        <div data-outro aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.10),transparent_60%)] opacity-0" />
+
+        {/* Vihje partikkelilogon kohdalla */}
+        <p
+          ref={hint}
+          aria-hidden
+          className="label pointer-events-none absolute inset-x-0 bottom-[7vh] z-10 text-center opacity-0"
+        >
+          <span className="[@media(hover:none)]:hidden">Vie hiiri päälle hajottaaksesi · Vedä pyörittääksesi</span>
+          <span className="hidden [@media(hover:none)]:inline">Kosketa hajottaaksesi · Vedä pyörittääksesi</span>
+        </p>
       </div>
     </section>
   );

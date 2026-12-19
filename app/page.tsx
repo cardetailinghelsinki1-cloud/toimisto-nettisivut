@@ -1,6 +1,5 @@
 import Faq from "@/components/sections/Faq";
 import HeroTunnel from "@/components/sections/HeroTunnel";
-import ParticleLogoSection from "@/components/sections/ParticleLogoSection";
 import ServicesGrid from "@/components/sections/ServicesGrid";
 import Pricing from "@/components/sections/Pricing";
 import SelectedWorks from "@/components/sections/SelectedWorks";
@@ -27,6 +26,10 @@ const phrases = [
   {
     title: "Design, joka myy.",
     text: "Kaunis ei riitä. Jokainen osio ohjaa kävijää kohti yhteydenottoa, tarjouspyyntöä tai ostosta.",
+  },
+  {
+    title: "Lasinkirkasta suunnittelua pohjoisesta.",
+    text: "Jokainen yksityiskohta on harkittu – typografiasta latausaikaan. Siksi sivumme näyttävät hyvältä ja toimivat vielä paremmin.",
   },
   {
     title: "Avaimet käteen.",
@@ -60,10 +63,6 @@ export default function Home() {
         intro="Suunnittelemme ja rakennamme premium-verkkosivut suomalaisille yrityksille – brändistä kuvauksiin, avaimet käteen."
         phrases={phrases}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
-      />
-      <ParticleLogoSection
-        title="Lasinkirkasta suunnittelua pohjoisesta."
-        text="Jokainen yksityiskohta on harkittu – typografiasta latausaikaan. Siksi sivumme näyttävät hyvältä ja toimivat vielä paremmin."
       />
       <ServicesGrid
         services={services}

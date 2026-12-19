@@ -4,6 +4,8 @@ import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import { TUNNEL, smooth } from "@/lib/tunnel";
+import TunnelLogo from "./TunnelLogo";
 
 export type TunnelState = {
   /** Skrollin edistyminen 0–1 */
@@ -54,6 +56,7 @@ const panelFragment = /* glsl */ `
   uniform float uFogFar;
   uniform float uTime;
   uniform float uSweep;
+  uniform float uFade;
   varying vec2 vUv;
   varying float vDepth;
 
@@ -81,7 +84,7 @@ const panelFragment = /* glsl */ `
     // Syvyyssumu mustaan ja häivytys aivan kameran edessä
     float fog = smoothstep(uFogNear, uFogFar, vDepth);
     col = mix(col, vec3(0.012), fog);
-    alpha *= smoothstep(0.6, 3.5, vDepth);
+    alpha *= smoothstep(0.6, 3.5, vDepth) * uFade;
 
     gl_FragColor = vec4(col, alpha);
     #include <colorspace_fragment>
@@ -133,6 +136,7 @@ function Panels({ tier, images, state, still }: Omit<Props, "onReady" | "active"
               uFogFar: { value: 46 },
               uTime: { value: 0 },
               uSweep: { value: -1 },
+              uFade: { value: 1 },
             },
             vertexShader: panelVertex,
             fragmentShader: panelFragment,
@@ -160,7 +164,10 @@ function Panels({ tier, images, state, still }: Omit<Props, "onReady" | "active"
       g.rotation.z += still ? 0 : dir * (p - (g.userData.lastP ?? p)) * 1.2;
       g.userData.lastP = p;
     });
+    // Seinät himmenevät logon muodostuessa ja häipyvät lopetuksessa
+    const fade = still ? 1 : wallFade(p);
     materials.forEach((m, i) => {
+      m.uniforms.uFade.value = fade;
       m.uniforms.uTime.value = t;
       // Jokaisella näytöllä oma vaiheensa kiiltopyyhkäisyssä
       m.uniforms.uSweep.value = ((t * 0.18 + i * 0.37) % 2.2) - 0.4;
@@ -196,11 +203,16 @@ function Panels({ tier, images, state, still }: Omit<Props, "onReady" | "active"
   );
 }
 
+function wallFade(p: number) {
+  return (1 - 0.3 * smooth(TUNNEL.form, TUNNEL.arrive, p)) * (1 - smooth(TUNNEL.outro[0], TUNNEL.outro[1] - 0.03, p));
+}
+
 /* ---------------- Leijuvat partikkelit ---------------- */
 const particleVertex = /* glsl */ `
   uniform float uTime;
   uniform float uLength;
   uniform float uPixelRatio;
+  uniform float uFade;
   attribute float aSeed;
   varying float vAlpha;
   void main() {
@@ -213,7 +225,7 @@ const particleVertex = /* glsl */ `
     float depth = -mv.z;
     gl_PointSize = (1.0 + aSeed * 2.2) * uPixelRatio * (24.0 / max(depth, 0.5));
     vAlpha = (1.0 - smoothstep(18.0, 60.0, depth)) * smoothstep(0.5, 3.0, depth)
-      * (0.35 + 0.65 * abs(sin(uTime * 1.4 + aSeed * 30.0)));
+      * (0.35 + 0.65 * abs(sin(uTime * 1.4 + aSeed * 30.0))) * uFade;
   }
 `;
 const particleFragment = /* glsl */ `
@@ -225,7 +237,7 @@ const particleFragment = /* glsl */ `
   }
 `;
 
-function Particles({ count, length }: { count: number; length: number }) {
+function Particles({ count, length, state }: { count: number; length: number; state: Props["state"] }) {
   const { gl } = useThree();
   const geometry = useMemo(() => {
     const g = new THREE.BufferGeometry();
@@ -251,6 +263,7 @@ function Particles({ count, length }: { count: number; length: number }) {
           uTime: { value: 0 },
           uLength: { value: length },
           uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) },
+          uFade: { value: 1 },
         },
         vertexShader: particleVertex,
         fragmentShader: particleFragment,
@@ -263,14 +276,16 @@ function Particles({ count, length }: { count: number; length: number }) {
 
   useFrame(({ clock }) => {
     material.uniforms.uTime.value = clock.elapsedTime;
+    material.uniforms.uFade.value = 1 - smooth(TUNNEL.outro[0], TUNNEL.outro[1] - 0.03, state.current?.progress ?? 0);
   });
 
   return <points geometry={geometry} material={material} frustumCulled={false} />;
 }
 
 /* ---------------- Hehkuva rengas tunnelin päässä ---------------- */
-function GlowRing({ z }: { z: number }) {
+function GlowRing({ z, state }: { z: number; state: Props["state"] }) {
   const ring = useRef<THREE.Mesh>(null);
+  const halo = useRef<THREE.Mesh>(null);
   const glow = useRef<THREE.Sprite>(null);
   const texture = useMemo(() => {
     const c = document.createElement("canvas");
@@ -290,21 +305,29 @@ function GlowRing({ z }: { z: number }) {
 
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
+    // Lopetuksessa rengas laajenee ohi ja sammuu
+    const o = smooth(TUNNEL.outro[0], TUNNEL.outro[1] - 0.02, state.current?.progress ?? 0);
+    const fade = 1 - o;
     if (ring.current) {
       ring.current.rotation.z = t * 0.2;
-      const s = 1 + Math.sin(t * 1.2) * 0.02;
+      const s = (1 + Math.sin(t * 1.2) * 0.02) * (1 + o * 0.8);
       ring.current.scale.setScalar(s);
+      (ring.current.material as THREE.MeshBasicMaterial).opacity = fade;
     }
-    if (glow.current) glow.current.material.opacity = 0.75 + Math.sin(t * 1.2) * 0.15;
+    if (halo.current) {
+      halo.current.scale.setScalar(1 + o * 0.8);
+      (halo.current.material as THREE.MeshBasicMaterial).opacity = 0.08 * fade;
+    }
+    if (glow.current) glow.current.material.opacity = (0.75 + Math.sin(t * 1.2) * 0.15) * fade;
   });
 
   return (
     <group position={[0, 0, z]}>
       <mesh ref={ring}>
         <torusGeometry args={[RADIUS * 0.42, 0.03, 16, 160]} />
-        <meshBasicMaterial color="#ffffff" />
+        <meshBasicMaterial color="#ffffff" transparent />
       </mesh>
-      <mesh>
+      <mesh ref={halo}>
         <torusGeometry args={[RADIUS * 0.42, 0.22, 16, 160]} />
         <meshBasicMaterial color="#dfe3ec" transparent opacity={0.08} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
@@ -316,19 +339,33 @@ function GlowRing({ z }: { z: number }) {
 }
 
 /* ---------------- Kamera: sukellus tunneliin ---------------- */
-function CameraRig({ state, travel, still }: { state: Props["state"]; travel: number; still?: boolean }) {
-  const { camera } = useThree();
+function CameraRig({ state, ringZ, still }: { state: Props["state"]; ringZ: number; still?: boolean }) {
+  const { camera, size } = useThree();
+  const base = useRef({ x: 0, y: 0 });
   useFrame((_, dt) => {
     const s = state.current;
     const p = still ? 0.12 : s?.progress ?? 0;
-    const targetZ = START_Z - p * travel;
+    // Kamera pysähtyy renkaan eteen niin, että rengas mahtuu myös kapealle näytölle
+    const aspect = size.width / size.height;
+    const tanHalf = Math.tan(((camera as THREE.PerspectiveCamera).fov * Math.PI) / 360);
+    const stop = Math.max(9, (RADIUS * 0.42 * 1.18) / (tanHalf * aspect));
+    const travel = START_Z - (ringZ + stop);
+    const arrive = Math.min(1, p / TUNNEL.arrive);
+    const targetZ = START_Z - arrive * travel;
     const k = still ? 1 : 1 - Math.exp(-dt * 3.2);
     camera.position.z += (targetZ - camera.position.z) * k;
-    const tx = (s?.px ?? 0) * 0.6;
-    const ty = (s?.py ?? 0) * 0.4;
-    camera.position.x += (tx - camera.position.x) * (still ? 1 : 1 - Math.exp(-dt * 2));
-    camera.position.y += (ty - camera.position.y) * (still ? 1 : 1 - Math.exp(-dt * 2));
-    camera.lookAt(camera.position.x * 0.3, camera.position.y * 0.3, camera.position.z - 10);
+    // Parallaksi vaimenee logon kohdalla, jotta sitä on helppo osoittaa
+    const calm = 1 - 0.7 * smooth(TUNNEL.form, TUNNEL.arrive, p);
+    const tx = (s?.px ?? 0) * 0.6 * calm;
+    const ty = (s?.py ?? 0) * 0.4 * calm;
+    const kp = still ? 1 : 1 - Math.exp(-dt * 2);
+    base.current.x += (tx - base.current.x) * kp;
+    base.current.y += (ty - base.current.y) * kp;
+    // Pystynäytöllä rengas lasketaan hieman alemmas, jotta lause mahtuu sen yläpuolelle
+    const lift = aspect < 0.8 ? stop * tanHalf * 0.2 * smooth(TUNNEL.form - 0.1, TUNNEL.arrive, p) : 0;
+    camera.position.x = base.current.x;
+    camera.position.y = base.current.y + lift;
+    camera.lookAt(base.current.x * 0.3, base.current.y * 0.3 + lift, camera.position.z - 10);
   });
   return null;
 }
@@ -347,8 +384,8 @@ function Ready({ onReady }: { onReady?: () => void }) {
 export default function TunnelScene({ state, tier, images, still, active = true, onReady }: Props) {
   const cfg = CONFIG[tier];
   const tunnelLength = cfg.rings * SPACING;
-  const ringZ = -tunnelLength - 4;
-  const travel = START_Z - (ringZ + 9);
+  // Rengas on heti viimeisen paneelirenkaan takana, joten seinät ympäröivät sitä lopussa
+  const ringZ = -(cfg.rings - 1) * SPACING - 3.5;
 
   return (
     <Canvas
@@ -363,9 +400,10 @@ export default function TunnelScene({ state, tier, images, still, active = true,
         <Panels tier={tier} images={images} state={state} still={still} />
         <Ready onReady={onReady} />
       </Suspense>
-      <Particles count={cfg.particles} length={tunnelLength + 20} />
-      <GlowRing z={ringZ} />
-      <CameraRig state={state} travel={travel} still={still} />
+      <Particles count={cfg.particles} length={tunnelLength + 20} state={state} />
+      <GlowRing z={ringZ} state={state} />
+      {!still && <TunnelLogo tier={tier} z={ringZ} state={state} />}
+      <CameraRig state={state} ringZ={ringZ} still={still} />
     </Canvas>
   );
 }
