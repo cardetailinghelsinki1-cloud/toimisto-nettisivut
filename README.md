@@ -1,6 +1,6 @@
 # Northglass Digital – verkkosivusto
 
-Web-toimisto Northglass Digitalin sivusto: Next.js (App Router), TypeScript, Tailwind CSS,
+Verkkokumppani Northglass Digitalin sivusto: Next.js (App Router), TypeScript, Tailwind CSS,
 GSAP, Lenis ja React Three Fiber.
 
 - Tuotanto: https://toimisto-nettisivut.vercel.app

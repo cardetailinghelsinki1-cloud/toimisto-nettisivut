@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { packages } from "@/lib/site";
+import { included, packages, terms } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -14,7 +14,10 @@ const eur = (n: number) => new Intl.NumberFormat("fi-FI").format(n);
 
 type Props = { index?: string };
 
-/** Paketit Base / Peak / Maximum, kytkin kuukausimaksun ja vuosimaksun välillä. */
+/**
+ * Paketit Base / Peak / Maximum, kytkin kuukausimaksun ja vuosimaksun välillä,
+ * sekä kaikkiin paketteihin sisältyvät peruspilarit ja tilauksen ehdot.
+ */
 export default function Pricing({ index = "03" }: Props) {
   const [mode, setMode] = useState<"monthly" | "yearly">("monthly");
   const root = useRef<HTMLElement>(null);
@@ -36,7 +39,7 @@ export default function Pricing({ index = "03" }: Props) {
           index={index}
           label="Paketit"
           title="Valitse sopiva paketti."
-          text="Kaikissa paketeissa voit valita kuukausimaksun tai vuosimaksun. Sisällöt ovat suuntaa antavia – räätälöimme aina tarpeen mukaan."
+          text="Yksi kiinteä hinta, joka sisältää kaiken – ei aloitusmaksua, ei yllätyslaskuja. Valitse kuukausi- tai vuosimaksu."
           id="paketit-otsikko"
         />
 
@@ -64,8 +67,8 @@ export default function Pricing({ index = "03" }: Props) {
         </div>
         <p id={`${id}-note`} className="mt-4 text-sm text-dim">
           {mode === "monthly"
-            ? "Kuukausimaksu sisältää ylläpidon, päivitykset ja tuen. Hinnat alv 0 %. [TÄYDENNÄ: sopimuskausi]"
-            : "Vuosimaksu laskutetaan kerran vuodessa – edullisempi kuin kuukausimaksu. Hinnat alv 0 %. [TÄYDENNÄ: mitä vuosimaksuun sisältyy]"}
+            ? "Kuukausimaksu veloitetaan kuukausittain ja uusiutuu automaattisesti – voit perua ennen seuraavaa kuukautta. Hinnat alv 0 %."
+            : "Vuosimaksu veloitetaan kerran vuodessa ja on kuukausimaksua edullisempi. Uusiutuu automaattisesti – voit perua ennen seuraavaa vuotta. Hinnat alv 0 %."}
         </p>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
@@ -113,6 +116,38 @@ export default function Pricing({ index = "03" }: Props) {
               </article>
             );
           })}
+        </div>
+
+        {/* Kaikkiin paketteihin sisältyvät peruspilarit */}
+        <div className="mt-6 rounded-[1.75rem] border border-line bg-ink-2 p-8 md:p-12">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)]">
+            <div>
+              <p className="label">Kaikki paketit sisältävät</p>
+              <h3 className="display mt-4 text-[clamp(2.2rem,3.6vw,3.2rem)]">Yksi hinta. Kaikki mukana.</h3>
+              <p className="mt-4 max-w-sm leading-relaxed text-muted">
+                Osaava tiimimme hoitaa sivustosi puolestasi. Sinun tarvitsee vain kertoa, mitä tarvitset.
+              </p>
+            </div>
+            <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
+              {included.map((item, i) => (
+                <li key={item.title} className="border-t border-line pt-5">
+                  <p className="font-mono text-[0.68rem] tracking-[0.16em] text-dim">0{i + 1}</p>
+                  <p className="mt-2 text-lg text-fg">{item.title}</p>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ul aria-label="Tilauksen ehdot" className="mt-10 flex flex-wrap gap-3 border-t border-line pt-8">
+            {terms.map((t) => (
+              <li key={t} className="flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm">
+                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden>
+                  <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

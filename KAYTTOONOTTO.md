@@ -32,8 +32,8 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 | Mitä | Missä |
 |---|---|
 | Pakettien sisällöt (hinnat ovat oikeat, sisältölistat luonnoksia) | `lib/site.ts` → `packages` |
-| Kuukausimaksun sopimuskausi (esim. 12 kk) | `components/sections/Pricing.tsx` |
-| Mitä vuosimaksuun sisältyy (ylläpito, päivitykset, tuki?) | `components/sections/Pricing.tsx`, `lib/content.ts` → UKK |
+| Mitä sivuille tapahtuu sopimuksen päättyessä (UKK) | `lib/content.ts` → UKK |
+| Pakettien lopulliset sisällöt | `lib/site.ts` → `packages` |
 | Usein kysytyt kysymykset – tarkista vastaukset | `lib/content.ts` → `faqs` |
 | Työprosessin kestot (1 vko / 1–3 vko / 2–4 vko) | `lib/content.ts` → `processSteps` |
 

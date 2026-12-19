@@ -6,9 +6,9 @@
 export const site = {
   name: "Northglass Digital",
   shortName: "Northglass",
-  tagline: "Premium-verkkosivut, jotka jäävät mieleen.",
+  tagline: "Verkkokumppani, joka hoitaa sivusi puolestasi.",
   description:
-    "Northglass Digital suunnittelee ja rakentaa elokuvamaisia, nopeita ja hakukoneystävällisiä verkkosivuja suomalaisille yrityksille – avaimet käteen.",
+    "Northglass Digital on palveluyritysten verkkokumppani: suunnittelemme, kuvaamme, rakennamme ja hoidamme verkkosivusi puolestasi yhdellä kiinteällä hinnalla – ilman aloitusmaksua.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://toimisto-nettisivut.vercel.app",
   locale: "fi_FI",
   copyrightYear: 2026,
@@ -17,7 +17,7 @@ export const site = {
     phoneHref: "tel:+358442300456",
     email: "cardetailing.helsinki1@gmail.com",
     businessId: "3549626-1",
-    area: "Helsinki · Espoo · Vantaa · koko Suomi etänä",
+    area: "Helsinki · Espoo · Vantaa · muu Suomi sopimuksen mukaan",
   },
 } as const;
 
@@ -45,14 +45,14 @@ export const services: Service[] = [
   {
     slug: "verkkosivut",
     title: "Verkkosivut",
-    short: "Nopeat, animoidut ja helposti päivitettävät sivut.",
+    short: "Näyttävät ja nopeat sivut, jotka tekevät kävijästä asiakkaan.",
     description:
-      "Suunnittelemme ja rakennamme sivuston, joka latautuu hetkessä, näyttää hyvältä jokaisella näytöllä ja ohjaa kävijän ottamaan yhteyttä.",
+      "Suunnittelemme ja rakennamme sivuston juuri sinun yrityksellesi. Se latautuu hetkessä, näyttää hyvältä jokaisella näytöllä ja ohjaa kävijän varaamaan, soittamaan tai pyytämään tarjouksen.",
     tags: ["UI-suunnittelu", "Next.js", "Animaatiot"],
     deliverables: [
       "Räätälöity ulkoasu ilman valmispohjia",
       "Mobiili ensin – toimii 375 px:stä 4K:hon",
-      "Sisällönhallinta tai helppo päivitys",
+      "Muutokset puolestasi – soitto tai viesti riittää",
       "Lighthouse-tulos 90+ tavoitteena",
     ],
     icon: "web",
@@ -80,7 +80,7 @@ export const services: Service[] = [
       "Teknisesti kunnossa oleva sivusto, oikeat avainsanat ja säännöllinen ylläpito. Sinä keskityt liiketoimintaan, me pidämme sivut iskussa.",
     tags: ["SEO", "Analytiikka", "Ylläpito"],
     deliverables: [
-      "Tekninen SEO ja Google Business -profiili",
+      "Tekninen hakukoneoptimointi",
       "Avainsanatutkimus ja sisältösuositukset",
       "Kuukausiraportti kävijöistä",
       "Päivitykset, varmuuskopiot ja tietoturva",
@@ -107,10 +107,10 @@ export const services: Service[] = [
     title: "Tilakuvaukset",
     short: "Valokuvat ja videot liiketilastasi suoraan sivuille.",
     description:
-      "Kuvaamme liiketilasi, tuotteesi ja tunnelman paikan päällä. Saat valmiit, sivuille optimoidut kuvat ja videot, joita voit käyttää myös somessa.",
+      "Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä – projektin alussa ja aina, kun haluat päivittää sivujen kuvia. Kuvaukset sisältyvät hintaan, ilman lisäkustannuksia.",
     tags: ["Valokuvaus", "Video", "Some-sisältö"],
     deliverables: [
-      "Kuvauspäivä liiketilassasi",
+      "Kuvaukset aina tarvittaessa – sisältyy hintaan",
       "Käsitellyt kuvat verkkoon optimoituna",
       "Lyhyt tunnelmavideo heroon ja someen",
       "Käyttöoikeudet kaikkiin kanaviin",
@@ -120,15 +120,15 @@ export const services: Service[] = [
   {
     slug: "avaimet-kateen",
     title: "Avaimet käteen",
-    short: "Kaikki yhdeltä tekijältä: ideasta julkaisuun ja sen jälkeen.",
+    short: "Osaava tiimimme hoitaa kaiken puolestasi – ideasta julkaisuun ja sen jälkeen.",
     description:
-      "Hoidamme koko paketin: domainin, sähköpostit, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään teknisestä.",
-    tags: ["Projektinhallinta", "Domain", "Kokonaisuus"],
+      "Hoidamme koko kokonaisuuden: verkkotunnuksen, sähköpostit, ajanvarauksen, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään – olemme aina puhelun tai viestin päässä.",
+    tags: ["Kumppanuus", "Verkkotunnus", "Kokonaisuus"],
     deliverables: [
       "Yksi yhteyshenkilö koko projektille",
-      "Domain, sähköpostit ja hosting",
+      "Verkkotunnus nimiisi, sähköpostit ja hosting",
       "Tekstit, kuvat ja sivut valmiina",
-      "Koulutus ja jatkuva tuki",
+      "Aina tavoitettavissa, myös äkillisissä muutoksissa",
     ],
     icon: "key",
   },
@@ -145,7 +145,7 @@ export const packages = [
       "Enintään 5 sivua",
       "Mobiilioptimoitu ulkoasu",
       "Yhteydenottolomake",
-      "Perus-SEO ja Google Business",
+      "Perus-hakukoneoptimointi",
       "Ylläpito ja tietoturvapäivitykset",
     ],
   },
@@ -167,13 +167,25 @@ export const packages = [
     name: "Maximum",
     monthly: 369,
     yearly: 3869,
-    summary: "Avaimet käteen: premium-sivusto ja kaikki sisällöt.",
+    summary: "Premium-sivusto ja laajin kasvupaketti.",
     features: [
       "Rajaton sivumäärä",
       "3D- ja WebGL-elementit",
-      "Tilakuvaukset (kuvat ja video)",
       "Täysi brändi-ilme",
       "Prioriteettituki ja jatkuva kehitys",
     ],
   },
 ] as const;
+
+/** Peruspilarit, jotka sisältyvät jokaiseen pakettiin. */
+export const included = [
+  { title: "Räätälöity suunnittelu", text: "Ei valmispohjia – jokainen sivusto suunnitellaan juuri sinun yrityksellesi." },
+  { title: "Kuvaukset paikan päällä", text: "Kuvaamme liiketilasi ja palvelusi aina tarvittaessa ilman lisämaksua (pääkaupunkiseudulla)." },
+  { title: "Muutokset puolestasi", text: "Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa. Laita viesti – me teemme muutoksen, jopa minuuteissa." },
+  { title: "Verkkotunnus ja ylläpito", text: "Verkkotunnus rekisteröidään sinun nimiisi, ja hoidamme hostingin, päivitykset ja tietoturvan." },
+  { title: "Tarvittavat palvelut", text: "Ajanvaraus, arvostelut, analytiikka ja yrityssähköposti – käyttöönotettuina ja hintaan sisältyvinä." },
+  { title: "Konvertoiva rakenne", text: "Jokainen sivu ohjaa kävijää kohti varausta, soittoa tai tarjouspyyntöä." },
+] as const;
+
+/** Tilauksen ehdot lyhyesti. */
+export const terms = ["Ei aloitusmaksua", "Peru milloin tahansa ennen seuraavaa jaksoa", "Kiinteä hinta – ei yllätyslaskuja"] as const;

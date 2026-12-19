@@ -8,7 +8,7 @@ import WhyUs from "@/components/sections/WhyUs";
 export const metadata = pageMetadata({
   title: "Meistä",
   description:
-    "Northglass Digital on helsinkiläinen web-toimisto, joka tekee elokuvamaisia, nopeita ja hakukoneystävällisiä verkkosivuja. Tutustu tarinaamme, arvoihimme ja tiimiin.",
+    "Northglass Digital on pääkaupunkiseudulla toimiva verkkokumppani, joka hoitaa palveluyritysten verkkosivut puolestaan. Tutustu tarinaamme, arvoihimme ja tiimiin.",
   path: "/meista",
 });
 
@@ -23,14 +23,14 @@ const values = [
   { title: "Selkeys", text: "Puhumme suoraan, hinnoittelemme läpinäkyvästi ja teemme sivuja, joista kävijä löytää olennaisen heti." },
   { title: "Laatu", text: "Viimeistelemme yksityiskohdat – typografiasta latausaikaan. Hyvä ei riitä, kun erinomainen on mahdollista." },
   { title: "Rohkeus", text: "Emme kopioi kilpailijoita. Etsimme ratkaisun, joka erottaa sinut ja jää mieleen." },
-  { title: "Kumppanuus", text: "Julkaisu ei ole loppu. Kehitämme sivuja kanssasi tulosten perusteella niin kauan kuin teemme yhteistyötä." },
+  { title: "Kumppanuus", text: "Olemme aina puhelun tai viestin päässä. Julkaisu ei ole loppu – kehitämme sivuja kanssasi tulosten perusteella." },
 ];
 
 const reasons = [
-  { title: "Kaikki yhdeltä tekijältä", text: "Brändi, kuvaukset, tekstit, sivut ja ylläpito. Yksi yhteyshenkilö, ei pallottelua eri toimittajien välillä." },
+  { title: "Osaava tiimi hoitaa kaiken", text: "Brändi, kuvaukset, tekstit, sivut, ylläpito ja jokainen muutos – puolestasi. Yksi yhteyshenkilö, ei pallottelua eri toimittajien välillä." },
   { title: "Räätälöity, ei pohjaa", text: "Jokainen sivusto suunnitellaan alusta asti sinun yrityksellesi. Siksi se myös erottuu." },
   { title: "Nopeat ja löydettävät", text: "Tekninen laatu, hakukoneoptimointi ja tekoälyoptimointi kuuluvat jokaiseen projektiin – eivät ole lisämaksullisia jälkiajatuksia." },
-  { title: "Selkeä hinta", text: "Kolme pakettia, kuukausi- tai vuosimaksu. Saat kiinteän tarjouksen ennen kuin mitään aloitetaan." },
+  { title: "Yksi hinta, kaikki mukana", text: "Kiinteä kuukausi- tai vuosimaksu sisältää ylläpidon, verkkotunnuksen, kuvaukset ja tarvittavat palvelut. Ei aloitusmaksua." },
 ];
 
 export default function Page() {
@@ -40,8 +40,11 @@ export default function Page() {
         index="01"
         label="Meistä"
         title="Pohjoista selkeyttä."
-        intro="Olemme helsinkiläinen web-toimisto. Teemme verkkosivuja, jotka näyttävät premiumilta, latautuvat hetkessä ja tuovat yhteydenottoja."
-        meta={[["Kotipaikka", "Helsinki"]]}
+        intro="Emme ole tavallinen web-toimisto vaan kumppani. Osaava tiimimme hoitaa yrityksesi verkossa niin, että saat siitä kaiken irti – ja sinä voit keskittyä omaan työhösi."
+        meta={[
+          ["Kotipaikka", "Helsinki"],
+          ["Tiimi", "2–3 henkeä"],
+        ]}
       />
       <StoryValues paragraphs={story} values={values} index="02" />
       <Team team={team} index="03" />

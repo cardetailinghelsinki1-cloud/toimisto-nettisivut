@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Premium-verkkosivut yrityksille",
   description:
-    "Northglass Digital tekee elokuvamaisia, nopeita ja hakukoneystävällisiä verkkosivuja suomalaisille yrityksille – brändistä kuvauksiin, avaimet käteen.",
+    "Northglass Digital on palveluyritysten verkkokumppani. Suunnittelemme, kuvaamme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kiinteä hinta, ei aloitusmaksua.",
   path: "/",
 });
 
@@ -25,7 +25,7 @@ const phrases = [
   },
   {
     title: "Design, joka myy.",
-    text: "Kaunis ei riitä. Jokainen osio ohjaa kävijää kohti yhteydenottoa, tarjouspyyntöä tai ostosta.",
+    text: "Kaunis ei riitä. Jokainen osio ohjaa kävijää kohti varausta, soittoa tai tarjouspyyntöä – sivustosta tulee uusi kasvukanavasi.",
   },
   {
     title: "Lasinkirkasta suunnittelua pohjoisesta.",
@@ -33,7 +33,7 @@ const phrases = [
   },
   {
     title: "Avaimet käteen.",
-    text: "Brändistä ja kuvauksista sivuihin ja hakunäkyvyyteen. Sinä keskityt liiketoimintaan – me hoidamme loput.",
+    text: "Osaava tiimimme hoitaa sivustosi puolestasi – kuvauksista ylläpitoon ja jokaiseen muutokseen. Sinä keskityt yritykseesi, me hoidamme loput.",
   },
 ];
 
@@ -44,9 +44,9 @@ const featured = ["saaristo-bistro", "nordvik-motors", "hotel-kaarna", "studio-s
 
 // Lupaukset, eivät keksittyjä tuloksia
 const stats = [
-  { value: 6, label: "Palvelua", note: "Brändistä kuvauksiin ja ylläpitoon – kaikki yhdeltä tekijältä." },
+  { value: 0, suffix: " €", label: "Aloitusmaksu", note: "Ei aloitusmaksua – vain kiinteä kuukausi- tai vuosihinta, joka sisältää kaiken." },
   { value: 90, suffix: "+", label: "Lighthouse", note: "Tavoitteemme jokaisen sivuston suorituskyvylle." },
-  { value: 24, suffix: " h", label: "Vastausaika", note: "Vastaamme yhteydenottoihin arkipäivisin vuorokauden sisällä." },
+  { value: 24, suffix: " h", label: "Vastausaika", note: "Olemme puhelun tai viestin päässä – myös äkillisissä muutoksissa." },
   { value: 0, label: "Valmispohjaa", note: "Jokainen sivusto suunnitellaan alusta asti juuri sinulle." },
 ];
 
@@ -54,20 +54,20 @@ export default function Home() {
   return (
     <>
       <HeroTunnel
-        eyebrow="Northglass Digital — Web-toimisto, Helsinki"
+        eyebrow="Northglass Digital — Verkkokumppani palveluyrityksille"
         title={
           <>
             Sivut, jotka <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
           </>
         }
-        intro="Suunnittelemme ja rakennamme premium-verkkosivut suomalaisille yrityksille – brändistä kuvauksiin, avaimet käteen."
+        intro="Osaava tiimimme suunnittelee, kuvaa, rakentaa ja hoitaa verkkosivusi puolestasi – yhdellä kiinteällä hinnalla. Sinä pyörität yritystä, me teemme sivuista kasvukanavan."
         phrases={phrases}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       <ServicesGrid
         services={services}
         title="Mitä teemme."
-        text="Kuusi palvelua, yksi tekijä. Valitse tarvitsemasi – tai anna meidän hoitaa kaikki avaimet käteen."
+        text="Brändistä ja kuvauksista sivuihin, hakunäkyvyyteen ja ylläpitoon – osaava tiimimme hoitaa kaiken puolestasi."
         link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
       />
       <Pricing index="03" />

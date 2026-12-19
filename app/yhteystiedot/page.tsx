@@ -23,7 +23,7 @@ export default function Page() {
         <div className="container-x grid gap-16 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="lomake-otsikko" className="display text-[clamp(2.4rem,4vw,3.6rem)]">Pyydä tarjous</h2>
-            <p className="mt-5 max-w-sm leading-relaxed text-muted">Täytä lomake tai ota yhteyttä suoraan. Ensimmäinen palaveri on aina maksuton.</p>
+            <p className="mt-5 max-w-sm leading-relaxed text-muted">Täytä lomake tai ota yhteyttä suoraan. Ensimmäinen palaveri on aina maksuton, eikä aloitusmaksua ole.</p>
             <dl className="mt-12 grid gap-8">
               <div>
                 <dt className="label">Soita meille</dt>
