@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { navLinks, services, site } from "@/lib/site";
+import { footerLinks, services, site } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import AnimatedText from "@/components/ui/AnimatedText";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -132,7 +132,7 @@ export default function ContactFooter({
           <nav data-rise aria-label="Sivut">
             <h3 className="label !text-fg">Sivut</h3>
             <ul className="mt-6 flex flex-col gap-3.5">
-              {navLinks.map((l) => (
+              {footerLinks.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-muted transition-colors hover:text-fg">
                     {l.label}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
@@ -196,7 +197,11 @@ export default function ContactForm() {
           {status === "sending" ? "Lähetetään…" : "Lähetä viesti"} <span aria-hidden>→</span>
         </button>
         <p className="max-w-sm text-sm text-dim">
-          Käytämme tietojasi vain yhteydenottoosi vastaamiseen. [TÄYDENNÄ: linkki tietosuojaselosteeseen]
+          Käytämme tietojasi vain yhteydenottoosi vastaamiseen. Lue lisää{" "}
+          <Link href="/tietosuoja" className="text-muted underline underline-offset-4 transition-colors hover:text-fg">
+            tietosuojaselosteesta
+          </Link>
+          .
         </p>
       </div>
 
