@@ -157,7 +157,7 @@ export const packages = [
   {
     name: "Peak",
     monthly: 249,
-    yearly: 2239,
+    yearly: 2389,
     highlighted: true,
     summary: "Kasvavalle yritykselle – kuvaamme sivuston kuvat ja videot paikan päällä.",
     includesLabel: "Kaikki Basen sisältö, ja lisäksi:",
@@ -173,7 +173,7 @@ export const packages = [
   {
     name: "Maximum",
     monthly: 369,
-    yearly: 3539,
+    yearly: 3759,
     summary: "Laajin kokonaisuus: täysi brändi-ilme, kaksi kieltä ja kattava raportointi.",
     includesLabel: "Kaikki Peakin sisältö, ja lisäksi:",
     features: [

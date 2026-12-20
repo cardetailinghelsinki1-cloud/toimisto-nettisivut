@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Mitä eroa on kuukausimaksulla ja vuosimaksulla?",
-    a: "Palvelu on sama. Kuukausimaksussa maksat kuukausittain, vuosimaksussa koko vuoden kerralla – ja edullisemmin. Esimerkiksi suosituin pakettimme Peak maksaa vuosimaksuna 2 239 €, kun kuukausimaksulla vuosi maksaa 12 × 249 € = 2 988 € – säästät 25 %.",
+    a: "Palvelu on sama. Kuukausimaksussa maksat kuukausittain, vuosimaksussa koko vuoden kerralla – ja edullisemmin. Esimerkiksi suosituin pakettimme Peak maksaa vuosimaksuna 2 389 €, kun kuukausimaksulla vuosi maksaa 12 × 249 € = 2 988 € – säästät 20 %.",
   },
   {
     q: "Miten tilaus uusiutuu ja voiko sen perua?",
