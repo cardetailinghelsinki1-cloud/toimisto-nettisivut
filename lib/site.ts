@@ -146,7 +146,7 @@ export const packages = [
   {
     name: "Base",
     monthly: 129,
-    yearly: 1119,
+    yearly: 1299,
     summary: "Selkeä ja nopea kotisivu pienelle yritykselle.",
     features: [
       "Enintään 5 sivua",
@@ -159,7 +159,7 @@ export const packages = [
   {
     name: "Peak",
     monthly: 249,
-    yearly: 2779,
+    yearly: 2239,
     highlighted: true,
     summary: "Kasvavalle yritykselle, joka haluaa erottua.",
     features: [
@@ -173,7 +173,7 @@ export const packages = [
   {
     name: "Maximum",
     monthly: 369,
-    yearly: 3869,
+    yearly: 3539,
     summary: "Premium-sivusto ja laajin kasvupaketti.",
     features: [
       "Rajaton sivumäärä",
