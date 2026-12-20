@@ -40,6 +40,7 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 ### Yhteystiedot ja juridiikka
 | Mitä | Missä |
 |---|---|
+| Yleiset sopimusehdot: luonnos. Täydennä ensimmäisen laskutusjakson alku ja mitä sivustolle tapahtuu sopimuksen päättyessä. Tarkista ehdot mieluiten juristin kanssa. | `app/sopimusehdot/page.tsx` |
 | Tietosuojaseloste: postiosoite, yhteyshenkilö ja säilytysaika. Tarkista myös palveluntarjoajat (esim. jos vaihdat Resendin Formspreehen tai otat analytiikan käyttöön). | `app/tietosuoja/page.tsx` |
 | Sähköpostiosoite: nyt `cardetailing.helsinki1@gmail.com`. Suositus: oma osoite domainista (esim. `hei@northglass.fi`) | `lib/site.ts` → `contact` |
 

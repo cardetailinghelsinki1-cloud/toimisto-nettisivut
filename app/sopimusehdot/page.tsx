@@ -1,0 +1,307 @@
+import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
+import PageHero from "@/components/sections/PageHero";
+import LegalDocument, { type LegalBlock } from "@/components/sections/LegalDocument";
+
+export const metadata = pageMetadata({
+  title: "Yleiset sopimusehdot",
+  description:
+    "Northglass Digitalin yleiset sopimusehdot: tilaus, palvelun sisältö, laskutus, sopimuskausi ja irtisanominen, vastuut ja muut ehdot.",
+  path: "/sopimusehdot",
+});
+
+// [TÄYDENNÄ] Ehdot ovat luonnos. Tarkista ne ennen käyttöönottoa, mieluiten juristin kanssa.
+const updated = "20.12.2026";
+
+const blocks: LegalBlock[] = [
+  {
+    title: "Sopimuksen syntyminen",
+    body: (
+      <>
+        <p>
+          Sopimus syntyy, kun asiakas hyväksyy yhtiön tarjouksen tai tilausvahvistuksen kirjallisesti, esimerkiksi sähköpostitse.
+          Tilausvahvistuksessa sovitaan valittu paketti, maksutapa (kuukausi- tai vuosimaksu) ja palvelun aloitusajankohta.
+        </p>
+        <p>Yhtiöllä on oikeus tarkistaa asiakkaan luottotiedot ennen sopimuksen tekemistä.</p>
+      </>
+    ),
+  },
+  {
+    title: "Palvelun sisältö",
+    body: (
+      <>
+        <p>
+          Palvelu on jatkuva verkkosivupalvelu, jossa yhtiö suunnittelee, toteuttaa, julkaisee ja ylläpitää asiakkaan verkkosivuston.
+          Palvelun tarkka sisältö määräytyy asiakkaan valitseman paketin ja tilausvahvistuksen mukaan. Pakettien ajantasaiset
+          kuvaukset löytyvät <Link href="/palvelut">Palvelut-sivulta</Link>.
+        </p>
+        <p>Kaikkiin paketteihin sisältyvät:</p>
+        <ul>
+          <li>asiakkaan tarpeisiin räätälöity suunnittelu ja toteutus</li>
+          <li>verkkosivuston ylläpito, hosting sekä tietoturva- ja ohjelmistopäivitykset</li>
+          <li>verkkotunnus ja sen uusiminen sopimuksen voimassaoloaikana</li>
+          <li>sovitut kolmannen osapuolen palvelut, kuten ajanvaraus, analytiikka ja yrityssähköposti</li>
+          <li>sivustolle tehtävät muutokset asiakkaan pyynnöstä (kohta 4)</li>
+          <li>kuvaukset paikan päällä (kohta 5)</li>
+        </ul>
+        <p>
+          Yhtiö ei toteuta verkkokauppoja eikä maksutoimintoja. Palvelun ulkopuoliset työt, kuten painotuotteet tai erilliset
+          kampanjat, sovitaan ja hinnoitellaan aina erikseen ennen työn aloittamista.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Toteutus ja julkaisu",
+    body: (
+      <>
+        <p>
+          Projekti alkaa aloituspalaverilla, jossa kartoitetaan asiakkaan tavoitteet ja tarpeet. Yhtiö laatii aikataulun, joka on
+          suuntaa antava. Tyypillinen toteutus kestää 4–8 viikkoa.
+        </p>
+        <p>
+          Asiakas toimittaa yhtiölle sovitussa aikataulussa tarvittavat tiedot, kuten palvelu- ja hintatiedot, aukioloajat ja
+          mahdolliset olemassa olevat logot ja aineistot. Asiakkaasta johtuvat viivästykset siirtävät aikataulua vastaavasti.
+        </p>
+        <p>
+          Asiakas saa sivustosta esikatselulinkin ennen julkaisua. Sivusto julkaistaan, kun asiakas on hyväksynyt sen. Jos asiakas ei
+          ole antanut palautetta 14 päivän kuluessa esikatselun toimittamisesta, yhtiöllä on oikeus julkaista sivusto.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Muutokset ja ylläpito",
+    body: (
+      <>
+        <p>
+          Yhtiö tekee kaikki sivuston muutokset asiakkaan puolesta. Asiakas voi pyytää muutoksia puhelimitse, tekstiviestillä tai
+          sähköpostitse. Pienet muutokset, kuten aukioloaikojen, hintojen, tekstien ja kuvien päivitykset, tehdään viipymättä,
+          pääsääntöisesti saman tai seuraavan arkipäivän aikana.
+        </p>
+        <p>
+          Muutokset sisältyvät palvelun hintaan kohtuullisen käytön puitteissa. Laajemmat kokonaisuudet, kuten uudet sivukokonaisuudet,
+          sivuston täydellinen uudistus tai paketin sisällön ylittävät ominaisuudet, sovitaan erikseen. Yhtiö kertoo aina etukäteen,
+          jos pyydetty muutos ei sisälly asiakkaan pakettiin.
+        </p>
+        <p>
+          Asiakkaalle ei anneta sivuston ylläpitotunnuksia. Tämä on osa palvelumallia, jossa yhtiö vastaa sivuston teknisestä
+          toimivuudesta ja laadusta.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Kuvaukset",
+    body: (
+      <>
+        <p>
+          Kuvaukset paikan päällä sisältyvät palvelun hintaan kohtuullisen käytön puitteissa pääkaupunkiseudulla (Helsinki, Espoo,
+          Vantaa ja Kauniainen). Kuvaus voidaan tehdä projektin alussa ja aina, kun asiakas haluaa päivittää sivuston kuva- tai
+          videosisältöä. Kuvausten ajankohdasta sovitaan yhdessä.
+        </p>
+        <p>Pääkaupunkiseudun ulkopuolella tehtävien kuvausten matka- ja muista kustannuksista sovitaan erikseen.</p>
+        <p>
+          Asiakas voi siirtää sovittua kuvausta maksutta, kun siitä ilmoitetaan viimeistään 24 tuntia ennen sovittua aikaa. Jos
+          kuvausta ei voida toteuttaa asiakkaasta johtuvasta syystä ilman ennakkoilmoitusta, kuvauskerta katsotaan käytetyksi.
+        </p>
+        <p>
+          Asiakas vastaa siitä, että kuvattaviin tiloihin on pääsy sovittuna aikana ja että kuvattavat henkilöt ovat antaneet luvan
+          kuvien käyttöön.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Hinnat, laskutus ja maksut",
+    body: (
+      <>
+        <p>
+          Palvelun hinta on kiinteä ja määräytyy valitun paketin mukaan. Erillistä aloitusmaksua ei ole. Hinnat ilmoitetaan ilman
+          arvonlisäveroa, ja laskuun lisätään kulloinkin voimassa oleva arvonlisävero.
+        </p>
+        <p>
+          Kuukausimaksu laskutetaan kuukausittain etukäteen. Vuosimaksu laskutetaan kerran vuodessa etukäteen, ja se on
+          kuukausimaksua edullisempi. Ensimmäinen laskutusjakso alkaa [TÄYDENNÄ: esim. sopimuksen allekirjoituspäivästä tai
+          sivuston julkaisusta].
+        </p>
+        <p>
+          Laskun maksuehto on 14 päivää netto. Viivästyneestä maksusta peritään korkolain mukainen viivästyskorko ja
+          kohtuulliset perintäkulut. Jos lasku on maksamatta yli 30 päivää eräpäivästä, yhtiöllä on oikeus keskeyttää palvelu,
+          kunnes erääntyneet maksut on suoritettu. Keskeytyksestä ilmoitetaan asiakkaalle etukäteen.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Sopimuskausi, uusiutuminen ja irtisanominen",
+    body: (
+      <>
+        <p>
+          Sopimus on voimassa valitun laskutusjakson kerrallaan: vuosimaksussa vuoden ja kuukausimaksussa kuukauden maksupäivästä
+          alkaen. Sopimus uusiutuu automaattisesti seuraavalle samanpituiselle jaksolle, ellei asiakas irtisano sitä.
+        </p>
+        <p>
+          Asiakas voi irtisanoa sopimuksen milloin tahansa ilmoittamalla siitä kirjallisesti, esimerkiksi sähköpostitse, ennen
+          seuraavan laskutusjakson alkua. Sopimus päättyy tällöin kuluvan jakson lopussa. Jo maksettua jaksoa ei hyvitetä.
+        </p>
+        <p>
+          Yhtiöllä on oikeus purkaa sopimus päättymään välittömästi, jos asiakas olennaisesti rikkoo sopimusta eikä korjaa
+          laiminlyöntiään kohtuullisessa ajassa kirjallisesta huomautuksesta huolimatta, tai jos sivustolle pyydetään lainvastaista
+          sisältöä.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Sopimuksen päättyminen",
+    body: (
+      <>
+        <p>
+          Verkkotunnus rekisteröidään asiakkaan nimiin, ja asiakas omistaa sen myös sopimuksen päätyttyä. Yhtiö avustaa
+          verkkotunnuksen siirrossa asiakkaan valitsemalle palveluntarjoajalle.
+        </p>
+        <p>
+          Asiakkaan toimittamat aineistot palautetaan tai luovutetaan asiakkaalle pyynnöstä. [TÄYDENNÄ: mitä sivustolle ja yhtiön
+          tuottamille kuville tapahtuu sopimuksen päättyessä – esimerkiksi poistuuko sivusto käytöstä vai voiko asiakas lunastaa sen.]
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Asiakkaan vastuut",
+    body: (
+      <>
+        <p>Asiakas vastaa siitä, että:</p>
+        <ul>
+          <li>yhtiölle annetut tiedot palveluista, hinnoista ja yrityksestä ovat oikeita ja ajantasaisia</li>
+          <li>asiakkaan toimittamien tekstien, kuvien, logojen ja muiden aineistojen käyttöoikeudet ovat kunnossa</li>
+          <li>sivuston sisältö ja asiakkaan liiketoiminta ovat lain ja hyvän tavan mukaisia</li>
+          <li>asiakkaalla on nimetty yhteyshenkilö, joka voi hyväksyä sivuston ja vastata yhtiön kysymyksiin</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    title: "Tekijänoikeudet ja käyttöoikeudet",
+    body: (
+      <>
+        <p>
+          Asiakkaan toimittamien aineistojen oikeudet säilyvät asiakkaalla. Yhtiön tuottamien suunnitelmien, koodin, kuvien ja videoiden
+          tekijänoikeudet säilyvät yhtiöllä. Asiakas saa sopimuksen voimassaoloaikana käyttöoikeuden yhtiön tuottamiin kuviin ja
+          videoihin sivustollaan ja muussa omassa markkinoinnissaan, kuten sosiaalisessa mediassa.
+        </p>
+        <p>
+          Yhtiöllä on oikeus esitellä toteuttamaansa sivustoa referenssinä omassa markkinoinnissaan, ellei asiakkaan kanssa ole toisin
+          sovittu.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Kolmannen osapuolen palvelut",
+    body: (
+      <p>
+        Sivustolla voidaan käyttää kolmannen osapuolen palveluja, kuten ajanvaraus-, arvostelu-, analytiikka- ja sähköpostipalveluja.
+        Näihin palveluihin sovelletaan myös niiden tarjoajien omia ehtoja. Yhtiö ottaa sovitut palvelut käyttöön ja huolehtii niiden
+        toimivuudesta sivustolla, mutta ei vastaa kolmansien osapuolten palveluiden katkoksista, muutoksista tai hinnoittelun
+        muutoksista. Jos jokin palvelu lakkaa tai muuttuu olennaisesti, yhtiö ehdottaa asiakkaalle korvaavaa ratkaisua.
+      </p>
+    ),
+  },
+  {
+    title: "Palvelun saatavuus ja virheet",
+    body: (
+      <>
+        <p>
+          Yhtiö pyrkii pitämään sivuston jatkuvasti saatavilla ja korjaa havaitut virheet viipymättä. Lyhyet katkokset huolto- ja
+          päivitystöiden tai palveluntarjoajien häiriöiden vuoksi ovat mahdollisia, eikä yhtiö takaa keskeytyksetöntä toimintaa.
+        </p>
+        <p>
+          Jos sivustossa on yhtiöstä johtuva virhe, asiakkaan tulee ilmoittaa siitä yhtiölle kohtuullisessa ajassa virheen
+          havaitsemisesta. Yhtiö korjaa virheen maksutta. Palvelu ei ole virheellinen, jos poikkeama johtuu asiakkaan antamista
+          tiedoista tai ohjeista.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Vastuunrajoitus",
+    body: (
+      <p>
+        Yhtiö vastaa vain välittömistä vahingoista, jotka ovat aiheutuneet yhtiön tuottamuksesta. Yhtiö ei vastaa välillisistä
+        vahingoista, kuten saamatta jääneestä tulosta tai liikevaihdon menetyksestä. Yhtiön vastuu on kaikissa tapauksissa rajattu
+        enintään kolmen (3) kuukauden palvelumaksuja vastaavaan määrään. Vastuunrajoitus ei koske vahinkoa, joka on aiheutettu
+        tahallisesti tai törkeällä huolimattomuudella.
+      </p>
+    ),
+  },
+  {
+    title: "Luottamuksellisuus ja tietosuoja",
+    body: (
+      <p>
+        Osapuolet sitoutuvat pitämään luottamuksellisina toistensa liikesalaisuudet ja muut luottamukselliset tiedot. Yhtiö käsittelee
+        henkilötietoja tietosuojalainsäädännön mukaisesti. Lisätietoja on <Link href="/tietosuoja">tietosuojaselosteessa</Link>.
+        Jos yhtiö käsittelee asiakkaan lukuun tämän asiakkaiden henkilötietoja, esimerkiksi sivuston lomakkeiden kautta, osapuolet
+        sopivat tarvittaessa erillisestä henkilötietojen käsittelysopimuksesta.
+      </p>
+    ),
+  },
+  {
+    title: "Ylivoimainen este",
+    body: (
+      <p>
+        Osapuoli ei ole vastuussa viivästyksestä tai vahingosta, joka johtuu sen vaikutusmahdollisuuksien ulkopuolella olevasta
+        esteestä, jota se ei ole voinut kohtuudella ottaa huomioon sopimusta tehtäessä. Tällaisia ovat esimerkiksi laajat
+        tietoliikenne- tai sähkökatkot, palveluntarjoajien vakavat häiriöt, luonnonilmiöt ja viranomaisten toimet. Esteestä on
+        ilmoitettava toiselle osapuolelle viipymättä.
+      </p>
+    ),
+  },
+  {
+    title: "Ehtojen ja hintojen muuttaminen",
+    body: (
+      <p>
+        Yhtiöllä on oikeus muuttaa näitä ehtoja ja palvelun hintoja. Muutoksista ilmoitetaan asiakkaalle kirjallisesti vähintään 30
+        päivää ennen niiden voimaantuloa. Jos asiakas ei hyväksy muutosta, hänellä on oikeus irtisanoa sopimus päättymään ennen
+        muutoksen voimaantuloa. Hinnanmuutokset tulevat voimaan aikaisintaan seuraavan laskutusjakson alusta.
+      </p>
+    ),
+  },
+  {
+    title: "Sovellettava laki ja erimielisyydet",
+    body: (
+      <p>
+        Sopimukseen sovelletaan Suomen lakia. Osapuolet pyrkivät ratkaisemaan erimielisyydet ensisijaisesti neuvottelemalla. Jos
+        sopuun ei päästä, riidat ratkaistaan Helsingin käräjäoikeudessa.
+      </p>
+    ),
+  },
+];
+
+export default function Page() {
+  return (
+    <>
+      <PageHero
+        index="01"
+        label="Sopimusehdot"
+        title="Yleiset sopimusehdot."
+        intro="Selkeät pelisäännöt kumppanuudellemme: tilaus, palvelun sisältö, laskutus, sopimuskausi ja irtisanominen."
+        meta={[["Voimassa", `${updated} alkaen`]]}
+      />
+      <LegalDocument
+        blocks={blocks}
+        label="Sopimusehtojen sisältö"
+        intro={
+          <p>
+            Näitä yleisiä sopimusehtoja sovelletaan Northglass Digitalin (Y-tunnus {site.contact.businessId}, jäljempänä ”yhtiö”) ja sen
+            asiakkaiden (jäljempänä ”asiakas”) välisiin sopimuksiin. Palvelu on tarkoitettu yrityksille ja muille
+            elinkeinonharjoittajille. Jos tilausvahvistuksessa on sovittu näistä ehdoista poikkeavasti, sovelletaan
+            tilausvahvistuksen ehtoja.
+          </p>
+        }
+      />
+    </>
+  );
+}

@@ -6,6 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: new URL(l.href, site.url).toString(),
     lastModified: new Date(),
     changeFrequency: "monthly",
-    priority: l.href === "/" ? 1 : l.href === "/tietosuoja" ? 0.3 : 0.8,
+    priority: l.href === "/" ? 1 : l.href === "/tietosuoja" || l.href === "/sopimusehdot" ? 0.3 : 0.8,
   }));
 }

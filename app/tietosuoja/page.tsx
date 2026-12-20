@@ -2,6 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import PageHero from "@/components/sections/PageHero";
+import LegalDocument, { type LegalBlock } from "@/components/sections/LegalDocument";
 
 export const metadata = pageMetadata({
   title: "Tietosuojaseloste",
@@ -13,9 +14,7 @@ export const metadata = pageMetadata({
 // [TÄYDENNÄ] Tarkista seloste ennen julkaisua, erityisesti kohdat, joissa on [TÄYDENNÄ]-merkintä.
 const updated = "19.12.2026";
 
-type Block = { title: string; body: React.ReactNode };
-
-const blocks: Block[] = [
+const blocks: LegalBlock[] = [
   {
     title: "Rekisterinpitäjä",
     body: (
@@ -165,21 +164,7 @@ export default function Page() {
         intro="Kerromme avoimesti, mitä tietoja keräämme, mihin niitä käytämme ja miten voit hallita omia tietojasi."
         meta={[["Päivitetty", updated]]}
       />
-      <section aria-label="Selosteen sisältö" className="border-t border-line">
-        <div className="container-x py-[var(--section-y)]">
-          <ol className="mx-auto grid max-w-4xl gap-14">
-            {blocks.map((b, i) => (
-              <li key={b.title} className="grid gap-4 md:grid-cols-[4rem_minmax(0,1fr)]">
-                <span className="font-mono text-[0.68rem] tracking-[0.16em] text-dim md:pt-2">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h2 className="display text-[clamp(1.8rem,3vw,2.4rem)]">{b.title}</h2>
-                  <div className="prose-policy mt-5">{b.body}</div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <LegalDocument blocks={blocks} label="Selosteen sisältö" />
     </>
   );
 }

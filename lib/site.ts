@@ -29,8 +29,12 @@ export const navLinks = [
   { href: "/yhteystiedot", label: "Yhteystiedot" },
 ] as const;
 
-/** Alatunnisteen Sivut-valikko: päävalikon sivut + tietosuojaseloste (ei ylävalikossa). */
-export const footerLinks = [...navLinks, { href: "/tietosuoja", label: "Tietosuojaseloste" }] as const;
+/** Alatunnisteen Sivut-valikko: päävalikon sivut + sopimusehdot ja tietosuojaseloste (ei ylävalikossa). */
+export const footerLinks = [
+  ...navLinks,
+  { href: "/sopimusehdot", label: "Yleiset sopimusehdot" },
+  { href: "/tietosuoja", label: "Tietosuojaseloste" },
+] as const;
 
 export type ServiceIcon = "web" | "brand" | "seo" | "ai" | "camera" | "key";
 
