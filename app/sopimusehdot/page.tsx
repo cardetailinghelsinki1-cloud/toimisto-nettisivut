@@ -123,8 +123,8 @@ const blocks: LegalBlock[] = [
         </p>
         <p>
           Kuukausimaksu laskutetaan kuukausittain etukäteen. Vuosimaksu laskutetaan kerran vuodessa etukäteen, ja se on
-          kuukausimaksua edullisempi. Ensimmäinen laskutusjakso alkaa [TÄYDENNÄ: esim. sopimuksen allekirjoituspäivästä tai
-          sivuston julkaisusta].
+          kuukausimaksua edullisempi. Ensimmäinen laskutusjakso alkaa sivuston julkaisupäivästä. Toteutusvaiheesta ennen julkaisua ei
+          laskuteta erikseen.
         </p>
         <p>
           Laskun maksuehto on 14 päivää netto. Viivästyneestä maksusta peritään korkolain mukainen viivästyskorko ja
@@ -139,8 +139,8 @@ const blocks: LegalBlock[] = [
     body: (
       <>
         <p>
-          Sopimus on voimassa valitun laskutusjakson kerrallaan: vuosimaksussa vuoden ja kuukausimaksussa kuukauden maksupäivästä
-          alkaen. Sopimus uusiutuu automaattisesti seuraavalle samanpituiselle jaksolle, ellei asiakas irtisano sitä.
+          Sopimus on voimassa valitun laskutusjakson kerrallaan: vuosimaksussa vuoden ja kuukausimaksussa kuukauden kerrallaan
+          sivuston julkaisupäivästä alkaen. Sopimus uusiutuu automaattisesti seuraavalle samanpituiselle jaksolle, ellei asiakas irtisano sitä.
         </p>
         <p>
           Asiakas voi irtisanoa sopimuksen milloin tahansa ilmoittamalla siitä kirjallisesti, esimerkiksi sähköpostitse, ennen
