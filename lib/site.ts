@@ -184,6 +184,15 @@ export const packages = [
   },
 ] as const;
 
+/**
+ * Vuosimaksun säästö verrattuna 12 kuukausimaksuun, pyöristettynä alaspäin
+ * 5 prosenttiyksikön tarkkuuteen (ei koskaan luvata enempää kuin todellinen säästö).
+ */
+export function yearlySaving(pkg: { monthly: number; yearly: number }) {
+  const pct = (1 - pkg.yearly / (pkg.monthly * 12)) * 100;
+  return Math.max(0, Math.floor(pct / 5) * 5);
+}
+
 /** Peruspilarit, jotka sisältyvät jokaiseen pakettiin. */
 export const included = [
   { title: "Räätälöity suunnittelu", text: "Ei valmispohjia – jokainen sivusto suunnitellaan juuri sinun yrityksellesi." },

@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Mitä eroa on kuukausimaksulla ja vuosimaksulla?",
-    a: "Palvelu on sama. Kuukausimaksussa maksat kuukausittain, vuosimaksussa koko vuoden kerralla – ja edullisemmin. Esimerkiksi Base maksaa vuosimaksuna 1 119 €, kun kuukausimaksulla vuosi maksaa 12 × 129 € = 1 548 €.",
+    a: "Palvelu on sama. Kuukausimaksussa maksat kuukausittain, vuosimaksussa koko vuoden kerralla – ja edullisemmin. Esimerkiksi Base maksaa vuosimaksuna 1 119 €, kun kuukausimaksulla vuosi maksaa 12 × 129 € = 1 548 € – säästät yli 25 %.",
   },
   {
     q: "Miten tilaus uusiutuu ja voiko sen perua?",

@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { included, packages, terms } from "@/lib/site";
+import { included, packages, terms, yearlySaving } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -19,7 +19,8 @@ type Props = { index?: string };
  * sekä kaikkiin paketteihin sisältyvät peruspilarit ja tilauksen ehdot.
  */
 export default function Pricing({ index = "03" }: Props) {
-  const [mode, setMode] = useState<"monthly" | "yearly">("monthly");
+  const [mode, setMode] = useState<"monthly" | "yearly">("yearly");
+  const maxSaving = Math.max(...packages.map(yearlySaving));
   const root = useRef<HTMLElement>(null);
   const id = useId();
 
@@ -47,8 +48,8 @@ export default function Pricing({ index = "03" }: Props) {
         <div role="radiogroup" aria-label="Maksutapa" className="mt-12 inline-flex rounded-full border border-line-strong p-1">
           {(
             [
-              ["monthly", "Kuukausimaksu"],
               ["yearly", "Vuosimaksu"],
+              ["monthly", "Kuukausimaksu"],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -57,23 +58,35 @@ export default function Pricing({ index = "03" }: Props) {
               role="radio"
               aria-checked={mode === value}
               onClick={() => setMode(value)}
-              className={`relative rounded-full px-5 py-2.5 text-sm transition-colors duration-300 ${
+              className={`relative flex items-center gap-2.5 whitespace-nowrap rounded-full px-4 py-2.5 text-sm sm:px-5 transition-colors duration-300 ${
                 mode === value ? "bg-fg text-ink" : "text-muted hover:text-fg"
               }`}
             >
               {label}
+              {value === "yearly" && maxSaving > 0 && (
+                <span
+                  className={`whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] ${
+                    mode === value ? "bg-ink text-fg" : "border border-line-strong text-fg"
+                  }`}
+                >
+                  <span className="hidden sm:inline">Säästä jopa </span>
+                  <span className="sm:hidden">jopa −</span>
+                  {maxSaving} %
+                </span>
+              )}
             </button>
           ))}
         </div>
         <p id={`${id}-note`} className="mt-4 text-sm text-dim">
           {mode === "monthly"
             ? "Kuukausimaksu veloitetaan kuukausittain ja uusiutuu automaattisesti – voit perua ennen seuraavaa kuukautta. Hinnat alv 0 %."
-            : "Vuosimaksu veloitetaan kerran vuodessa ja on kuukausimaksua edullisempi. Uusiutuu automaattisesti – voit perua ennen seuraavaa vuotta. Hinnat alv 0 %."}
+            : "Vuosimaksu veloitetaan kerran vuodessa ja on aina kuukausimaksua edullisempi. Säästö on laskettu verrattuna 12 kuukausimaksuun. Uusiutuu automaattisesti – voit perua ennen seuraavaa vuotta. Hinnat alv 0 %."}
         </p>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {packages.map((pkg) => {
             const hl = "highlighted" in pkg && pkg.highlighted;
+            const saving = yearlySaving(pkg);
             return (
               <article
                 key={pkg.name}
@@ -96,6 +109,24 @@ export default function Pricing({ index = "03" }: Props) {
                     <span className="font-serif text-6xl tabular-nums">{eur(mode === "monthly" ? pkg.monthly : pkg.yearly)} €</span>
                     <span className="text-sm text-muted">{mode === "monthly" ? "/ kk" : "/ vuosi"}</span>
                   </p>
+                  {mode === "yearly" ? (
+                    <p data-price className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+                      {saving > 0 && (
+                        <span className="rounded-full bg-fg px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink">
+                          Säästä {saving} %
+                        </span>
+                      )}
+                      <span className="text-muted">
+                        vs. <s className="text-dim">{eur(pkg.monthly * 12)} €</s> kuukausimaksulla
+                      </span>
+                    </p>
+                  ) : (
+                    saving > 0 && (
+                      <p data-price className="mt-3 text-sm text-muted">
+                        Vuosimaksulla säästät {saving} % – {eur(pkg.yearly)} € / vuosi.
+                      </p>
+                    )
+                  )}
                 </div>
                 <ul className="mt-8 grid gap-3" aria-label={`${pkg.name} sisältää`}>
                   {pkg.features.map((f) => (
