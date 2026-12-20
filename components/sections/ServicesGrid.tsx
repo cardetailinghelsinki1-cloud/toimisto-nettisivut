@@ -62,7 +62,7 @@ function ServiceCard({
           {show3d ? (
             <IconCanvas
               icon={service.icon}
-              count={tier === "high" ? 2200 : 1000}
+              count={tier === "high" ? 2600 : 1400}
               hovered={hovered}
               still={still}
               dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}

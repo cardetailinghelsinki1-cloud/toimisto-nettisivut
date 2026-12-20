@@ -19,7 +19,7 @@ const vertex = /* glsl */ `
     p += 0.015 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 30.0), sin(uTime + aSeed * 20.0));
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * (0.6 + aSeed * 0.8) * uPixelRatio * (4.0 / -mv.z);
+    gl_PointSize = uSize * (0.85 + aSeed * 0.3) * uPixelRatio * (4.0 / -mv.z);
     vAlpha = 0.45 + 0.55 * smoothstep(-1.2, 1.2, p.z);
   }
 `;
@@ -75,7 +75,7 @@ export default function ParticleIcon({ icon, count, hovered, still }: Props) {
           uTime: { value: 0 },
           uSpread: { value: 0 },
           uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) },
-          uSize: { value: 4.2 },
+          uSize: { value: 3.1 },
         },
         vertexShader: vertex,
         fragmentShader: fragment,

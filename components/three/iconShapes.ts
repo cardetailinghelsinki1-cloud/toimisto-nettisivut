@@ -1,106 +1,88 @@
 import type { ServiceIcon } from "@/lib/site";
 
 /**
- * Palveluikonien 3D-pistepilvet. Jokainen muoto rakennetaan yksinkertaisista
- * pinnoista (torus, laatikko, sylinteri, pallo), joten mitään malleja ei tarvitse ladata.
+ * Palveluikonien 3D-pistepilvet. Muodot rakennetaan ääriviivoista ja särmistä,
+ * joille pisteet jaetaan tasavälein – näin siluetti erottuu selkeästi.
  * Koordinaatit noin -1…1.
  */
 type Pt = [number, number, number];
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const J = 0.006; // pieni hajonta, ettei viiva näytä koneelliselta
 
-function torus(n: number, R: number, r: number, c: Pt = [0, 0, 0], rotX = 0): Pt[] {
+const jit = ([x, y, z]: Pt, j = J): Pt => [x + rand(-j, j), y + rand(-j, j), z + rand(-j, j)];
+
+/** Tasavälinen jana. */
+function line(n: number, a: Pt, b: Pt, j = J): Pt[] {
   const out: Pt[] = [];
   for (let i = 0; i < n; i++) {
-    const u = Math.random() * Math.PI * 2;
+    const t = n === 1 ? 0.5 : i / (n - 1);
+    out.push(jit([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], j));
+  }
+  return out;
+}
+
+/** Suljettu murtoviiva (pisteet jaetaan pituuden mukaan). */
+function polyline(n: number, pts: Pt[], closed = true): Pt[] {
+  const segs: [Pt, Pt][] = [];
+  for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) segs.push([pts[i], pts[(i + 1) % pts.length]]);
+  const len = segs.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
+  const total = len.reduce((s, l) => s + l, 0);
+  return segs.flatMap(([a, b], i) => line(Math.max(2, Math.round((n * len[i]) / total)), a, b));
+}
+
+/** Ympyrä (rengas) tasossa XY, tasavälein; thick > 0 tekee siitä putken. */
+function ring(n: number, r: number, c: Pt = [0, 0, 0], thick = 0, plane: "xy" | "xz" | "yz" = "xy"): Pt[] {
+  const out: Pt[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
     const v = Math.random() * Math.PI * 2;
-    const x = (R + r * Math.cos(v)) * Math.cos(u);
-    let y = (R + r * Math.cos(v)) * Math.sin(u);
-    let z = r * Math.sin(v);
-    if (rotX) {
-      const cy = y * Math.cos(rotX) - z * Math.sin(rotX);
-      const cz = y * Math.sin(rotX) + z * Math.cos(rotX);
-      y = cy;
-      z = cz;
+    const rr = r + (thick ? Math.cos(v) * thick : 0);
+    const dz = thick ? Math.sin(v) * thick : 0;
+    const u = Math.cos(a) * rr;
+    const w = Math.sin(a) * rr;
+    const p: Pt = plane === "xy" ? [u, w, dz] : plane === "xz" ? [u, dz, w] : [dz, u, w];
+    out.push(jit([p[0] + c[0], p[1] + c[1], p[2] + c[2]]));
+  }
+  return out;
+}
+
+/** Laatikon 12 särmää tasavälein. */
+function boxEdges(n: number, w: number, h: number, d: number, c: Pt = [0, 0, 0]): Pt[] {
+  const [x, y, z] = [w / 2, h / 2, d / 2];
+  const P = (sx: number, sy: number, sz: number): Pt => [c[0] + sx * x, c[1] + sy * y, c[2] + sz * z];
+  const edges: [Pt, Pt][] = [];
+  for (const s of [-1, 1])
+    for (const t of [-1, 1]) {
+      edges.push([P(-1, s, t), P(1, s, t)]);
+      edges.push([P(s, -1, t), P(s, 1, t)]);
+      edges.push([P(s, t, -1), P(s, t, 1)]);
     }
-    out.push([x + c[0], y + c[1], z + c[2]]);
+  const len = edges.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
+  const total = len.reduce((s, l) => s + l, 0);
+  return edges.flatMap(([a, b], i) => line(Math.max(2, Math.round((n * len[i]) / total)), a, b));
+}
+
+/** Pallon pinta tasavälein (kultainen spiraali). */
+function sphere(n: number, r: number, c: Pt = [0, 0, 0]): Pt[] {
+  const out: Pt[] = [];
+  const g = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (i / (n - 1)) * 2;
+    const rad = Math.sqrt(1 - y * y);
+    out.push(jit([Math.cos(g * i) * rad * r + c[0], y * r + c[1], Math.sin(g * i) * rad * r + c[2]]));
   }
   return out;
 }
 
-/** Laatikon pinta (tai vain reunat, kun edges = true) */
-function box(n: number, w: number, h: number, d: number, c: Pt = [0, 0, 0], edges = false): Pt[] {
+/** Tekoälyn "kipinä": nelisakarainen tähti (astroidi), jolla on paksuutta. */
+function sparkle(n: number, r: number, c: Pt, depth = 0.12): Pt[] {
   const out: Pt[] = [];
+  const outline = (t: number): [number, number] => [Math.sign(Math.cos(t)) * Math.abs(Math.cos(t)) ** 3, Math.sign(Math.sin(t)) * Math.abs(Math.sin(t)) ** 3];
   for (let i = 0; i < n; i++) {
-    let x = rand(-w / 2, w / 2);
-    let y = rand(-h / 2, h / 2);
-    let z = rand(-d / 2, d / 2);
-    const axis = Math.floor(Math.random() * 3);
-    if (edges) {
-      // Kiinnitä kaksi koordinaattia reunaan → särmät
-      const sx = Math.random() < 0.5 ? -1 : 1;
-      const sy = Math.random() < 0.5 ? -1 : 1;
-      if (axis === 0) { y = (sx * h) / 2; z = (sy * d) / 2; }
-      if (axis === 1) { x = (sx * w) / 2; z = (sy * d) / 2; }
-      if (axis === 2) { x = (sx * w) / 2; y = (sy * h) / 2; }
-    } else {
-      const s = Math.random() < 0.5 ? -1 : 1;
-      if (axis === 0) x = (s * w) / 2;
-      if (axis === 1) y = (s * h) / 2;
-      if (axis === 2) z = (s * d) / 2;
-    }
-    out.push([x + c[0], y + c[1], z + c[2]]);
-  }
-  return out;
-}
-
-function cylinder(n: number, r: number, len: number, c: Pt = [0, 0, 0], axis: "x" | "y" | "z" = "z", caps = true): Pt[] {
-  const out: Pt[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const cap = caps && Math.random() < 0.3;
-    const rr = cap ? r * Math.sqrt(Math.random()) : r;
-    const t = cap ? (Math.random() < 0.5 ? -len / 2 : len / 2) : rand(-len / 2, len / 2);
-    const p: Pt =
-      axis === "z" ? [Math.cos(a) * rr, Math.sin(a) * rr, t] : axis === "y" ? [Math.cos(a) * rr, t, Math.sin(a) * rr] : [t, Math.cos(a) * rr, Math.sin(a) * rr];
-    out.push([p[0] + c[0], p[1] + c[1], p[2] + c[2]]);
-  }
-  return out;
-}
-
-function sphere(n: number, r: number, c: Pt = [0, 0, 0], fill = false): Pt[] {
-  const out: Pt[] = [];
-  for (let i = 0; i < n; i++) {
-    const th = Math.random() * Math.PI * 2;
-    const ph = Math.acos(2 * Math.random() - 1);
-    const rr = fill ? r * Math.cbrt(Math.random()) : r;
-    out.push([rr * Math.sin(ph) * Math.cos(th) + c[0], rr * Math.sin(ph) * Math.sin(th) + c[1], rr * Math.cos(ph) + c[2]]);
-  }
-  return out;
-}
-
-function octahedron(n: number, r: number, stretchY = 1.4): Pt[] {
-  const out: Pt[] = [];
-  for (let i = 0; i < n; i++) {
-    // Satunnainen piste |x|+|y|+|z| = 1 -pinnalla
-    let a = Math.random();
-    let b = Math.random();
-    if (a + b > 1) { a = 1 - a; b = 1 - b; }
-    const c = 1 - a - b;
-    const s = () => (Math.random() < 0.5 ? -1 : 1);
-    out.push([a * s() * r, b * s() * r * stretchY, c * s() * r]);
-  }
-  return out;
-}
-
-function line(n: number, from: Pt, to: Pt, jitter = 0.015): Pt[] {
-  const out: Pt[] = [];
-  for (let i = 0; i < n; i++) {
-    const t = Math.random();
-    out.push([
-      from[0] + (to[0] - from[0]) * t + rand(-jitter, jitter),
-      from[1] + (to[1] - from[1]) * t + rand(-jitter, jitter),
-      from[2] + (to[2] - from[2]) * t + rand(-jitter, jitter),
-    ]);
+    const t = (i / n) * Math.PI * 2;
+    const [x, y] = outline(t);
+    const z = (i % 3 === 0 ? -1 : i % 3 === 1 ? 1 : 0) * depth;
+    out.push(jit([c[0] + x * r, c[1] + y * r, c[2] + z]));
   }
   return out;
 }
@@ -110,59 +92,76 @@ export function iconPoints(icon: ServiceIcon, count: number): Float32Array {
   const n = (x: number) => Math.max(8, Math.round(x * k));
   let pts: Pt[] = [];
   switch (icon) {
-    case "web": // Selainikkuna: kehys, yläpalkki ja sisältölohkot
+    case "web": // Selainikkuna: kehys, yläpalkki, painikkeet ja sisältölohkot
       pts = [
-        ...box(n(360), 1.9, 1.3, 0.08, [0, 0, 0], true),
-        ...line(n(90), [-0.95, 0.42, 0], [0.95, 0.42, 0]),
-        ...sphere(n(30), 0.035, [-0.82, 0.54, 0], true),
-        ...sphere(n(30), 0.035, [-0.7, 0.54, 0], true),
-        ...box(n(170), 0.8, 0.42, 0.04, [-0.4, 0.05, 0.12]),
-        ...box(n(160), 0.6, 0.62, 0.04, [0.5, -0.05, 0.22]),
-        ...line(n(60), [-0.8, -0.35, 0.05], [0.05, -0.35, 0.05]),
-        ...line(n(50), [-0.8, -0.48, 0.05], [-0.2, -0.48, 0.05]),
+        ...boxEdges(n(330), 1.9, 1.3, 0.1),
+        ...line(n(90), [-0.95, 0.4, 0.05], [0.95, 0.4, 0.05]),
+        ...ring(n(24), 0.04, [-0.82, 0.53, 0.05]),
+        ...ring(n(24), 0.04, [-0.7, 0.53, 0.05]),
+        ...ring(n(24), 0.04, [-0.58, 0.53, 0.05]),
+        ...polyline(n(120), [[-0.82, 0.25, 0.1], [0.05, 0.25, 0.1], [0.05, -0.15, 0.1], [-0.82, -0.15, 0.1]]),
+        ...polyline(n(110), [[0.2, 0.25, 0.18], [0.82, 0.25, 0.18], [0.82, -0.5, 0.18], [0.2, -0.5, 0.18]]),
+        ...line(n(55), [-0.82, -0.33, 0.1], [0.05, -0.33, 0.1]),
+        ...line(n(40), [-0.82, -0.48, 0.1], [-0.25, -0.48, 0.1]),
       ];
       break;
-    case "brand": // Fasetoitu lasisärö
-      pts = [...octahedron(n(700), 0.95, 1.35), ...line(n(80), [0, -1.28, 0], [0, 1.28, 0]), ...line(n(80), [-0.95, 0, 0], [0.95, 0, 0])];
+    case "brand": { // Fasetoitu lasisärö: oktaedrin särmät + keskiakselit
+      const T: Pt = [0, 1.02, 0], B: Pt = [0, -1.02, 0];
+      const ring4: Pt[] = [[0.72, 0, 0], [0, 0, 0.72], [-0.72, 0, 0], [0, 0, -0.72]];
+      pts = [...polyline(n(200), ring4)];
+      ring4.forEach((p) => pts.push(...line(n(85), T, p), ...line(n(85), B, p)));
+      pts.push(...line(n(60), T, B, 0.004));
       break;
-    case "seo": // Suurennuslasi
-      pts = [...torus(n(560), 0.55, 0.07, [-0.2, 0.2, 0]), ...cylinder(n(280), 0.08, 0.85, [0.45, -0.45, 0], "z").map(([x, y, z]) => {
-        // Kallista varsi 45°
-        const a = -Math.PI / 4;
-        return [z * Math.cos(a) * -1 + 0.45 + x * 0.2, z * Math.sin(a) * 1 - 0.45 + y, x * 0.8] as Pt;
-      }), ...sphere(n(120), 0.42, [-0.2, 0.2, 0], true).map(([x, y]) => [x, y, 0] as Pt)];
-      break;
-    case "ai": // Neuroverkko: pallon pinta + sisäsolmut + yhteydet
-      {
-        const nodes = sphere(14, 0.6, [0, 0, 0], true);
-        pts = [...sphere(n(520), 0.95)];
-        nodes.forEach((node) => pts.push(...sphere(n(14), 0.05, node, true)));
-        for (let i = 0; i < nodes.length; i++) {
-          pts.push(...line(n(18), nodes[i], nodes[(i + 3) % nodes.length], 0.008));
-        }
+    }
+    case "seo": { // Suurennuslasi: paksu rengas, linssin heijastus ja varsi
+      const c: Pt = [-0.2, 0.22, 0];
+      pts = [...ring(n(520), 0.56, c, 0.06), ...ring(n(110), 0.36, c).filter((p) => p[0] < c[0] && p[1] > c[1])];
+      const a: Pt = [0.2, -0.2, 0], b: Pt = [0.85, -0.85, 0];
+      for (let i = 0; i < n(300); i++) {
+        const t = Math.random();
+        const ang = Math.random() * Math.PI * 2;
+        const rr = 0.085;
+        pts.push(jit([a[0] + (b[0] - a[0]) * t + Math.cos(ang) * rr * 0.7, a[1] + (b[1] - a[1]) * t + Math.cos(ang) * rr * 0.7, Math.sin(ang) * rr]));
       }
       break;
-    case "camera": // Kamera: runko, objektiivi ja etsin
+    }
+    case "ai": // Tekoälyn kipinä: iso tähti + kaksi pientä
       pts = [
-        ...box(n(480), 1.6, 1.0, 0.6, [0, -0.08, 0]),
-        ...cylinder(n(280), 0.34, 0.5, [0, -0.08, 0.5], "z"),
-        ...torus(n(110), 0.22, 0.02, [0, -0.08, 0.76]),
-        ...box(n(110), 0.5, 0.22, 0.4, [-0.35, 0.53, 0]),
+        ...sparkle(n(620), 0.78, [-0.12, -0.06, 0]),
+        ...sparkle(n(170), 0.27, [0.6, 0.56, 0.1], 0.05),
+        ...sparkle(n(110), 0.17, [0.62, -0.6, 0.1], 0.04),
+        ...sphere(n(60), 0.06, [-0.12, -0.06, 0]),
       ];
       break;
-    case "key": // Avain: rengas, varsi ja lovet
+    case "camera": // Kamera: rungon särmät, objektiivin renkaat, etsin ja laukaisin
       pts = [
-        ...torus(n(420), 0.38, 0.09, [-0.6, 0, 0]),
-        ...cylinder(n(300), 0.08, 1.25, [0.38, 0, 0], "x"),
-        ...box(n(80), 0.12, 0.3, 0.1, [0.75, -0.18, 0]),
-        ...box(n(80), 0.12, 0.22, 0.1, [0.52, -0.14, 0]),
-        ...box(n(60), 0.12, 0.34, 0.1, [0.98, -0.2, 0]),
+        ...boxEdges(n(380), 1.6, 1.0, 0.6, [0, -0.1, 0]),
+        ...ring(n(170), 0.34, [0, -0.1, 0.32]),
+        ...ring(n(150), 0.34, [0, -0.1, 0.62]),
+        ...ring(n(100), 0.2, [0, -0.1, 0.62]),
+        ...[0, 1, 2, 3].flatMap((q) => {
+          const ang = (q / 4) * Math.PI * 2;
+          return line(n(18), [Math.cos(ang) * 0.34, -0.1 + Math.sin(ang) * 0.34, 0.32], [Math.cos(ang) * 0.34, -0.1 + Math.sin(ang) * 0.34, 0.62]);
+        }),
+        ...boxEdges(n(110), 0.5, 0.22, 0.4, [-0.35, 0.51, 0]),
+        ...ring(n(40), 0.07, [0.55, 0.45, 0], 0, "xz"),
+      ];
+      break;
+    case "key": // Avain: rengas, varsi ja lovet ääriviivoina
+      pts = [
+        ...ring(n(380), 0.38, [-0.6, 0, 0], 0.07),
+        ...ring(n(120), 0.16, [-0.6, 0, 0]),
+        ...polyline(n(330), [[-0.22, 0.07, 0], [1.05, 0.07, 0], [1.05, -0.07, 0], [-0.22, -0.07, 0]]),
+        ...polyline(n(80), [[0.92, -0.07, 0], [0.92, -0.34, 0], [1.05, -0.34, 0], [1.05, -0.07, 0]], false),
+        ...polyline(n(70), [[0.7, -0.07, 0], [0.7, -0.27, 0], [0.82, -0.27, 0], [0.82, -0.07, 0]], false),
+        ...polyline(n(60), [[0.48, -0.07, 0], [0.48, -0.22, 0], [0.6, -0.22, 0], [0.6, -0.07, 0]], false),
       ];
       break;
   }
+  // Tasainen otanta: jokainen muodon piste mukaan suhteessa, ylijäävät kierrätetään
   const out = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    const p = pts[i % pts.length];
+    const p = pts[Math.floor((i / count) * pts.length) % pts.length];
     out[i * 3] = p[0];
     out[i * 3 + 1] = p[1];
     out[i * 3 + 2] = p[2];
