@@ -69,13 +69,13 @@ export const services: Service[] = [
     title: "Brändi ja ilme",
     short: "Logo, värit ja typografia, jotka kertovat kuka olet.",
     description:
-      "Rakennamme visuaalisen identiteetin, joka erottuu kilpailijoista ja pysyy yhtenäisenä verkossa, somessa ja painotuotteissa.",
+      "Rakennamme visuaalisen identiteetin, joka erottuu kilpailijoista ja näkyy yhtenäisenä koko sivustollasi.",
     tags: ["Art direction", "Logo", "Typografia"],
     deliverables: [
       "Logo ja sen versiot",
       "Väripaletti ja fonttivalinnat",
       "Kevyt brändiohjeistus (PDF)",
-      "Somepohjat ja käyntikortti",
+      "Ilmeen soveltaminen koko sivustolle",
     ],
     icon: "brand",
   },
@@ -115,11 +115,11 @@ export const services: Service[] = [
     short: "Valokuvat ja videot liiketilastasi suoraan sivuille.",
     description:
       "Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä – projektin alussa ja aina, kun haluat päivittää sivujen kuvia. Kuvaukset sisältyvät hintaan, ilman lisäkustannuksia.",
-    tags: ["Valokuvaus", "Video", "Some-sisältö"],
+    tags: ["Valokuvaus", "Video", "Tunnelma"],
     deliverables: [
       "Kuvaukset aina tarvittaessa – sisältyy hintaan",
       "Käsitellyt kuvat verkkoon optimoituna",
-      "Lyhyt tunnelmavideo heroon ja someen",
+      "Lyhyt tunnelmavideo sivuston etusivulle",
       "Käyttöoikeudet kaikkiin kanaviin",
     ],
     icon: "camera",

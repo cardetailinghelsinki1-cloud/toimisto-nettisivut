@@ -63,7 +63,7 @@ export const projects: Project[] = [
     year: "2026",
     ...img("kahvila"),
     summary: "Lämmin ja leikkisä ilme kaupunkikahvilalle – menu, aukioloajat ja sijainti heti näkyvillä.",
-    tags: ["Brändi", "Verkkosivut", "Some"],
+    tags: ["Brändi", "Verkkosivut", "Aukioloajat"],
     concept: true,
   },
   {
