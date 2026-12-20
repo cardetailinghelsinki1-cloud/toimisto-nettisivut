@@ -146,7 +146,7 @@ export const packages = [
   {
     name: "Base",
     monthly: 129,
-    yearly: 1299,
+    yearly: 1309,
     summary: "Räätälöity ja nopea sivusto yritykselle, jolla on jo omaa kuvamateriaalia.",
     includesLabel: "Kaikki peruspilarit, ja lisäksi:",
     features: [

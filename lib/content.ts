@@ -37,7 +37,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Paljonko verkkosivut maksavat?",
-    a: "Paketit alkavat 129 €/kk tai 1 299 €/vuosi (alv 0 %). Hinta on kiinteä, eikä erillistä aloitusmaksua ole – maksat vain valitsemasi paketin kuukausi- tai vuosimaksun.",
+    a: "Paketit alkavat 129 €/kk tai 1 309 €/vuosi (alv 0 %). Hinta on kiinteä, eikä erillistä aloitusmaksua ole – maksat vain valitsemasi paketin kuukausi- tai vuosimaksun.",
   },
   {
     q: "Mitä eroa on kuukausimaksulla ja vuosimaksulla?",
