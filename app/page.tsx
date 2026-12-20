@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Premium-verkkosivut yrityksille",
   description:
-    "Northglass Digital on palveluyritysten verkkokumppani. Suunnittelemme, kuvaamme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kiinteä hinta, ei aloitusmaksua.",
+    "Northglass Digital on palveluyritysten verkkokumppani. Suunnittelemme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kiinteä hinta, ei aloitusmaksua.",
   path: "/",
 });
 
@@ -33,7 +33,7 @@ const phrases = [
   },
   {
     title: "Avaimet käteen.",
-    text: "Osaava tiimimme hoitaa sivustosi puolestasi – kuvauksista ylläpitoon ja jokaiseen muutokseen. Sinä keskityt yritykseesi, me hoidamme loput.",
+    text: "Osaava tiimimme hoitaa sivustosi puolestasi – suunnittelusta ylläpitoon ja jokaiseen muutokseen. Sinä keskityt yritykseesi, me hoidamme loput.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function Home() {
             Sivut, jotka <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
           </>
         }
-        intro="Osaava tiimimme suunnittelee, kuvaa, rakentaa ja hoitaa verkkosivusi puolestasi – yhdellä kiinteällä hinnalla. Sinä pyörität yritystä, me teemme sivuista kasvukanavan."
+        intro="Osaava tiimimme suunnittelee, rakentaa ja hoitaa verkkosivusi puolestasi – yhdellä kiinteällä hinnalla. Sinä pyörität yritystä, me teemme sivuista kasvukanavan."
         phrases={phrases}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />

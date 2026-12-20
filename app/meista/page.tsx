@@ -27,10 +27,10 @@ const values = [
 ];
 
 const reasons = [
-  { title: "Osaava tiimi hoitaa kaiken", text: "Brändi, kuvaukset, tekstit, sivut, ylläpito ja jokainen muutos – puolestasi. Yksi yhteyshenkilö, ei pallottelua eri toimittajien välillä." },
+  { title: "Osaava tiimi hoitaa kaiken", text: "Suunnittelu, tekstit, kuvat, sivut, ylläpito ja jokainen muutos – puolestasi. Yksi yhteyshenkilö, ei pallottelua eri toimittajien välillä." },
   { title: "Räätälöity, ei pohjaa", text: "Jokainen sivusto suunnitellaan alusta asti sinun yrityksellesi. Siksi se myös erottuu." },
   { title: "Nopeat ja löydettävät", text: "Tekninen laatu, hakukoneoptimointi ja tekoälyoptimointi kuuluvat jokaiseen projektiin – eivät ole lisämaksullisia jälkiajatuksia." },
-  { title: "Yksi hinta, kaikki mukana", text: "Kiinteä kuukausi- tai vuosimaksu sisältää ylläpidon, verkkotunnuksen, kuvaukset ja tarvittavat palvelut. Ei aloitusmaksua." },
+  { title: "Yksi hinta, kaikki mukana", text: "Kiinteä kuukausi- tai vuosimaksu sisältää suunnittelun, ylläpidon, verkkotunnuksen ja tarvittavat palvelut. Ei aloitusmaksua." },
 ];
 
 export default function Page() {

@@ -72,10 +72,10 @@ export const services: Service[] = [
       "Rakennamme visuaalisen identiteetin, joka erottuu kilpailijoista ja näkyy yhtenäisenä koko sivustollasi.",
     tags: ["Art direction", "Logo", "Typografia"],
     deliverables: [
-      "Logo ja sen versiot",
-      "Väripaletti ja fonttivalinnat",
-      "Kevyt brändiohjeistus (PDF)",
       "Ilmeen soveltaminen koko sivustolle",
+      "Logon viimeistely (Peak)",
+      "Täysi brändi-ilme: logo, värit ja typografia (Maximum)",
+      "Kevyt brändiohjeistus (Maximum)",
     ],
     icon: "brand",
   },
@@ -84,13 +84,13 @@ export const services: Service[] = [
     title: "Hakukoneoptimointi ja ylläpito",
     short: "Näkyvyyttä Googlessa ja sivut, jotka pysyvät kunnossa.",
     description:
-      "Teknisesti kunnossa oleva sivusto, oikeat avainsanat ja säännöllinen ylläpito. Sinä keskityt liiketoimintaan, me pidämme sivut iskussa.",
-    tags: ["SEO", "Analytiikka", "Ylläpito"],
+      "Teknisesti kunnossa oleva sivusto ja säännöllinen ylläpito. Sinä keskityt liiketoimintaan, me pidämme sivut iskussa.",
+    tags: ["SEO", "Raportointi", "Ylläpito"],
     deliverables: [
       "Tekninen hakukoneoptimointi",
-      "Avainsanatutkimus ja sisältösuositukset",
-      "Kuukausiraportti kävijöistä",
       "Päivitykset, varmuuskopiot ja tietoturva",
+      "Kävijätiedot ja raportointi (Peak)",
+      "Kattava raportointi: tilastot, yhteydenotot ja näkyvyys (Maximum)",
     ],
     icon: "seo",
   },
@@ -99,7 +99,7 @@ export const services: Service[] = [
     title: "Tekoälyoptimointi",
     short: "Löydy myös ChatGPT:n, Clauden ja Googlen tekoälyvastauksista.",
     description:
-      "Yhä useampi etsii palveluita tekoälyltä. Rakennamme sisällön ja rakenteen niin, että tekoälyhaut ymmärtävät ja suosittelevat yritystäsi.",
+      "Yhä useampi etsii palveluita tekoälyltä. Rakennamme sisällön ja rakenteen niin, että tekoälyhaut ymmärtävät ja suosittelevat yritystäsi. Sisältyy Peak- ja Maximum-paketteihin.",
     tags: ["AI-haku", "Rakenteinen data", "Sisältö"],
     deliverables: [
       "Rakenteinen data (schema.org)",
@@ -114,10 +114,10 @@ export const services: Service[] = [
     title: "Tilakuvaukset",
     short: "Valokuvat ja videot liiketilastasi suoraan sivuille.",
     description:
-      "Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä – projektin alussa ja aina, kun haluat päivittää sivujen kuvia. Kuvaukset sisältyvät hintaan, ilman lisäkustannuksia.",
+      "Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä – projektin alussa ja aina, kun haluat päivittää sivujen kuvia. Kuvaukset sisältyvät Peak- ja Maximum-paketteihin ilman lisäkustannuksia.",
     tags: ["Valokuvaus", "Video", "Tunnelma"],
     deliverables: [
-      "Kuvaukset aina tarvittaessa – sisältyy hintaan",
+      "Kuvaukset aina tarvittaessa (Peak ja Maximum)",
       "Käsitellyt kuvat verkkoon optimoituna",
       "Lyhyt tunnelmavideo sivuston etusivulle",
       "Käyttöoikeudet kaikkiin kanaviin",
@@ -129,11 +129,11 @@ export const services: Service[] = [
     title: "Avaimet käteen",
     short: "Osaava tiimimme hoitaa kaiken puolestasi – ideasta julkaisuun ja sen jälkeen.",
     description:
-      "Hoidamme koko kokonaisuuden: verkkotunnuksen, sähköpostit, ajanvarauksen, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään – olemme aina puhelun tai viestin päässä.",
+      "Hoidamme koko kokonaisuuden: verkkotunnuksen, ajanvarauksen, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään – olemme aina puhelun tai viestin päässä.",
     tags: ["Kumppanuus", "Verkkotunnus", "Kokonaisuus"],
     deliverables: [
       "Yksi yhteyshenkilö koko projektille",
-      "Verkkotunnus nimiisi, sähköpostit ja hosting",
+      "Verkkotunnus nimiisi, hosting ja varmuuskopiot",
       "Tekstit, kuvat ja sivut valmiina",
       "Aina tavoitettavissa, myös äkillisissä muutoksissa",
     ],
@@ -147,13 +147,11 @@ export const packages = [
     name: "Base",
     monthly: 129,
     yearly: 1299,
-    summary: "Selkeä ja nopea kotisivu pienelle yritykselle.",
+    summary: "Räätälöity ja nopea sivusto yritykselle, jolla on jo omaa kuvamateriaalia.",
+    includesLabel: "Kaikki peruspilarit, ja lisäksi:",
     features: [
       "Enintään 5 sivua",
-      "Mobiilioptimoitu ulkoasu",
-      "Yhteydenottolomake",
-      "Perus-hakukoneoptimointi",
-      "Ylläpito ja tietoturvapäivitykset",
+      "Media asiakkaan vanhoilta sivuilta",
     ],
   },
   {
@@ -161,28 +159,35 @@ export const packages = [
     monthly: 249,
     yearly: 2239,
     highlighted: true,
-    summary: "Kasvavalle yritykselle, joka haluaa erottua.",
+    summary: "Kasvavalle yritykselle – kuvaamme sivuston kuvat ja videot paikan päällä.",
+    includesLabel: "Kaikki Basen sisältö, ja lisäksi:",
     features: [
       "Enintään 10 sivua",
-      "Räätälöidyt animaatiot",
-      "Laajempi SEO ja tekoälyoptimointi",
-      "Brändin päivitys ja logo",
-      "Kuukausiraportti ja kehitystunnit",
+      "Kuvaukset paikan päällä – valokuvat ja videot",
+      "Logon viimeistely",
+      "Tekoälyhakunäkyvyys (AI search)",
+      "Kävijätiedot ja raportointi",
+      "Evästeasetukset – evästeilmoitus ja tietosuojaselosteen päivitys",
     ],
   },
   {
     name: "Maximum",
     monthly: 369,
     yearly: 3539,
-    summary: "Premium-sivusto ja laajin kasvupaketti.",
+    summary: "Laajin kokonaisuus: täysi brändi-ilme, kaksi kieltä ja kattava raportointi.",
+    includesLabel: "Kaikki Peakin sisältö, ja lisäksi:",
     features: [
       "Rajaton sivumäärä",
-      "3D- ja WebGL-elementit",
+      "Kieliversiot: suomi ja englanti",
       "Täysi brändi-ilme",
-      "Prioriteettituki ja jatkuva kehitys",
+      "Kattava raportointi – tilastoseuranta, yhteydenotot ja näkyvyys",
     ],
   },
 ] as const;
+
+/** Huomautus pakettien alla: Base käyttää olemassa olevaa mediaa. */
+export const packageNote =
+  "Basessa käytämme kuvia ja videoita, jotka sinulla on jo esimerkiksi nykyisillä sivuillasi. Jos valmista materiaalia ei ole, suosittelemme Peakia – silloin kuvaamme kaiken itse.";
 
 /**
  * Vuosimaksun säästö verrattuna 12 kuukausimaksuun, pyöristettynä alaspäin
@@ -196,11 +201,13 @@ export function yearlySaving(pkg: { monthly: number; yearly: number }) {
 /** Peruspilarit, jotka sisältyvät jokaiseen pakettiin. */
 export const included = [
   { title: "Räätälöity suunnittelu", text: "Ei valmispohjia – jokainen sivusto suunnitellaan juuri sinun yrityksellesi." },
-  { title: "Kuvaukset paikan päällä", text: "Kuvaamme liiketilasi ja palvelusi aina tarvittaessa ilman lisämaksua (pääkaupunkiseudulla)." },
-  { title: "Muutokset puolestasi", text: "Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa. Laita viesti – me teemme muutoksen, jopa minuuteissa." },
-  { title: "Verkkotunnus ja ylläpito", text: "Verkkotunnus rekisteröidään sinun nimiisi, ja hoidamme hostingin, päivitykset ja tietoturvan." },
-  { title: "Tarvittavat palvelut", text: "Ajanvaraus, arvostelut, analytiikka ja yrityssähköposti – käyttöönotettuina ja hintaan sisältyvinä." },
+  { title: "Animaatiot ja 3D-elementit", text: "Räätälöidyt animaatiot ja 3D-elementit, jotka tekevät sivustosta mieleenpainuvan." },
   { title: "Konvertoiva rakenne", text: "Jokainen sivu ohjaa kävijää kohti varausta, soittoa tai tarjouspyyntöä." },
+  { title: "Muutokset puolestasi", text: "Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa. Laita viesti – me teemme muutoksen, jopa minuuteissa." },
+  { title: "Verkkotunnus ja ylläpito", text: "Verkkotunnus rekisteröidään sinun nimiisi, ja hoidamme hostingin, päivitykset, tietoturvan ja varmuuskopioinnin." },
+  { title: "Tekninen hakukoneoptimointi", text: "Nopea, saavutettava ja hakukoneille selkeä sivusto heti julkaisusta lähtien." },
+  { title: "Ajanvaraus ja arvostelut", text: "Otamme käyttöön ajanvarauksen ja asiakasarvostelut osaksi sivustoasi." },
+  { title: "Yhteydenotot suoraan sinulle", text: "Lomakkeet ja muut yhteydenotot ohjataan haluamaasi sähköpostiosoitteeseen." },
 ] as const;
 
 /** Tilauksen ehdot lyhyesti. */

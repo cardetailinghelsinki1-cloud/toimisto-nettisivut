@@ -31,9 +31,7 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 ### Palvelut-sivu
 | Mitä | Missä |
 |---|---|
-| Pakettien sisällöt (hinnat ovat oikeat, sisältölistat luonnoksia) | `lib/site.ts` → `packages` |
 | Mitä sivuille tapahtuu sopimuksen päättyessä (UKK) | `lib/content.ts` → UKK |
-| Pakettien lopulliset sisällöt | `lib/site.ts` → `packages` |
 | Usein kysytyt kysymykset – tarkista vastaukset | `lib/content.ts` → `faqs` |
 | Työprosessin kestot (1 vko / 1–3 vko / 2–4 vko) | `lib/content.ts` → `processSteps` |
 

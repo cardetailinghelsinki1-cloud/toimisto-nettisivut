@@ -38,13 +38,21 @@ const blocks: LegalBlock[] = [
         </p>
         <p>Kaikkiin paketteihin sisältyvät:</p>
         <ul>
-          <li>asiakkaan tarpeisiin räätälöity suunnittelu ja toteutus</li>
-          <li>verkkosivuston ylläpito, hosting sekä tietoturva- ja ohjelmistopäivitykset</li>
+          <li>asiakkaan tarpeisiin räätälöity suunnittelu ja toteutus, mukaan lukien räätälöidyt animaatiot ja 3D-elementit</li>
+          <li>verkkosivuston ylläpito, hosting, tietoturva- ja ohjelmistopäivitykset sekä varmuuskopiointi</li>
           <li>verkkotunnus ja sen uusiminen sopimuksen voimassaoloaikana</li>
-          <li>sovitut kolmannen osapuolen palvelut, kuten ajanvaraus, analytiikka ja yrityssähköposti</li>
+          <li>tekninen hakukoneoptimointi</li>
+          <li>ajanvaraus- ja arvostelupalvelun käyttöönotto sivustolla</li>
+          <li>yhteydenottojen ohjaus asiakkaan ilmoittamaan sähköpostiosoitteeseen</li>
           <li>sivustolle tehtävät muutokset asiakkaan pyynnöstä (kohta 4)</li>
-          <li>kuvaukset paikan päällä (kohta 5)</li>
         </ul>
+        <p>
+          Base-paketissa sivustolla käytetään asiakkaan olemassa olevaa kuva- ja videomateriaalia. Peak-paketti sisältää lisäksi
+          muun muassa kuvaukset paikan päällä (kohta 5), logon viimeistelyn, tekoälyhakunäkyvyyden, kävijätietojen raportoinnin ja
+          evästeasetukset. Maximum-paketti sisältää Peakin sisällön lisäksi muun muassa suomen- ja englanninkielisen version, täyden
+          brändi-ilmeen ja kattavan raportoinnin. Sivujen enimmäismäärä on Base-paketissa 5 ja Peak-paketissa 10; Maximum-paketissa
+          sivumäärää ei ole rajattu. Yhtiö ei tarjoa yrityssähköpostipalvelua.
+        </p>
         <p>
           Yhtiö ei toteuta verkkokauppoja eikä maksutoimintoja. Palvelun ulkopuoliset työt, kuten painotuotteet tai erilliset
           kampanjat, sovitaan ja hinnoitellaan aina erikseen ennen työn aloittamista.
@@ -97,9 +105,10 @@ const blocks: LegalBlock[] = [
     body: (
       <>
         <p>
-          Kuvaukset paikan päällä sisältyvät palvelun hintaan kohtuullisen käytön puitteissa pääkaupunkiseudulla (Helsinki, Espoo,
+          Kuvaukset paikan päällä sisältyvät Peak- ja Maximum-pakettien hintaan kohtuullisen käytön puitteissa pääkaupunkiseudulla (Helsinki, Espoo,
           Vantaa ja Kauniainen). Kuvaus voidaan tehdä projektin alussa ja aina, kun asiakas haluaa päivittää sivuston kuva- tai
           videosisältöä. Kuvausten ajankohdasta sovitaan yhdessä.
+          Base-paketti ei sisällä kuvauksia.
         </p>
         <p>Pääkaupunkiseudun ulkopuolella tehtävien kuvausten matka- ja muista kustannuksista sovitaan erikseen.</p>
         <p>
@@ -203,7 +212,7 @@ const blocks: LegalBlock[] = [
     title: "Kolmannen osapuolen palvelut",
     body: (
       <p>
-        Sivustolla voidaan käyttää kolmannen osapuolen palveluja, kuten ajanvaraus-, arvostelu-, analytiikka- ja sähköpostipalveluja.
+        Sivustolla voidaan käyttää kolmannen osapuolen palveluja, kuten ajanvaraus- ja arvostelupalveluja sekä Peak- ja Maximum-paketeissa kävijätietojen analytiikkaa.
         Näihin palveluihin sovelletaan myös niiden tarjoajien omia ehtoja. Yhtiö ottaa sovitut palvelut käyttöön ja huolehtii niiden
         toimivuudesta sivustolla, mutta ei vastaa kolmansien osapuolten palveluiden katkoksista, muutoksista tai hinnoittelun
         muutoksista. Jos jokin palvelu lakkaa tai muuttuu olennaisesti, yhtiö ehdottaa asiakkaalle korvaavaa ratkaisua.

@@ -12,20 +12,20 @@ export const processSteps: Step[] = [
   {
     title: "Suunnittelu",
     duration: "1–3 viikkoa",
-    text: "Luomme ilmeen ja ulkoasun, kirjoitamme tekstit ja kuvaamme liiketilasi paikan päällä. Näet suunnitelman ennen kuin riviäkään koodia kirjoitetaan.",
-    points: ["Visuaalinen suunta ja brändi", "Ulkoasu desktopille ja mobiilille", "Tekstit ja hakukoneoptimointi", "Kuvaukset paikan päällä"],
+    text: "Luomme ulkoasun ja kirjoitamme tekstit. Peak- ja Maximum-paketeissa kuvaamme myös liiketilasi paikan päällä. Näet suunnitelman ennen kuin riviäkään koodia kirjoitetaan.",
+    points: ["Visuaalinen suunta ja ilme", "Ulkoasu desktopille ja mobiilille", "Tekstit ja hakukoneoptimointi", "Kuvaukset paikan päällä (Peak ja Maximum)"],
   },
   {
     title: "Toteutus",
     duration: "2–4 viikkoa",
     text: "Rakennamme sivuston nopeaksi, saavutettavaksi ja konvertoivaksi. Kytkemme mukaan tarvittavat palvelut, kuten ajanvarauksen. Saat esikatselulinkin, jossa näet edistymisen koko ajan.",
-    points: ["Räätälöity koodi ja animaatiot", "Testaus eri laitteilla", "Suorituskyky ja saavutettavuus", "Ajanvaraus, analytiikka ja lomakkeet"],
+    points: ["Räätälöity koodi ja animaatiot", "Testaus eri laitteilla", "Suorituskyky ja saavutettavuus", "Ajanvaraus, arvostelut ja lomakkeet"],
   },
   {
     title: "Julkaisu ja tuki",
     duration: "Jatkuva",
-    text: "Julkaisemme sivuston ja kytkemme verkkotunnuksen. Sen jälkeen hoidamme sivut puolestasi: teemme muutokset, kuvaamme uutta sisältöä ja kehitämme sivuja tulosten perusteella.",
-    points: ["Julkaisu ja verkkotunnuksen kytkentä", "Muutokset soitolla tai viestillä", "Ylläpito ja tietoturvapäivitykset", "Kuukausiraportti ja kehitysehdotukset"],
+    text: "Julkaisemme sivuston ja kytkemme verkkotunnuksen. Sen jälkeen hoidamme sivut puolestasi: teemme muutokset, päivitämme sisältöä ja kehitämme sivuja tulosten perusteella.",
+    points: ["Julkaisu ja verkkotunnuksen kytkentä", "Muutokset soitolla tai viestillä", "Ylläpito, tietoturva ja varmuuskopiot", "Raportointi ja kehitysehdotukset (Peak ja Maximum)"],
   },
 ];
 
@@ -33,7 +33,7 @@ export const processSteps: Step[] = [
 export const faqs: FaqItem[] = [
   {
     q: "Mitä kiinteään hintaan sisältyy?",
-    a: "Kaikki, mitä sivustosi tarvitsee: räätälöity suunnittelu, kuvaukset paikan päällä, sivujen rakentaminen, ylläpito, hosting, verkkotunnus ja tarvittavat kolmannen osapuolen palvelut, kuten ajanvaraus, arvostelut, analytiikka ja yrityssähköposti. Myös kaikki muutokset teemme puolestasi. Laajemmissa paketeissa mukana on lisäksi esimerkiksi hakukone- ja tekoälynäkyvyyden kehittäminen sekä kuukausiraportit.",
+    a: "Jokaisessa paketissa on räätälöity suunnittelu ilman valmispohjia, räätälöidyt animaatiot ja 3D-elementit, sivujen rakentaminen, tekninen hakukoneoptimointi, verkkotunnus, hosting, ylläpito, tietoturva ja varmuuskopiointi sekä ajanvaraus ja arvostelut. Myös kaikki muutokset teemme puolestasi. Peak lisää kuvaukset paikan päällä, logon viimeistelyn, tekoälyhakunäkyvyyden, kävijäraportoinnin ja evästeasetukset. Maximum lisää rajattoman sivumäärän, suomen- ja englanninkielisen version, täyden brändi-ilmeen ja kattavan raportoinnin.",
   },
   {
     q: "Paljonko verkkosivut maksavat?",
@@ -53,11 +53,11 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Kuvaatteko myös liiketilamme?",
-    a: "Kyllä – ja se sisältyy hintaan. Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä projektin alussa ja aina, kun haluat päivittää sivujen kuvia tai videoita, ilman lisäkustannuksia (kohtuullisen käytön puitteissa pääkaupunkiseudulla).",
+    a: "Peak- ja Maximum-paketeissa kyllä – ilman lisäkustannuksia. Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä projektin alussa ja aina, kun haluat päivittää sivujen kuvia tai videoita (kohtuullisen käytön puitteissa pääkaupunkiseudulla). Base-paketissa käytämme kuvia ja videoita, jotka sinulla on jo esimerkiksi nykyisillä sivuillasi.",
   },
   {
-    q: "Hoidatteko verkkotunnuksen ja sähköpostit?",
-    a: "Kyllä. Jos sinulla on jo verkkotunnus ja sivut, rakennamme uudet sivut samaan osoitteeseen vanhojen tilalle. Jos verkkotunnusta ei ole, hankimme sen ja rekisteröimme sen sinun nimiisi – omistat sen aina, mutta hoidamme kaiken teknisen puolestasi. Yrityssähköposti ja hosting sisältyvät hintaan.",
+    q: "Hoidatteko verkkotunnuksen?",
+    a: "Kyllä. Jos sinulla on jo verkkotunnus ja sivut, rakennamme uudet sivut samaan osoitteeseen vanhojen tilalle. Jos verkkotunnusta ei ole, hankimme sen ja rekisteröimme sen sinun nimiisi – omistat sen aina, mutta hoidamme kaiken teknisen puolestasi. Hosting ja varmuuskopiointi sisältyvät hintaan. Yrityssähköpostia emme tarjoa, mutta ohjaamme lomakkeet ja muut yhteydenotot haluamaasi sähköpostiosoitteeseen.",
   },
   {
     q: "Kauanko sivuston tekeminen kestää?",

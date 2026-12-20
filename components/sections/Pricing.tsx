@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { included, packages, terms, yearlySaving } from "@/lib/site";
+import { included, packageNote, packages, terms, yearlySaving } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -128,7 +128,8 @@ export default function Pricing({ index = "03" }: Props) {
                     )
                   )}
                 </div>
-                <ul className="mt-8 grid gap-3" aria-label={`${pkg.name} sisältää`}>
+                <p className="mt-8 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-dim">{pkg.includesLabel}</p>
+                <ul className="mt-4 grid gap-3" aria-label={`${pkg.name} sisältää`}>
                   {pkg.features.map((f) => (
                     <li key={f} className="flex gap-3">
                       <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-fg" aria-hidden>
@@ -138,7 +139,6 @@ export default function Pricing({ index = "03" }: Props) {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-dim">[ESIMERKKI] Sisältö luonnos</p>
                 <div className="mt-auto pt-10">
                   <MagneticButton href={`/yhteystiedot?paketti=${pkg.name.toLowerCase()}`} variant={hl ? "solid" : "outline"} className="w-full">
                     Valitse {pkg.name} <span aria-hidden>→</span>
@@ -148,6 +148,7 @@ export default function Pricing({ index = "03" }: Props) {
             );
           })}
         </div>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">{packageNote}</p>
 
         {/* Kaikkiin paketteihin sisältyvät peruspilarit */}
         <div className="mt-6 rounded-[1.75rem] border border-line bg-ink-2 p-8 md:p-12">

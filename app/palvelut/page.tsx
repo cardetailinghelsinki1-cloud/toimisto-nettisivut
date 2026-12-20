@@ -11,7 +11,7 @@ import JsonLd from "@/components/ui/JsonLd";
 export const metadata = pageMetadata({
   title: "Palvelut ja hinnat",
   description:
-    "Verkkosivut, brändi, hakukone- ja tekoälyoptimointi ja kuvaukset yhdellä kiinteällä hinnalla. Ei aloitusmaksua – paketit alkaen 129 €/kk tai 1 299 €/vuosi.",
+    "Verkkosivut, brändi, hakukone- ja tekoälyoptimointi ja kuvaukset kiinteällä kuukausi- tai vuosihinnalla. Ei aloitusmaksua – paketit alkaen 129 €/kk tai 1 299 €/vuosi.",
   path: "/palvelut",
 });
 
@@ -29,7 +29,7 @@ export default function Page() {
         index="01"
         label="Palvelut"
         title="Kaikki mitä sivusi tarvitsevat."
-        intro="Suunnittelusta ja kuvauksista hakunäkyvyyteen ja ylläpitoon – osaava tiimimme hoitaa kaiken puolestasi yhdellä kiinteällä hinnalla, ilman aloitusmaksua."
+        intro="Suunnittelusta hakunäkyvyyteen ja ylläpitoon – osaava tiimimme hoitaa kaiken puolestasi yhdellä kiinteällä hinnalla, ilman aloitusmaksua."
         meta={[
           ["Palvelua", "6"],
           ["Pakettia", "3"],
