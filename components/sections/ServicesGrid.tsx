@@ -13,7 +13,6 @@ import SectionHeader from "@/components/ui/SectionHeader";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const IconCanvas = dynamic(() => import("@/components/three/IconCanvas"), { ssr: false });
-const IconView = dynamic(() => import("@/components/three/IconView"), { ssr: false });
 
 type Props = {
   services: Service[];
@@ -61,12 +60,12 @@ function ServiceCard({
         <span className="label">{String(i + 1).padStart(2, "0")}</span>
         <div className="relative -mr-5 -mt-5 h-40 w-40 md:h-48 md:w-48" aria-hidden>
           {show3d ? (
-            <IconView
+            <IconCanvas
               icon={service.icon}
               count={tier === "high" ? 2200 : 1000}
               hovered={hovered}
               still={still}
-              className="absolute inset-0"
+              dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}
             />
           ) : (
             <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12),transparent_65%)]" />
@@ -101,7 +100,7 @@ function ServiceCard({
   );
 }
 
-/** Palvelukortit: iso serif-nimi, numero, kuvaus, tagit ja partikkeleista tehty 3D-ikoni. */
+/** Palvelukortit: iso serif-nimi, numero, kuvaus, tagit ja partikkeleista tehty 3D-ikoni (oma canvas kortin sisällä). */
 export default function ServicesGrid({
   services,
   index = "02",
@@ -133,7 +132,6 @@ export default function ServicesGrid({
 
   return (
     <section ref={root} aria-labelledby="palvelut-otsikko" className="relative section-y">
-      {show3d && <IconCanvas dpr={tier === "high" ? [1, 1.75] : [1, 1.25]} />}
       <div className="container-x relative">
         <SectionHeader index={index} label="Palvelut" title={title} text={text} link={link} id="palvelut-otsikko" as={headingAs} />
         <div className={`mt-16 grid gap-4 md:mt-20 md:grid-cols-2 ${detailed ? "" : "xl:grid-cols-3"}`}>
