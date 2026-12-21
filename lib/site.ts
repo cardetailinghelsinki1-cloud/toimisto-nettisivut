@@ -145,8 +145,8 @@ export const services: Service[] = [
 export const packages = [
   {
     name: "Base",
-    monthly: 129,
-    yearly: 1309,
+    monthly: 139,
+    yearly: 1409,
     summary: "Räätälöity ja nopea sivusto yritykselle, jolla on jo omaa kuvamateriaalia.",
     includesLabel: "Paketti sisältää:",
     features: [
@@ -164,8 +164,8 @@ export const packages = [
   },
   {
     name: "Peak",
-    monthly: 249,
-    yearly: 2389,
+    monthly: 269,
+    yearly: 2579,
     highlighted: true,
     summary: "Kasvavalle yritykselle – kuvaamme sivuston kuvat ja videot paikan päällä.",
     includesLabel: "Kaikki Basen sisältö, ja lisäksi:",
@@ -180,8 +180,8 @@ export const packages = [
   },
   {
     name: "Maximum",
-    monthly: 369,
-    yearly: 3759,
+    monthly: 409,
+    yearly: 4169,
     summary: "Laajin kokonaisuus: täysi brändi-ilme, kaksi kieltä ja kattava raportointi.",
     includesLabel: "Kaikki Peakin sisältö, ja lisäksi:",
     features: [
