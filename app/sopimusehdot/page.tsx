@@ -185,7 +185,7 @@ const blocks: LegalBlock[] = [
         <p>Asiakas vastaa siitä, että:</p>
         <ul>
           <li>yhtiölle annetut tiedot palveluista, hinnoista ja yrityksestä ovat oikeita ja ajantasaisia</li>
-          <li>asiakkaan toimittamien tekstien, kuvien, logojen ja muiden aineistojen käyttöoikeudet ovat kunnossa</li>
+          <li>asiakkaan toimittamien tai asiakkaan nykyisiltä sivuilta käytettävien tekstien, kuvien, logojen ja muiden aineistojen käyttöoikeudet ovat kunnossa</li>
           <li>sivuston sisältö ja asiakkaan liiketoiminta ovat lain ja hyvän tavan mukaisia</li>
           <li>asiakkaalla on nimetty yhteyshenkilö, joka voi hyväksyä sivuston ja vastata yhtiön kysymyksiin</li>
         </ul>
@@ -200,6 +200,13 @@ const blocks: LegalBlock[] = [
           Asiakkaan toimittamien aineistojen oikeudet säilyvät asiakkaalla. Yhtiön tuottamien suunnitelmien, koodin, kuvien ja videoiden
           tekijänoikeudet säilyvät yhtiöllä. Asiakas saa sopimuksen voimassaoloaikana käyttöoikeuden yhtiön tuottamiin kuviin ja
           videoihin sivustollaan ja muussa omassa markkinoinnissaan, kuten sosiaalisessa mediassa.
+        </p>
+        <p>
+          Asiakas antaa yhtiölle sopimuksen voimassaoloaikana oikeuden käyttää, muokata ja julkaista asiakkaan sivustolla asiakkaan
+          toimittamia sekä asiakkaan nykyisillä verkkosivuilla tai muissa kanavissa olevia tekstejä, kuvia, videoita, logoja ja muita
+          aineistoja. Yhtiö voi muun muassa rajata, käsitellä ja optimoida kuvia sekä muokata ja lyhentää tekstejä. Asiakas vastaa
+          siitä, että sillä on oikeus näiden aineistojen käyttöön ja että aineistoissa esiintyvät henkilöt ovat antaneet luvan niiden
+          julkaisemiseen.
         </p>
         <p>
           Yhtiöllä on oikeus esitellä toteuttamaansa sivustoa referenssinä omassa markkinoinnissaan, ellei asiakkaan kanssa ole toisin
