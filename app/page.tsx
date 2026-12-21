@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Premium-verkkosivut yrityksille",
   description:
-    "Northglass Digital on palveluyritysten verkkokumppani. Suunnittelemme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kiinteä hinta, ei aloitusmaksua.",
+    "Northglass Digital suunnittelee, rakentaa ja hoitaa verkkosivujasi puolestasi ja tekee niistä toimivan kasvukanavan – yhdellä kiinteällä hinnalla, ilman aloitusmaksua.",
   path: "/",
 });
 
