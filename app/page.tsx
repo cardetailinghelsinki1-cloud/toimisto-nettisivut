@@ -46,7 +46,7 @@ const featured = ["saaristo-bistro", "nordvik-motors", "hotel-kaarna", "studio-s
 // Lupaukset, eivät keksittyjä tuloksia
 const stats = [
   { value: 0, suffix: " €", label: "Aloitusmaksu", note: "Ei aloitusmaksua – vain kiinteä kuukausi- tai vuosihinta, joka sisältää kaiken." },
-  { value: 90, suffix: "+", label: "Lighthouse", note: "Tavoitteemme jokaisen sivuston suorituskyvylle." },
+  { value: 3, prefix: "1–", suffix: " vk", label: "Valmis sivusto", note: "Tyypillinen projekti aloituspalaverista julkaisuun." },
   { value: 24, suffix: " h", label: "Vastausaika", note: "Olemme puhelun tai viestin päässä – myös äkillisissä muutoksissa." },
   { value: 0, label: "Valmispohjaa", note: "Jokainen sivusto suunnitellaan alusta asti juuri sinulle." },
 ];

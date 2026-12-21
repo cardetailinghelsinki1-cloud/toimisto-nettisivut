@@ -1,6 +1,6 @@
 import AnimatedText from "@/components/ui/AnimatedText";
 
-export type Stat = { value: number; suffix?: string; label: string; note: string };
+export type Stat = { value: number; prefix?: string; suffix?: string; label: string; note: string };
 
 type Props = { stats: Stat[]; label?: string; title?: string };
 
@@ -24,6 +24,7 @@ export default function Stats({ stats, label = "Lupauksemme", title = "Numeroina
                   as="span"
                   variant="counter"
                   value={s.value}
+                  prefix={s.prefix}
                   suffix={s.suffix}
                   delay={i * 0.08}
                   className="font-serif text-[clamp(3.6rem,8vw,7.5rem)] leading-none"

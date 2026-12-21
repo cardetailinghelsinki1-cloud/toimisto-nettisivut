@@ -60,7 +60,7 @@ export const services: Service[] = [
       "Räätälöity ulkoasu ilman valmispohjia",
       "Mobiili ensin – puhelimesta tablettiin ja tietokoneeseen",
       "Muutokset puolestasi – soitto tai viesti riittää",
-      "Lighthouse-tulos 90+ tavoitteena",
+      "Nopea lataus myös puhelimella",
     ],
     icon: "web",
   },

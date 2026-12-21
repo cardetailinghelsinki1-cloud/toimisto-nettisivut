@@ -41,7 +41,7 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 | Sähköpostiosoite: nyt `cardetailing.helsinki1@gmail.com`. Suositus: oma osoite domainista (esim. `hei@northglassdigital.fi`) | `lib/site.ts` → `contact` |
 
 ### Tarkista, että lupaukset pitävät
-Etusivun luvut ovat lupauksia, eivät mitattuja tuloksia: "90+ Lighthouse", "24 h vastausaika",
+Etusivun luvut ovat lupauksia, eivät mitattuja tuloksia: "1–3 vk valmis sivusto", "24 h vastausaika",
 "0 valmispohjaa". Muuta niitä tiedostossa `app/page.tsx`, jos ne eivät pidä paikkaansa.
 
 ---

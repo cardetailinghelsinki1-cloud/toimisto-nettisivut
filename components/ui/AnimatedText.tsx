@@ -21,6 +21,8 @@ type Props = {
   value?: number;
   /** counter: pääte, esim. "+" tai " %" */
   suffix?: string;
+  /** counter: etuliite, esim. "1–" */
+  prefix?: string;
   delay?: number;
   /** "scroll" (oletus) käynnistää näkyviin tultaessa, "load" heti, "manual" ei lainkaan (ohjataan ulkoa) */
   trigger?: "scroll" | "load" | "manual";
@@ -38,6 +40,7 @@ export default function AnimatedText({
   children,
   value = 0,
   suffix = "",
+  prefix = "",
   delay = 0,
   trigger = "scroll",
   id,
@@ -52,6 +55,11 @@ export default function AnimatedText({
         // Vähennetty liike: pelkkä häivytys
         if (prefersReducedMotion()) {
           gsap.set(el, { visibility: "visible" });
+          // Laskurin numerot suoraan oikeaan kohtaan ilman rullausta
+          if (variant === "counter")
+            el.querySelectorAll<HTMLElement>("[data-digit]").forEach((col) =>
+              gsap.set(col, { yPercent: -5 * (Number(col.dataset.digit) + 10) }),
+            );
           gsap.from(el, { opacity: 0, duration: 0.6, delay });
           return;
         }
@@ -167,10 +175,12 @@ export default function AnimatedText({
         className={`inline-flex tabular-nums ${className}`}
       >
         <span className="sr-only">
+          {prefix}
           {value}
           {suffix}
         </span>
         <span aria-hidden className="inline-flex overflow-hidden leading-none">
+          {prefix && <span>{prefix}</span>}
           {digits.map((ch, i) =>
             /\d/.test(ch) ? (
               <span
@@ -190,7 +200,7 @@ export default function AnimatedText({
               <span key={i}>{ch}</span>
             ),
           )}
-          {suffix && <span className="ml-[0.05em]">{suffix}</span>}
+          {suffix && <span className="ml-[0.05em] whitespace-pre">{suffix}</span>}
         </span>
       </Tag>
     );
