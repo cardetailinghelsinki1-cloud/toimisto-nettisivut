@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOg({ label: "Meistä", title: "Yrittäjältä yrittäjälle." });
+  return renderOg({ label: "Meistä", title: "Enemmän kuin nettisivut." });
 }

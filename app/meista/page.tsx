@@ -39,7 +39,7 @@ export default function Page() {
       <PageHero
         index="01"
         label="Meistä"
-        title="Yrittäjältä yrittäjälle."
+        title="Enemmän kuin nettisivut."
         intro="Teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi, koska tiedämme, ettei kiireisen yrittäjän päivässä ole siihen ylimääräisiä tunteja."
         meta={[
           ["Kotipaikka", "Helsinki"],
