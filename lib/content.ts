@@ -5,19 +5,19 @@ import type { FaqItem } from "@/components/sections/Faq";
 export const processSteps: Step[] = [
   {
     title: "Kartoitus",
-    duration: "1 viikko",
+    duration: "1–2 päivää",
     text: "Tutustumme yritykseesi, asiakkaisiisi ja kilpailijoihin. Selvitämme, mitä sivuston pitää saada aikaan – ja miten sen onnistumista mitataan.",
     points: ["Aloituspalaveri (paikan päällä tai etänä)", "Tavoitteet ja mittarit", "Sisältö- ja sivukartta", "Sopiva paketti ja aikataulu"],
   },
   {
     title: "Suunnittelu",
-    duration: "1–3 viikkoa",
+    duration: "2–5 päivää",
     text: "Luomme ulkoasun ja kirjoitamme tekstit. Peak- ja Maximum-paketeissa kuvaamme myös liiketilasi paikan päällä. Näet suunnitelman ennen kuin riviäkään koodia kirjoitetaan.",
     points: ["Visuaalinen suunta ja ilme", "Ulkoasu desktopille ja mobiilille", "Tekstit ja hakukoneoptimointi", "Kuvaukset paikan päällä (Peak ja Maximum)"],
   },
   {
     title: "Toteutus",
-    duration: "2–4 viikkoa",
+    duration: "1–2 viikkoa",
     text: "Rakennamme sivuston nopeaksi, saavutettavaksi ja konvertoivaksi. Kytkemme mukaan tarvittavat palvelut, kuten ajanvarauksen. Saat esikatselulinkin, jossa näet edistymisen koko ajan.",
     points: ["Räätälöity koodi ja animaatiot", "Testaus eri laitteilla", "Suorituskyky ja saavutettavuus", "Ajanvaraus, arvostelut ja lomakkeet"],
   },
@@ -61,7 +61,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Kauanko sivuston tekeminen kestää?",
-    a: "Tyypillinen projekti valmistuu 4–8 viikossa. Pienet kotisivut voivat valmistua nopeamminkin, laajemmat kokonaisuudet ja brändityö vievät enemmän aikaa. Sovimme aikataulun yhdessä heti alussa.",
+    a: "Tyypillinen projekti valmistuu 1–3 viikossa aloituspalaverista julkaisuun. Pienet sivustot valmistuvat nopeimmin, laajemmat kokonaisuudet, kieliversiot ja brändityö vievät hieman enemmän aikaa. Sovimme aikataulun yhdessä heti alussa.",
   },
   {
     q: "Mitä tekoälyoptimointi tarkoittaa?",

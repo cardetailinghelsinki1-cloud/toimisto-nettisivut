@@ -11,7 +11,6 @@ export const metadata = pageMetadata({
   path: "/tietosuoja",
 });
 
-// [TÄYDENNÄ] Tarkista seloste ennen julkaisua, erityisesti kohdat, joissa on [TÄYDENNÄ]-merkintä.
 const updated = "19.12.2026";
 
 const blocks: LegalBlock[] = [
@@ -22,10 +21,10 @@ const blocks: LegalBlock[] = [
         <p>
           {site.name} (Y-tunnus {site.contact.businessId})
           <br />
-          [TÄYDENNÄ: postiosoite]
+          Laajasalonkaari 29A, 00840 Helsinki
         </p>
         <p>
-          Yhteyshenkilö tietosuoja-asioissa: [TÄYDENNÄ: nimi]
+          Yhteyshenkilö tietosuoja-asioissa: Hermanni Karvinen
           <br />
           Sähköposti: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
           <br />
@@ -75,7 +74,7 @@ const blocks: LegalBlock[] = [
     body: (
       <p>
         Säilytämme yhteydenottojen tietoja niin kauan kuin niitä tarvitaan tarjouksen ja mahdollisen yhteistyön hoitamiseen. Jos
-        yhteistyötä ei synny, poistamme tiedot viimeistään [TÄYDENNÄ: esim. 12 kuukauden] kuluttua viimeisestä yhteydenotosta.
+        yhteistyötä ei synny, poistamme tiedot viimeistään 12 kuukauden kuluttua viimeisestä yhteydenotosta.
         Asiakkuuteen liittyviä tietoja säilytetään asiakkuuden ajan ja sen jälkeen kirjanpitolain edellyttämän ajan.
       </p>
     ),

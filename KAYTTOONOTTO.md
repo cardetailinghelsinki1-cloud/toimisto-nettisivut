@@ -17,7 +17,7 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 ### Meistä-sivu
 | Mitä | Missä |
 |---|---|
-| Tiimin jäsenten nimet, roolit ja 1–2 lauseen esittelyt | `lib/team.ts` |
+| Tiimiosio on piilotettu. Palauta se `app/meista/page.tsx`:ssä (kommentti WhyUs-osion yläpuolella), kun nimet, roolit ja esittelyt ovat valmiina | `lib/team.ts` |
 | Tiimikuvat (oikeat valokuvat, ei tekoälyllä tehtyjä) → `public/media/tiimi/`, polku kenttään `image` | `lib/team.ts` |
 
 ### Asiakaskertomukset-sivu ja etusivu
@@ -32,13 +32,12 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 |---|---|
 | Mitä sivuille tapahtuu sopimuksen päättyessä (UKK) | `lib/content.ts` → UKK |
 | Usein kysytyt kysymykset – tarkista vastaukset | `lib/content.ts` → `faqs` |
-| Työprosessin kestot (1 vko / 1–3 vko / 2–4 vko) | `lib/content.ts` → `processSteps` |
 
 ### Yhteystiedot ja juridiikka
 | Mitä | Missä |
 |---|---|
 | Yleiset sopimusehdot: luonnos. Täydennä, mitä sivustolle tapahtuu sopimuksen päättyessä. Tarkista ehdot mieluiten juristin kanssa. | `app/sopimusehdot/page.tsx` |
-| Tietosuojaseloste: postiosoite, yhteyshenkilö ja säilytysaika. Tarkista myös palveluntarjoajat (esim. jos vaihdat Resendin Formspreehen tai otat analytiikan käyttöön). | `app/tietosuoja/page.tsx` |
+| Tietosuojaseloste: tarkista palveluntarjoajat (esim. jos vaihdat Resendin Formspreehen tai otat analytiikan käyttöön). | `app/tietosuoja/page.tsx` |
 | Sähköpostiosoite: nyt `cardetailing.helsinki1@gmail.com`. Suositus: oma osoite domainista (esim. `hei@northglassdigital.fi`) | `lib/site.ts` → `contact` |
 
 ### Tarkista, että lupaukset pitävät

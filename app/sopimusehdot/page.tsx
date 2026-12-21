@@ -66,7 +66,7 @@ const blocks: LegalBlock[] = [
       <>
         <p>
           Projekti alkaa aloituspalaverilla, jossa kartoitetaan asiakkaan tavoitteet ja tarpeet. Yhtiö laatii aikataulun, joka on
-          suuntaa antava. Tyypillinen toteutus kestää 4–8 viikkoa.
+          suuntaa antava. Tyypillinen toteutus kestää 1–3 viikkoa.
         </p>
         <p>
           Asiakas toimittaa yhtiölle sovitussa aikataulussa tarvittavat tiedot, kuten palvelu- ja hintatiedot, aukioloajat ja

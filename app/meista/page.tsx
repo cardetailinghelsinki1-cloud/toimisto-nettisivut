@@ -1,8 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
-import { team } from "@/lib/team";
 import PageHero from "@/components/sections/PageHero";
 import StoryValues from "@/components/sections/StoryValues";
-import Team from "@/components/sections/Team";
 import WhyUs from "@/components/sections/WhyUs";
 
 export const metadata = pageMetadata({
@@ -47,8 +45,8 @@ export default function Page() {
         ]}
       />
       <StoryValues paragraphs={story} values={values} index="02" />
-      <Team team={team} index="03" />
-      <WhyUs reasons={reasons} index="04" />
+      {/* Tiimiosio piilotettu toistaiseksi – palauta: <Team team={team} index="03" /> (lib/team.ts) */}
+      <WhyUs reasons={reasons} index="03" />
     </>
   );
 }
