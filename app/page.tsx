@@ -2,13 +2,14 @@ import Faq from "@/components/sections/Faq";
 import HeroTunnel from "@/components/sections/HeroTunnel";
 import ServicesGrid from "@/components/sections/ServicesGrid";
 import Pricing from "@/components/sections/Pricing";
+import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import SelectedWorks from "@/components/sections/SelectedWorks";
 import Stats from "@/components/sections/Stats";
 import TestimonialsPreview from "@/components/sections/TestimonialsPreview";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/site";
 import { testimonials } from "@/lib/testimonials";
-import { faqs } from "@/lib/content";
+import { faqs, processSteps } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -70,15 +71,16 @@ export default function Home() {
         text="Brändistä ja kuvauksista sivuihin, hakunäkyvyyteen ja ylläpitoon – osaava tiimimme hoitaa kaiken puolestasi."
         link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
       />
-      <Pricing index="03" />
+      <ProcessTimeline steps={processSteps} index="03" />
+      <Pricing index="04" />
       <SelectedWorks
         projects={featured}
-        index="04"
+        index="05"
         text="Konsepteja eri toimialoille – näin ajattelemme. Oikeat asiakasreferenssit päivittyvät tähän pian."
       />
       <Stats stats={stats} />
-      <TestimonialsPreview testimonials={testimonials} />
-      <Faq items={faqs} index="06" />
+      <TestimonialsPreview testimonials={testimonials} index="06" />
+      <Faq items={faqs} index="07" />
     </>
   );
 }
