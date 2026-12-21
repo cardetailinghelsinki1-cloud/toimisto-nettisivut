@@ -193,9 +193,6 @@ export const packages = [
   },
 ] as const;
 
-/** Huomautus pakettien alla: Base käyttää olemassa olevaa mediaa. */
-export const packageNote =
-  "Basessa käytämme kuvia ja videoita, jotka sinulla on jo esimerkiksi nykyisillä sivuillasi. Jos valmista materiaalia ei ole, suosittelemme Peakia – silloin kuvaamme kaiken itse.";
 
 /**
  * Vuosimaksun säästö verrattuna 12 kuukausimaksuun, pyöristettynä alaspäin

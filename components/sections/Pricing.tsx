@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { included, packageNote, packages, terms, yearlySaving } from "@/lib/site";
+import { included, packages, terms, yearlySaving } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -148,7 +148,6 @@ export default function Pricing({ index = "03" }: Props) {
             );
           })}
         </div>
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">{packageNote}</p>
 
         {/* Kaikkiin paketteihin sisältyvät peruspilarit */}
         <div className="mt-6 rounded-[1.75rem] border border-line bg-ink-2 p-8 md:p-12">
