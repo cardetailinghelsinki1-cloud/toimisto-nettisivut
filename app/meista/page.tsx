@@ -8,15 +8,15 @@ import WhyUs from "@/components/sections/WhyUs";
 export const metadata = pageMetadata({
   title: "Meistä",
   description:
-    "Northglass Digital on pääkaupunkiseudulla toimiva verkkokumppani, joka hoitaa palveluyritysten verkkosivut puolestaan. Tutustu tarinaamme, arvoihimme ja tiimiin.",
+    "Tiedämme, miltä kiireisen palveluyrityksen arki tuntuu. Siksi teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi.",
   path: "/meista",
 });
 
-// [TÄYDENNÄ] Tarina on luonnos – tarkista ja täydennä omilla tiedoilla.
 const story = [
-  "Northglass syntyi ajatuksesta, että pienelläkin yrityksellä pitää olla varaa näyttää isolta.",
-  "[TÄYDENNÄ: perustamisvuosi ja tausta] Näimme, kuinka moni hyvä yritys hukkui verkossa vanhentuneiden pohjien ja hitaiden sivujen alle. Halusimme tehdä toisin: yhdistää elokuvamaisen ilmeen, nopean tekniikan ja selkeän viestin – ja hoitaa kaiken niin, ettei asiakkaan tarvitse huolehtia mistään teknisestä.",
-  "Nimi kertoo, mihin pyrimme: pohjoista selkeyttä ja lasinkirkasta suunnittelua. Ei turhaa koristelua, vain se mikä toimii – tehtynä huolella.",
+  "Tiedämme, miltä kiireisen palveluyrityksen arki tuntuu – koska olemme eläneet sitä itse.",
+  "Perustajamme on työskennellyt palvelualalla vuosia ja pyörittänyt kiireistä palveluyritystä. Päivät täyttyivät asiakkaista ja kaikesta, mitä yrityksen pyörittäminen vaatii. Oma aika oli rajallista, ja verkkosivut jäivät aina listan hännille – vaikka juuri niiden kautta moni uusi asiakas teki ensimmäisen päätöksensä.",
+  "Sama tilanne toistuu monessa yrityksessä. Aikaa, osaamista tai resursseja ei ole suunnitella sivuja, jotka oikeasti tuovat varauksia ja yhteydenottoja – saati pitää niitä ajan tasalla. Silti sivusto on usein ensimmäinen paikka, jossa asiakas kohtaa yrityksesi. Vanhentunut sivusto kertoo kävijälle, että yrityskin on jäänyt ajastaan, vaikka todellisuus olisi päinvastainen.",
+  "Siksi Northglass on olemassa. Suunnittelemme, rakennamme ja hoidamme palveluyritysten verkkosivut niin, että ne näyttävät yhtä hyvältä kuin palvelusi on – ja ohjaavat kävijän varaamaan, soittamaan tai pyytämään tarjousta. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan.",
 ];
 
 const values = [
@@ -39,8 +39,8 @@ export default function Page() {
       <PageHero
         index="01"
         label="Meistä"
-        title="Pohjoista selkeyttä."
-        intro="Emme ole tavallinen web-toimisto vaan kumppani. Osaava tiimimme hoitaa yrityksesi verkossa niin, että saat siitä kaiken irti – ja sinä voit keskittyä omaan työhösi."
+        title="Yrittäjältä yrittäjälle."
+        intro="Teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi, koska tiedämme, ettei kiireisen yrittäjän päivässä ole siihen ylimääräisiä tunteja."
         meta={[
           ["Kotipaikka", "Helsinki"],
           ["Tiimi", "2–3 henkeä"],

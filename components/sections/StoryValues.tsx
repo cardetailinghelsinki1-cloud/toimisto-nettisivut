@@ -14,7 +14,7 @@ export default function StoryValues({ paragraphs, values, index = "02" }: Props)
       <div className="container-x">
         <SectionHeader index={index} label="Tarina" title="Miksi Northglass?" id="tarina-otsikko" />
         <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,0.35fr)_minmax(0,1fr)]">
-          <p className="label lg:pt-3">Sanoista tekoihin</p>
+          <p className="label lg:pt-3">Tarinamme</p>
           <div className="grid gap-10">
             {paragraphs.map((p, i) => (
               <AnimatedText

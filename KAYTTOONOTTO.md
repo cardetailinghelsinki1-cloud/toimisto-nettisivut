@@ -17,7 +17,6 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 ### Meistä-sivu
 | Mitä | Missä |
 |---|---|
-| Perustamisvuosi ja tausta (tarinan ensimmäinen kappale) | `app/meista/page.tsx` |
 | Tiimin jäsenten nimet, roolit ja 1–2 lauseen esittelyt | `lib/team.ts` |
 | Tiimikuvat (oikeat valokuvat, ei tekoälyllä tehtyjä) → `public/media/tiimi/`, polku kenttään `image` | `lib/team.ts` |
 
