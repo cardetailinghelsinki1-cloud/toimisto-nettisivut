@@ -58,7 +58,7 @@ export const services: Service[] = [
     tags: ["UI-suunnittelu", "Next.js", "Animaatiot"],
     deliverables: [
       "Räätälöity ulkoasu ilman valmispohjia",
-      "Mobiili ensin – toimii 375 px:stä 4K:hon",
+      "Mobiili ensin – puhelimesta tablettiin ja tietokoneeseen",
       "Muutokset puolestasi – soitto tai viesti riittää",
       "Lighthouse-tulos 90+ tavoitteena",
     ],
@@ -152,6 +152,7 @@ export const packages = [
     features: [
       "Enintään 5 sivua",
       "Räätälöity suunnittelu ilman valmispohjia",
+      "Optimoitu puhelimelle, tabletille ja tietokoneelle",
       "Räätälöidyt animaatiot ja 3D-elementit",
       "Konvertoiva rakenne",
       "Muutokset puolestasi",
@@ -206,6 +207,7 @@ export function yearlySaving(pkg: { monthly: number; yearly: number }) {
 /** Peruspilarit, jotka sisältyvät jokaiseen pakettiin. */
 export const included = [
   { title: "Räätälöity suunnittelu", text: "Ei valmispohjia – jokainen sivusto suunnitellaan juuri sinun yrityksellesi." },
+  { title: "Toimii kaikilla laitteilla", text: "Sivusto suunnitellaan ja testataan puhelimelle, tabletille ja tietokoneelle – mobiili ensin." },
   { title: "Animaatiot ja 3D-elementit", text: "Räätälöidyt animaatiot ja 3D-elementit, jotka tekevät sivustosta mieleenpainuvan." },
   { title: "Konvertoiva rakenne", text: "Jokainen sivu ohjaa kävijää kohti varausta, soittoa tai tarjouspyyntöä." },
   { title: "Muutokset puolestasi", text: "Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa. Laita viesti – me teemme muutoksen, jopa minuuteissa." },
