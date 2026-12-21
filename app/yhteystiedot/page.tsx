@@ -16,6 +16,7 @@ export default function Page() {
       <PageHero
         index="01"
         label="Yhteystiedot"
+        art="ring"
         title="Aloitetaan projektisi."
         intro="Kerro lyhyesti, mitä tarvitset. Palaamme yhden arkipäivän sisällä ja ehdotamme sopivinta ratkaisua – ilman sitoumuksia."
       />

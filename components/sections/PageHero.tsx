@@ -1,4 +1,6 @@
 import AnimatedText from "@/components/ui/AnimatedText";
+import HeroArt from "@/components/sections/HeroArt";
+import type { HeroArtKind } from "@/components/three/HeroGlass";
 
 type Props = {
   index: string;
@@ -7,10 +9,12 @@ type Props = {
   intro: string;
   /** Oikean reunan pienet tiedot, esim. [["Palveluita", "6"], ...] */
   meta?: [string, string][];
+  /** Oikean reunan 3D-lasiesine */
+  art?: HeroArtKind;
 };
 
 /** Alasivujen hero: iso maskin takaa nouseva otsikko, terävöityvä johdanto ja hienovarainen hehku. */
-export default function PageHero({ index, label, title, intro, meta }: Props) {
+export default function PageHero({ index, label, title, intro, meta, art = "diamond" }: Props) {
   return (
     <section aria-labelledby="sivu-otsikko" className="relative overflow-hidden">
       <div
@@ -18,6 +22,7 @@ export default function PageHero({ index, label, title, intro, meta }: Props) {
         className="pointer-events-none absolute -right-[20vw] -top-[30vw] h-[70vw] w-[70vw] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.07),transparent_60%)]"
       />
       <div aria-hidden className="hero-lines pointer-events-none absolute inset-0 opacity-40" />
+      <HeroArt kind={art} />
       <div className="container-x relative flex min-h-[88svh] flex-col justify-end pb-16 pt-[calc(var(--nav-h)+4rem)] md:pb-24">
         <p className="label flex items-center gap-3">
           <span className="text-fg">{index}</span>
