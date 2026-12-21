@@ -181,8 +181,8 @@ export const packages = [
   },
   {
     name: "Maximum",
-    monthly: 409,
-    yearly: 4169,
+    monthly: 449,
+    yearly: 4579,
     summary: "Laajin kokonaisuus: täysi brändi-ilme, kaksi kieltä ja kattava raportointi.",
     includesLabel: "Kaikki Peakin sisältö, ja lisäksi:",
     features: [
