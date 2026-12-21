@@ -141,7 +141,7 @@ export const services: Service[] = [
   },
 ];
 
-/** [ESIMERKKI] Pakettien sisällöt ovat luonnoksia – hinnat ovat oikeat. */
+/** Paketit: hinnat ja sisällöt. Peak ja Maximum sisältävät aina edellisen paketin. */
 export const packages = [
   {
     name: "Base",

@@ -39,7 +39,7 @@ Kaikki löytyvät haulla `TÄYDENNÄ` tai `ESIMERKKI`.
 |---|---|
 | Yleiset sopimusehdot: luonnos. Täydennä, mitä sivustolle tapahtuu sopimuksen päättyessä. Tarkista ehdot mieluiten juristin kanssa. | `app/sopimusehdot/page.tsx` |
 | Tietosuojaseloste: postiosoite, yhteyshenkilö ja säilytysaika. Tarkista myös palveluntarjoajat (esim. jos vaihdat Resendin Formspreehen tai otat analytiikan käyttöön). | `app/tietosuoja/page.tsx` |
-| Sähköpostiosoite: nyt `cardetailing.helsinki1@gmail.com`. Suositus: oma osoite domainista (esim. `hei@northglass.fi`) | `lib/site.ts` → `contact` |
+| Sähköpostiosoite: nyt `cardetailing.helsinki1@gmail.com`. Suositus: oma osoite domainista (esim. `hei@northglassdigital.fi`) | `lib/site.ts` → `contact` |
 
 ### Tarkista, että lupaukset pitävät
 Etusivun luvut ovat lupauksia, eivät mitattuja tuloksia: "90+ Lighthouse", "24 h vastausaika",
@@ -72,7 +72,7 @@ Vercel → projekti *toimisto-nettisivut* → Settings → Environment Variables
    `CONTACT_TO_EMAIL`-arvoksi sama sähköposti kuin Resend-tilissä.
 5. Kun oma domain on käytössä: Resend → Domains → Add Domain, lisää Resendin näyttämät
    DNS-tietueet (SPF, DKIM) domainin hallintaan ja odota vahvistusta. Lisää sitten
-   `CONTACT_FROM_EMAIL` = esim. `Northglass Digital <lomake@northglass.fi>`.
+   `CONTACT_FROM_EMAIL` = esim. `Northglass Digital <lomake@northglassdigital.fi>`.
    Ilman sitä lähettäjänä on Resendin testiosoite `onboarding@resend.dev`.
 
 Viestin "Vastaa"-painike vastaa suoraan lomakkeen täyttäjälle (reply-to).
