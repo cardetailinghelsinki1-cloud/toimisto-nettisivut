@@ -26,6 +26,7 @@ export async function POST(req: Request) {
     email: data.email!.trim(),
     phone: data.phone?.trim() ?? "",
     company: data.company?.trim() ?? "",
+    currentSite: data.currentSite!.trim(),
     budget: data.budget!,
     message: data.message!.trim(),
   };

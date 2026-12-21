@@ -42,6 +42,7 @@ const blocks: LegalBlock[] = [
         <ul>
           <li>nimi ja sähköpostiosoite (pakolliset)</li>
           <li>puhelinnumero ja yrityksen nimi (vapaaehtoiset)</li>
+          <li>yrityksesi nykyisten verkkosivujen osoite (tai tieto, ettei sivuja ole)</li>
           <li>valitsemasi paketti tai budjetti sekä viestisi sisältö</li>
         </ul>
         <p>

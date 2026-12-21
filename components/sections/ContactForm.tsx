@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
+import { NO_SITE, budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
 import { prefersReducedMotion } from "@/lib/motion";
 
 type Status = "idle" | "sending" | "sent" | "not_configured" | "error";
 
-const empty: ContactData = { name: "", email: "", phone: "", company: "", budget: "", message: "", website: "" };
+const empty: ContactData = { name: "", email: "", phone: "", company: "", currentSite: "", budget: "", message: "", website: "" };
 
 const fields: { key: keyof ContactData; label: string; type?: string; required?: boolean; autoComplete?: string; placeholder?: string }[] = [
   { key: "name", label: "Nimi", required: true, autoComplete: "name", placeholder: "Etunimi Sukunimi" },
@@ -56,7 +56,7 @@ export default function ContactForm() {
     e.preventDefault();
     const errs = validateContact(data);
     setErrors(errs);
-    setTouched({ name: true, email: true, phone: true, company: true, budget: true, message: true });
+    setTouched({ name: true, email: true, phone: true, company: true, currentSite: true, budget: true, message: true });
     if (Object.keys(errs).length) {
       const first = Object.keys(errs)[0];
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
@@ -93,6 +93,8 @@ export default function ContactForm() {
       </div>
     );
   }
+
+  const noSite = data.currentSite === NO_SITE;
 
   const fieldCls = (k: keyof ContactData) =>
     `peer w-full border-b bg-transparent pb-3 pt-2 text-lg outline-none transition-colors placeholder:text-dim/70 focus:border-fg focus-visible:outline-none focus-visible:border-fg ${
@@ -136,6 +138,48 @@ export default function ContactForm() {
           </div>
         ))}
       </div>
+
+      <fieldset>
+        <legend className="label">
+          Nykyiset verkkosivut <span aria-hidden>*</span>
+        </legend>
+        <div className="mt-2 grid items-end gap-x-8 gap-y-4 md:grid-cols-2">
+          <div>
+            <label htmlFor="currentSite" className="sr-only">
+              Nykyisten verkkosivujen osoite
+            </label>
+            <input
+              id="currentSite"
+              name="currentSite"
+              type="url"
+              inputMode="url"
+              autoComplete="url"
+              placeholder="www.yritys.fi"
+              disabled={noSite}
+              aria-required={!noSite}
+              aria-invalid={Boolean(errors.currentSite && touched.currentSite)}
+              aria-describedby={errors.currentSite && touched.currentSite ? "currentSite-virhe" : undefined}
+              value={noSite ? "" : data.currentSite}
+              onChange={(e) => update("currentSite", e.target.value)}
+              onBlur={() => blur("currentSite")}
+              className={`${fieldCls("currentSite")} disabled:opacity-40`}
+            />
+          </div>
+          <label className="flex cursor-pointer items-center gap-3 pb-3 text-muted hover:text-fg">
+            <input
+              type="checkbox"
+              checked={noSite}
+              onChange={(e) => {
+                update("currentSite", e.target.checked ? NO_SITE : "");
+                setTouched((t) => ({ ...t, currentSite: e.target.checked }));
+              }}
+              className="h-4 w-4 shrink-0 accent-[var(--color-fg)]"
+            />
+            Yrityksellä ei ole tällä hetkellä verkkosivuja
+          </label>
+        </div>
+        {err("currentSite")}
+      </fieldset>
 
       <fieldset>
         <legend className="label">
