@@ -1,25 +1,67 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
-import type { HeroArtKind } from "@/components/three/HeroGlass";
 
 const HeroGlass = dynamic(() => import("@/components/three/HeroGlass"), { ssr: false });
 
 /**
- * Alasivujen heron oikean reunan 3D-lasiesine otsikon takana.
- * Ladataan vasta, kun sivu on piirretty; ilman WebGL:ää jätetään pois.
+ * Alasivujen heron tausta ja 3D-lasitimantti:
+ * ajelehtivat valoläiskät, pistekenttä timantin ympärillä, hiirtä seuraava valokeila,
+ * latauksen valopyyhkäisy sekä WebGL-timantti kiertoratoineen.
  */
-export default function HeroArt({ kind = "diamond" }: { kind?: HeroArtKind }) {
+export default function HeroArt() {
   const { tier, reduced, webgl } = useDeviceTier();
   const ready = useIdleMount(150);
-  if (!tier || !webgl || !ready) return null;
+  const spot = useRef<HTMLDivElement>(null);
+
+  // Hiirtä seuraava valokeila: päivitetään CSS-muuttujia suoraan ilman uudelleenpiirtoa
+  useEffect(() => {
+    const el = spot.current;
+    const host = el?.parentElement;
+    if (!el || !host) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = host.getBoundingClientRect();
+        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--my", `${e.clientY - r.top}px`);
+        el.style.opacity = "1";
+      });
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+    };
+  }, []);
+
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute right-[-14vw] top-[calc(var(--nav-h)-2vh)] h-[72vw] w-[72vw] opacity-60 md:right-[-2vw] md:top-[calc(var(--nav-h)-4vh)] md:h-[min(52vw,46rem)] md:w-[min(52vw,46rem)] md:opacity-100"
-    >
-      <HeroGlass kind={kind} tier={tier} still={reduced} />
-    </div>
+    <>
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute right-[-10vw] top-[-12vh] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),transparent_62%)] blur-2xl motion-safe:animate-[hero-drift_22s_ease-in-out_infinite]" />
+        <div className="absolute bottom-[-20vh] right-[18vw] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(200,210,225,0.06),transparent_60%)] blur-3xl motion-safe:animate-[hero-drift_28s_ease-in-out_-9s_infinite_reverse]" />
+        <div className="hero-dots absolute inset-0 motion-safe:animate-[hero-grid-pulse_7s_ease-in-out_infinite]" />
+        <div className="absolute inset-y-0 left-0 w-[40%] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.06)_45%,rgba(255,255,255,0.1)_50%,rgba(255,255,255,0.06)_55%,transparent)] opacity-0 motion-safe:animate-[hero-sweep_2.6s_cubic-bezier(0.22,1,0.36,1)_0.5s_1_both]" />
+      </div>
+      <div
+        ref={spot}
+        aria-hidden
+        style={{ opacity: 0 }}
+        className="pointer-events-none absolute inset-0 transition-opacity duration-700 [background:radial-gradient(520px_circle_at_var(--mx,70%)_var(--my,40%),rgba(255,255,255,0.06),transparent_60%)]"
+      />
+      {tier && webgl && ready && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[-22vw] top-[calc(var(--nav-h)-6vh)] h-[92vw] w-[92vw] opacity-70 md:right-[-6vw] md:top-[calc(var(--nav-h)-10vh)] md:h-[min(64vw,58rem)] md:w-[min(64vw,58rem)] md:opacity-100"
+        >
+          <HeroGlass tier={tier} still={reduced} />
+        </div>
+      )}
+      {/* Pehmeä häivytys heron alareunaan, jottei valo ja 3D katkea terävästi seuraavaan osioon */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[22vh] bg-gradient-to-t from-ink to-transparent" />
+    </>
   );
 }

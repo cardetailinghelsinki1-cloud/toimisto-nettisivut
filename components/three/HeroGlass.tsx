@@ -2,31 +2,205 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Edges, Environment, Lightformer } from "@react-three/drei";
-import { LatheGeometry, MathUtils, Vector2, type Group } from "three";
+import { Edges, Environment, Lightformer, Sparkles } from "@react-three/drei";
+import { AdditiveBlending, LatheGeometry, type BufferGeometry, MathUtils, Vector2, type Group, type Mesh, type ShaderMaterial } from "three";
 
-export type HeroArtKind = "diamond" | "ring";
+type Tier = "high" | "low";
+type Props = { tier: Tier; still: boolean };
 
-type Props = { kind: HeroArtKind; tier: "high" | "low"; still: boolean };
+const ease = (x: number) => 1 - Math.pow(1 - MathUtils.clamp(x, 0, 1), 3);
+const easeBack = (x: number) => {
+  const t = MathUtils.clamp(x, 0, 1) - 1;
+  return 1 + 2.2 * t * t * t + 1.2 * t * t;
+};
 
-/** Hiiren sijainti -1…1 koko ikkunan suhteen (canvas ei itse ota hiirtä vastaan). */
-function usePointer() {
-  const p = useRef({ x: 0, y: 0 });
+/** Hiiren sijainti -1…1 ja sivun vieritys suhteessa näytön korkeuteen. */
+function useInput() {
+  const p = useRef({ x: 0, y: 0, scroll: 0 });
   useEffect(() => {
     const move = (e: PointerEvent) => {
       p.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       p.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
+    const scroll = () => (p.current.scroll = Math.min(1.5, window.scrollY / window.innerHeight));
+    scroll();
     window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", scroll);
+    };
   }, []);
   return p;
 }
 
-function Glass({ kind, still }: Omit<Props, "tier">) {
+/** Pehmeä valohehku (additiivinen säteittäinen liukuma). */
+const glowShader = {
+  uniforms: { uOpacity: { value: 0 } },
+  vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+  fragmentShader: /* glsl */ `varying vec2 vUv; uniform float uOpacity;
+    void main(){ float d = length(vUv - .5) * 2.; float a = pow(max(0., 1. - d), 2.6); gl_FragColor = vec4(vec3(1.), a * uOpacity); }`,
+};
+
+/** Ohut valojuova (tähtivälähdyksen säde): kirkas keskeltä, häipyy päistä ja reunoista. */
+const rayShader = {
+  uniforms: { uOpacity: { value: 0 } },
+  vertexShader: glowShader.vertexShader,
+  fragmentShader: /* glsl */ `varying vec2 vUv; uniform float uOpacity;
+    void main(){ float x = 1. - abs(vUv.x - .5) * 2.; float y = 1. - abs(vUv.y - .5) * 2.;
+      float a = pow(x, 6.) * pow(y, 1.6); gl_FragColor = vec4(vec3(1.), a * uOpacity); }`,
+};
+
+function Glow({ size, z, base, pulse }: { size: number; z: number; base: number; pulse: number }) {
+  const mat = useRef<ShaderMaterial>(null);
+  const uniforms = useMemo(() => ({ uOpacity: { value: 0 } }), []);
+  useFrame(({ clock }) => {
+    if (mat.current) mat.current.uniforms.uOpacity.value = base + Math.sin(clock.elapsedTime * 0.9) * pulse;
+  });
+  return (
+    <mesh position={[0, 0, z]}>
+      <planeGeometry args={[size, size]} />
+      <shaderMaterial ref={mat} args={[{ ...glowShader, uniforms }]} transparent depthWrite={false} blending={AdditiveBlending} />
+    </mesh>
+  );
+}
+
+/** Tähtimäinen välähdys timantin kärjessä muutaman sekunnin välein. */
+function Glint({ start, still }: { start: React.RefObject<number>; still: boolean }) {
+  const g = useRef<Group>(null);
+  const mats = useRef<(ShaderMaterial | null)[]>([]);
+  const uniforms = useMemo(() => [0, 1, 2].map(() => ({ uOpacity: { value: 0 } })), []);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime - (start.current ?? 0);
+    // Ensimmäinen välähdys heti intron jälkeen, sitten 5,5 s välein
+    const cycle = t < 2.2 ? -1 : (t - 2.2) % 5.5;
+    const k = still ? 0 : cycle < 0 ? 0 : cycle < 0.25 ? cycle / 0.25 : Math.max(0, 1 - (cycle - 0.25) / 0.9);
+    const a = k * k;
+    if (g.current) {
+      g.current.scale.setScalar(0.4 + a * 0.9);
+      g.current.rotation.z = t * 0.4;
+    }
+    mats.current.forEach((m, i) => m && (m.uniforms.uOpacity.value = a * (i === 2 ? 0.9 : 0.75)));
+  });
+  return (
+    <group ref={g} position={[0, 1.12 * 1.22, 0.2]}>
+      {[0, Math.PI / 2].map((r, i) => (
+        <mesh key={i} rotation-z={r}>
+          <planeGeometry args={[0.07, 2.6]} />
+          <shaderMaterial
+            ref={(m) => {
+              mats.current[i] = m;
+            }}
+            args={[{ ...rayShader, uniforms: uniforms[i] }]}
+            transparent
+            depthWrite={false}
+            blending={AdditiveBlending}
+          />
+        </mesh>
+      ))}
+      <mesh>
+        <planeGeometry args={[0.7, 0.7]} />
+        <shaderMaterial
+          ref={(m) => {
+            mats.current[2] = m;
+          }}
+          args={[{ ...glowShader, uniforms: uniforms[2] }]}
+          transparent
+          depthWrite={false}
+          blending={AdditiveBlending}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+/** Ohut kiertorata ja sitä pitkin kulkeva valopiste häntineen. */
+function Orbit({ radius, tilt, speed, phase }: { radius: number; tilt: [number, number, number]; speed: number; phase: number }) {
+  const dots = useRef<(Mesh | null)[]>([]);
+  const TAIL = 14;
+  useFrame(({ clock }) => {
+    const a0 = clock.elapsedTime * speed + phase;
+    dots.current.forEach((m, i) => {
+      if (!m) return;
+      const a = a0 - i * 0.045;
+      m.position.set(Math.cos(a) * radius, Math.sin(a) * radius, 0);
+    });
+  });
+  return (
+    <group rotation={tilt}>
+      <mesh>
+        <torusGeometry args={[radius, 0.0035, 6, 220]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.16} depthWrite={false} />
+      </mesh>
+      {Array.from({ length: TAIL }, (_, i) => (
+        <mesh
+          key={i}
+          ref={(m) => {
+            dots.current[i] = m;
+          }}
+          scale={(1 - i / TAIL) * (i === 0 ? 1.3 : 1)}
+        >
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={(1 - i / TAIL) ** 1.6} depthWrite={false} blending={AdditiveBlending} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/** Pienet lasisirpaleet, jotka kiertävät timanttia eri etäisyyksillä ja nopeuksilla. */
+function Shards({ count, gem }: { count: number; gem: BufferGeometry }) {
+  const items = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => {
+        const r = 1.55 + ((i * 0.37) % 1) * 0.65;
+        return {
+          r,
+          y: (((i * 0.61) % 1) - 0.5) * 1.9,
+          a: (i / count) * Math.PI * 2,
+          speed: (0.12 + ((i * 0.23) % 1) * 0.16) * (i % 3 === 0 ? -1 : 1),
+          s: 0.06 + ((i * 0.41) % 1) * 0.08,
+          spin: 0.6 + ((i * 0.17) % 1) * 1.4,
+        };
+      }),
+    [count],
+  );
+  const refs = useRef<(Mesh | null)[]>([]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    items.forEach((it, i) => {
+      const m = refs.current[i];
+      if (!m) return;
+      const a = it.a + t * it.speed;
+      m.position.set(Math.cos(a) * it.r, it.y + Math.sin(t * 0.6 + i) * 0.08, Math.sin(a) * it.r * 0.55);
+      m.rotation.set(t * it.spin, t * it.spin * 0.7, 0);
+    });
+  });
+  return (
+    <>
+      {items.map((it, i) => (
+        <mesh
+          key={i}
+          geometry={gem}
+          scale={it.s}
+          ref={(m) => {
+            refs.current[i] = m;
+          }}
+        >
+          <meshPhysicalMaterial metalness={1} roughness={0.1} clearcoat={1} color="#ffffff" />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
+function Scene({ tier, still }: Props) {
+  const root = useRef<Group>(null);
   const tilt = useRef<Group>(null);
   const spin = useRef<Group>(null);
-  const pointer = usePointer();
+  const start = useRef(0);
+  const input = useInput();
+
   // Logon timantti 3D:nä: kahdeksan fasettia kruunussa ja paviljongissa (litteä varjostus)
   const gem = useMemo(() => {
     const g = new LatheGeometry([new Vector2(0, -1.12), new Vector2(0.86, 0), new Vector2(0, 1.12)], 8).toNonIndexed();
@@ -34,42 +208,48 @@ function Glass({ kind, still }: Omit<Props, "tier">) {
     return g;
   }, []);
 
-  useFrame((_, dt) => {
+  useFrame(({ clock }, dt) => {
+    const r = root.current;
     const t = tilt.current;
     const s = spin.current;
-    if (!t || !s || still) return;
-    const d = Math.min(dt, 0.05);
-    // Hidas pyöriminen oman akselin ympäri
-    if (kind === "diamond") s.rotation.y += d * 0.32;
-    else {
-      s.rotation.x += d * 0.22;
-      s.rotation.y += d * 0.3;
+    if (!r || !t || !s) return;
+    if (!start.current) start.current = clock.elapsedTime;
+    if (still) {
+      r.scale.setScalar(1);
+      return;
     }
-    // Hiiri kallistaa kevyesti
-    t.rotation.x = MathUtils.damp(t.rotation.x, pointer.current.y * 0.22, 2.5, d);
-    t.rotation.z = MathUtils.damp(t.rotation.z, -pointer.current.x * 0.14, 2.5, d);
+    const d = Math.min(dt, 0.05);
+    const life = clock.elapsedTime - start.current;
+    const intro = life / 2.2;
+    const { x, y, scroll } = input.current;
+
+    // Intro: timantti kasvaa esiin ja pyörähtää vauhdikkaasti, kunnes asettuu hitaaseen pyörintään
+    r.scale.setScalar(MathUtils.lerp(0.2, 1, easeBack(intro)));
+    s.rotation.y += d * (0.32 + 7 * Math.pow(1 - ease(intro), 2) + scroll * 1.4);
+
+    // Vieritys nostaa timanttia ja kallistaa sitä; hiiri kallistaa kevyesti
+    r.position.y = MathUtils.damp(r.position.y, scroll * 1.1 + Math.sin(life * 0.8) * 0.06, 4, d);
+    t.rotation.x = MathUtils.damp(t.rotation.x, y * 0.25 + scroll * 0.5, 2.5, d);
+    t.rotation.z = MathUtils.damp(t.rotation.z, -x * 0.16, 2.5, d);
   });
 
-  // Tumma, peilaava lasi: pinnat välähtävät valojuovissa pyöriessään (ei raskasta läpinäkyvyyslaskentaa)
-  const material = (
-    <meshPhysicalMaterial metalness={1} roughness={kind === "ring" ? 0.08 : 0.12} clearcoat={1} clearcoatRoughness={0.05} color="#ffffff" />
-  );
-
   return (
-    <group ref={tilt} rotation={kind === "ring" ? [0.5, 0, 0.2] : [0, 0, 0]}>
-      <group ref={spin} rotation={kind === "diamond" ? [0, 0.6, 0] : [0.4, 0.2, 0]}>
-        {kind === "diamond" ? (
+    <group ref={root}>
+      <Glow size={5.2} z={-1.4} base={0.2} pulse={0.05} />
+      <group ref={tilt}>
+        <group ref={spin} rotation={[0, 0.6, 0]} scale={1.22}>
           <mesh geometry={gem}>
-            {material}
-            <Edges threshold={20} color="#ffffff" transparent opacity={0.55} />
+            <meshPhysicalMaterial metalness={1} roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} color="#ffffff" />
+            <Edges threshold={20} color="#ffffff" transparent opacity={0.6} />
           </mesh>
-        ) : (
-          <mesh>
-            <torusGeometry args={[0.82, 0.3, 64, 160]} />
-            {material}
-          </mesh>
-        )}
+        </group>
+        <Glint start={start} still={still} />
       </group>
+      <Orbit radius={1.85} tilt={[1.25, 0.2, 0.35]} speed={0.55} phase={0} />
+      <Orbit radius={2.1} tilt={[1.4, -0.35, -0.5]} speed={-0.38} phase={2.4} />
+      {tier === "high" && <Orbit radius={1.6} tilt={[0.9, 0.6, 1.2]} speed={0.7} phase={4.1} />}
+      <Shards count={tier === "high" ? 12 : 7} gem={gem} />
+      <Sparkles count={tier === "high" ? 90 : 40} scale={[4.4, 4.4, 2.5]} size={2.2} speed={0.25} opacity={0.55} noise={0.6} color="#ffffff" />
     </group>
   );
 }
@@ -96,8 +276,8 @@ function Lights() {
   );
 }
 
-/** Alasivujen heron 3D-lasiesine. Piirretään vain, kun hero on näkyvissä. */
-export default function HeroGlass({ kind, tier, still }: Props) {
+/** Alasivujen heron 3D-lasitimantti kiertoratoineen. Piirretään vain, kun hero on näkyvissä. */
+export default function HeroGlass({ tier, still }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [shown, setShown] = useState(false);
@@ -111,21 +291,18 @@ export default function HeroGlass({ kind, tier, still }: Props) {
   }, []);
 
   return (
-    <div
-      ref={box}
-      className={`absolute inset-0 transition-opacity duration-[1600ms] ease-out ${shown ? "opacity-100" : "opacity-0"}`}
-    >
+    <div ref={box} className={`absolute inset-0 transition-opacity duration-700 ease-out ${shown ? "opacity-100" : "opacity-0"}`}>
       <Canvas
         dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}
         frameloop={still ? "demand" : visible ? "always" : "never"}
-        camera={{ position: [0, 0, 5.6], fov: 35 }}
+        camera={{ position: [0, 0, 7.6], fov: 35 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
         onCreated={() => requestAnimationFrame(() => setShown(true))}
         aria-hidden
       >
         <Lights />
-        <Glass kind={kind} still={still} />
+        <Scene tier={tier} still={still} />
       </Canvas>
     </div>
   );

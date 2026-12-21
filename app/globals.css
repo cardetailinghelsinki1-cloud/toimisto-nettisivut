@@ -284,3 +284,27 @@ html:not([data-navigated]) .page-enter {
 .prose-policy a:hover {
   color: var(--color-silver);
 }
+
+/* Alasivujen hero: hitaasti ajelehtivat valoläiskät, pistekenttä ja latauksen valopyyhkäisy */
+@keyframes hero-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-6%, 4%, 0) scale(1.08); }
+  66% { transform: translate3d(5%, -3%, 0) scale(0.95); }
+}
+@keyframes hero-sweep {
+  from { transform: translateX(-60%) skewX(-18deg); opacity: 0; }
+  15% { opacity: 1; }
+  to { transform: translateX(160%) skewX(-18deg); opacity: 0; }
+}
+@keyframes hero-grid-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+.hero-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at var(--dots-x, 74%) var(--dots-y, 42%), #000 0, transparent 34%);
+}
+@media (max-width: 767px) {
+  .hero-dots { --dots-x: 82%; --dots-y: 24%; }
+}
