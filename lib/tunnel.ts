@@ -17,6 +17,12 @@ export const TUNNEL = {
   form: 0.67,
   /** Kamera saapuu renkaan eteen */
   arrive: 0.79,
+  /**
+   * Askelluksen pysähdyspaikat: alku, jokaisen lauseen keskikohta ja logo.
+   * Yksi skrollaus (kuinka suuri tahansa) vie vain seuraavaan pysähdykseen.
+   * Viimeisen pysähdyksen jälkeen skrollaus on taas vapaata.
+   */
+  stops: [0, 0.165, 0.35, 0.53, 0.705, 0.85] as number[],
   /** Logo reagoi hiireen / kosketukseen tällä välillä */
   interactive: [0.74, 0.91] as [number, number],
   /** "Vie hiiri päälle" -vihje */

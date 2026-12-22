@@ -9,6 +9,7 @@ import { useGSAP } from "@gsap/react";
 import type { TunnelState } from "@/components/three/TunnelScene";
 import { useDeviceTier } from "@/hooks/useDeviceTier";
 import { motion } from "@/lib/motion";
+import { scrollGate, useLenis, type ScrollGateData } from "@/components/providers/SmoothScroll";
 import { TUNNEL, smooth } from "@/lib/tunnel";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -55,6 +56,111 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
   }, []);
+
+  // Askellus: yksi skrollaus, pyyhkäisy tai näppäinpainallus vie aina vain seuraavaan lauseeseen
+  const lenis = useLenis();
+  useEffect(() => {
+    if (!lenis || reduced) return;
+    const el = section.current;
+    if (!el) return;
+    const QUIET = 180; // ms ilman rullatapahtumia = uusi ele
+    const s = { animating: false, needQuiet: false, lastWheel: 0, touchAcc: 0, touchFired: false };
+    const stopsPx = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const range = el.offsetHeight - window.innerHeight;
+      return TUNNEL.stops.map((p) => Math.round(top + range * p));
+    };
+    const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    /** Palauttaa "free", jos skrollaus saa jatkua normaalisti, muuten käsittelee askeleen. */
+    const decide = (dir: number, predicted: number): "free" | "handled" => {
+      const stops = stopsPx();
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const y = lenis.animatedScroll;
+      if (dir > 0) {
+        if (y >= last - 2 || y < first - 2) return "free";
+      } else {
+        if (y <= first + 2) return "free";
+        if (y > last + 2 && predicted > last) return "free";
+      }
+      const target =
+        dir > 0 ? stops.find((v) => v > y + 2) : [...stops].reverse().find((v) => v < y - 2);
+      if (target === undefined) return "free";
+      s.animating = true;
+      const dist = Math.abs(target - y);
+      lenis.scrollTo(target, {
+        duration: Math.min(1.5, 0.7 + dist / 1800),
+        easing: easeInOut,
+        lock: true,
+        force: true,
+        onComplete: () => {
+          s.animating = false;
+          s.needQuiet = true;
+        },
+      });
+      return "handled";
+    };
+
+    scrollGate.current = ({ deltaX, deltaY, event }: ScrollGateData) => {
+      if (event.ctrlKey) return true;
+      const swallow = () => {
+        if (event.cancelable) event.preventDefault();
+        return false;
+      };
+      if (event.type === "wheel") {
+        if (Math.abs(deltaX) > Math.abs(deltaY) || deltaY === 0) return true;
+        const now = performance.now();
+        const gap = now - s.lastWheel;
+        s.lastWheel = now;
+        if (s.animating) return swallow();
+        if (s.needQuiet) {
+          if (gap < QUIET) return swallow();
+          s.needQuiet = false;
+        }
+        return decide(Math.sign(deltaY), lenis.targetScroll + deltaY) === "free" ? true : swallow();
+      }
+      // Kosketus: yksi pyyhkäisy = yksi askel
+      if (event.type === "touchstart") {
+        s.touchAcc = 0;
+        s.touchFired = false;
+        return true;
+      }
+      if (event.type === "touchmove") {
+        if (s.animating || s.touchFired) return swallow();
+        s.touchAcc += deltaY;
+        const dir = Math.sign(s.touchAcc);
+        const stops = stopsPx();
+        const y = window.scrollY;
+        const inZone = dir > 0 ? y >= stops[0] - 2 && y < stops[stops.length - 1] - 2 : y > stops[0] + 2 && y <= stops[stops.length - 1] + 2;
+        if (!inZone) return true;
+        if (Math.abs(s.touchAcc) < 30) return swallow();
+        s.touchFired = true;
+        decide(dir, y + s.touchAcc);
+        return swallow();
+      }
+      return true;
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))) return;
+      const down = ["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey);
+      const up = ["ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey);
+      if (!down && !up) return;
+      if (s.animating) {
+        e.preventDefault();
+        return;
+      }
+      const dir = down ? 1 : -1;
+      if (decide(dir, lenis.animatedScroll + dir * window.innerHeight) === "handled") e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      scrollGate.current = null;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [lenis, reduced]);
 
   // Renderöinti tauolle, kun hero ei ole näkyvissä
   useEffect(() => {
