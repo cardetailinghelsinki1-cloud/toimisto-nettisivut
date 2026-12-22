@@ -7,7 +7,7 @@ import SelectedWorks from "@/components/sections/SelectedWorks";
 import Stats from "@/components/sections/Stats";
 import TestimonialsPreview from "@/components/sections/TestimonialsPreview";
 import { projects } from "@/lib/projects";
-import { services } from "@/lib/site";
+import { packages, services } from "@/lib/site";
 import { testimonials } from "@/lib/testimonials";
 import { faqs, processSteps } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -55,7 +55,7 @@ export default function Home() {
   return (
     <>
       <HeroTunnel
-        eyebrow="Northglass Digital — Verkkokumppani palveluyrityksille"
+        eyebrow={`Verkkokumppani palveluyrityksille — alkaen ${packages[0].monthly} €/kk`}
         title={
           <>
             Sivut, jotka <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
