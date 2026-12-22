@@ -116,8 +116,21 @@ const blocks: LegalBlock[] = [
           kuvausta ei voida toteuttaa asiakkaasta johtuvasta syystä ilman ennakkoilmoitusta, kuvauskerta katsotaan käytetyksi.
         </p>
         <p>
-          Asiakas vastaa siitä, että kuvattaviin tiloihin on pääsy sovittuna aikana ja että kuvattavat henkilöt ovat antaneet luvan
-          kuvien käyttöön.
+          Asiakas antaa yhtiölle luvan kuvata ja videoida asiakkaan liiketiloja, tuotteita, palveluja ja niiden toteutusta sekä asiakkaan
+          henkilökuntaa sovitusti joko asiakkaan tiloissa tai muussa yhdessä sovitussa paikassa. Asiakas vastaa siitä, että kuvattaviin
+          tiloihin on pääsy sovittuna aikana, ja ilmoittaa etukäteen, jos jotain tiloja, laitteita, asiakirjoja tai muuta
+          luottamuksellista ei saa kuvata.
+        </p>
+        <p>
+          Yhtiöllä on oikeus muokata ja julkaista kuvaamiaan kuvia ja videoita asiakkaan sivustolla. Asiakas huolehtii siitä, että
+          kuvissa esiintyvät henkilöt, kuten henkilökunta tai asiakkaat, ovat antaneet luvan kuvaamiseen ja kuvien julkaisemiseen.
+          Yhtiö pyrkii välttämään tunnistettavia sivullisia kuvissa, ja kuva poistetaan pyynnöstä, jos siinä esiintyvä henkilö sitä
+          vaatii.
+        </p>
+        <p>
+          Yhtiöllä on oikeus käyttää kuvaamiaan kuvia ja videoita omassa markkinoinnissaan, kuten verkkosivuillaan ja sosiaalisessa
+          mediassa, esimerkkeinä tekemästään työstä, ellei asiakkaan kanssa ole toisin sovittu. Tunnistettavia henkilöitä sisältäviä
+          kuvia yhtiö käyttää omassa markkinoinnissaan vain henkilön luvalla.
         </p>
       </>
     ),
