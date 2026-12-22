@@ -185,8 +185,20 @@ const blocks: LegalBlock[] = [
           verkkotunnuksen siirrossa asiakkaan valitsemalle palveluntarjoajalle.
         </p>
         <p>
-          Asiakkaan toimittamat aineistot palautetaan tai luovutetaan asiakkaalle pyynnöstä. [TÄYDENNÄ: mitä sivustolle ja yhtiön
-          tuottamille kuville tapahtuu sopimuksen päättyessä – esimerkiksi poistuuko sivusto käytöstä vai voiko asiakas lunastaa sen.]
+          Sivusto sekä sen ulkoasu, rakenne ja tekninen toteutus ovat yhtiön tuottamia, ja ne säilyvät yhtiöllä myös sopimuksen
+          päätyttyä. Sivusto poistetaan julkisesta käytöstä sopimuskauden päättyessä, eikä sivustoa, sen lähdekoodia tai tiedostoja
+          luovuteta asiakkaalle.
+        </p>
+        <p>Asiakkaan toimittamat aineistot, kuten tekstit, kuvat ja logot, palautetaan asiakkaalle pyynnöstä maksutta.</p>
+        <p>
+          Jos asiakkuus on kestänyt yhtäjaksoisesti vähintään 12 kuukautta, asiakas saa sopimuksen päätyttyä pysyvän ja maksuttoman
+          oikeuden käyttää yhtiön sopimuskauden aikana asiakkaalle kuvaamia kuvia ja videoita omassa liiketoiminnassaan ja
+          markkinoinnissaan. Yhtiö toimittaa ne asiakkaalle pyynnöstä. Jos asiakkuus on kestänyt alle 12 kuukautta, käyttöoikeus
+          päättyy sopimuksen mukana. Tekijänoikeus kuviin ja videoihin säilyy kummassakin tapauksessa yhtiöllä.
+        </p>
+        <p>
+          Yhtiö säilyttää sivustosta varmuuskopion 30 päivän ajan sopimuksen päättymisestä. Jos asiakas jatkaa sopimusta tänä aikana,
+          sivusto palautetaan käyttöön ilman uutta suunnittelua. Tämän jälkeen sivusto ja sen varmuuskopiot poistetaan.
         </p>
       </>
     ),
@@ -212,7 +224,8 @@ const blocks: LegalBlock[] = [
         <p>
           Asiakkaan toimittamien aineistojen oikeudet säilyvät asiakkaalla. Yhtiön tuottamien suunnitelmien, koodin, kuvien ja videoiden
           tekijänoikeudet säilyvät yhtiöllä. Asiakas saa sopimuksen voimassaoloaikana käyttöoikeuden yhtiön tuottamiin kuviin ja
-          videoihin sivustollaan ja muussa omassa markkinoinnissaan, kuten sosiaalisessa mediassa.
+          videoihin sivustollaan ja muussa omassa markkinoinnissaan, kuten sosiaalisessa mediassa. Käyttöoikeudesta sopimuksen päätyttyä
+          sovitaan kohdassa 8.
         </p>
         <p>
           Asiakas antaa yhtiölle sopimuksen voimassaoloaikana oikeuden käyttää, muokata ja julkaista asiakkaan sivustolla asiakkaan
