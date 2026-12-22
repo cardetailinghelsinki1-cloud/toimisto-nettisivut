@@ -31,10 +31,6 @@ export default function Page() {
         label="Palvelut"
         title="Kaikki mitä sivusi tarvitsevat."
         intro="Suunnittelusta hakunäkyvyyteen ja ylläpitoon – osaava tiimimme hoitaa kaiken puolestasi yhdellä kiinteällä hinnalla, ilman aloitusmaksua."
-        meta={[
-          ["Palvelua", "6"],
-          ["Pakettia", "3"],
-        ]}
       />
       <ServicesGrid
         services={services}
