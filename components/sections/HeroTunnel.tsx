@@ -223,23 +223,23 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
           <div
             key={ph.title}
             data-phrase
-            className={`invisible absolute isolate z-10 w-full max-w-[34rem] px-[var(--gutter)] opacity-0 ${
+            className={`invisible absolute isolate z-10 w-full max-w-[60rem] px-[var(--gutter)] opacity-0 ${
               i % 2 === 0 ? "bottom-[14vh] left-0" : "right-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:text-right"
             } ${i % 2 === 1 ? (i === phrases.length - 1 ? "top-[calc(var(--nav-h)+3vh)]" : "bottom-[14vh]") : ""}`}
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -inset-x-10 -inset-y-24 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,5,6,0.88)_0%,rgba(5,5,6,0.6)_45%,transparent_72%)]"
+              className="pointer-events-none absolute -inset-x-16 -inset-y-28 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,5,6,0.88)_0%,rgba(5,5,6,0.6)_45%,transparent_72%)]"
             />
             <p data-num className={`label flex items-center gap-3 ${i % 2 === 0 ? "" : "md:justify-end"}`}>
               <span className="text-fg">0{i + 1}</span>
               <span className="h-px w-10 bg-line-strong" />
               <span>0{phrases.length}</span>
             </p>
-            <h2 data-shine className="display text-shine mt-4 text-[clamp(2.6rem,6vw,5.4rem)]">
+            <h2 data-shine className="display text-shine mt-5 text-[clamp(3rem,11vw,4.8rem)] md:text-[clamp(4.2rem,7.6vw,8.6rem)]">
               {ph.title}
             </h2>
-            <p data-text className="mt-5 text-[1.02rem] leading-relaxed text-muted md:text-[1.1rem]">
+            <p data-text className={`mt-6 max-w-[38rem] text-[1.1rem] leading-relaxed text-muted md:text-[1.35rem] ${i % 2 === 1 ? "md:ml-auto" : ""}`}>
               {ph.text}
             </p>
           </div>
