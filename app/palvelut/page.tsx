@@ -4,6 +4,7 @@ import { faqs, processSteps } from "@/lib/content";
 import PageHero from "@/components/sections/PageHero";
 import ServicesGrid from "@/components/sections/ServicesGrid";
 import Pricing from "@/components/sections/Pricing";
+import PriceComparison from "@/components/sections/PriceComparison";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import Faq from "@/components/sections/Faq";
 import JsonLd from "@/components/ui/JsonLd";
@@ -43,8 +44,9 @@ export default function Page() {
         detailed
       />
       <Pricing index="03" />
-      <ProcessTimeline steps={processSteps} index="04" />
-      <Faq items={faqs} index="05" />
+      <PriceComparison index="04" />
+      <ProcessTimeline steps={processSteps} index="05" />
+      <Faq items={faqs} index="06" />
     </>
   );
 }

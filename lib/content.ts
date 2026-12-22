@@ -52,6 +52,14 @@ export const faqs: FaqItem[] = [
     a: "Ei tarvitse. Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa – laita viesti tai soita, niin teemme muutoksen, jopa minuuteissa. Olemme tavoitettavissa myös äkillisissä muutoksissa, kuten poikkeavissa aukioloajoissa.",
   },
   {
+    q: "Mistä hinta koostuu?",
+    a: "Hinta sisältää kaiken, mitä sivustosi tarvitsee: suunnittelun, toteutuksen, verkkotunnuksen, hostingin, ylläpidon, varmuuskopiot ja kaikki muutokset – Peak- ja Maximum-paketeissa myös kuvaukset paikan päällä. Erillistä aloitusmaksua ei ole, koska suunnittelu- ja toteutustyö on jaettu kuukausi- tai vuosimaksuun. Saat yhdeltä kumppanilta sen, mihin tavallisesti tarvittaisiin 4–5 eri toimittajaa.",
+  },
+  {
+    q: "Miksi kuukausihinta eikä kertamaksu?",
+    a: "Kertamaksulla tehdyt sivut jäävät usein heti julkaisun jälkeen ilman päivityksiä, ja jokainen muutos maksaa erikseen. Meillä sivut pysyvät ajan tasalla, koska hoidamme niitä jatkuvasti – eikä alussa tarvitse maksaa isoa summaa kerralla. Vuosimaksulla saat lisäksi selvän alennuksen kuukausimaksuun verrattuna.",
+  },
+  {
     q: "Kuvaatteko myös liiketilamme?",
     a: "Peak- ja Maximum-paketeissa kyllä – ilman lisäkustannuksia. Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä projektin alussa ja aina, kun haluat päivittää sivujen kuvia tai videoita (kohtuullisen käytön puitteissa pääkaupunkiseudulla). Base-paketissa käytämme kuvia ja videoita, jotka sinulla on jo esimerkiksi nykyisillä sivuillasi.",
   },
