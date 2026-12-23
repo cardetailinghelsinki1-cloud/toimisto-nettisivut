@@ -21,20 +21,20 @@ export const metadata = pageMetadata({
 
 const phrases = [
   {
+    title: "Avaimet käteen.",
+    text: "Hoidamme sivustosi suunnittelusta toteutukseen ja ylläpitoon yhdellä kiinteällä hinnalla – ilman aloitusmaksua. Et siis maksa erikseen ylläpidosta, verkkotunnuksista, sisältöpäivityksistä tai mistään muusta. Lisäksi verkkotunnus pysyy aina omissa nimissäsi.",
+  },
+  {
     title: "Ensivaikutelma ratkaisee.",
-    text: "Kävijä päättää sekunneissa, jääkö hän. Teemme sivuista elokuvamaisia, nopeita ja mieleenpainuvia.",
+    text: "Kävijä muodostaa mielikuvansa sekunneissa. Siksi jokainen sivusto suunnitellaan visuaalisesti alusta loppuun, animaatioineen ja 3D-elementteineen, ilman valmispohjia.",
   },
   {
     title: "Design, joka myy.",
-    text: "Kaunis ei riitä. Jokainen osio ohjaa kävijää kohti varausta, soittoa tai tarjouspyyntöä – sivustosta tulee uusi kasvukanavasi.",
+    text: "Meille kaunis ei riitä. Jokainen osio ohjaa kävijää kohti varausta tai yhteydenottoa, ja sinut löydetään hakukoneiden lisäksi myös tekoälyhauista.",
   },
   {
     title: "Lasinkirkasta suunnittelua pohjoisesta.",
-    text: "Jokainen yksityiskohta on harkittu – typografiasta latausaikaan. Siksi sivumme näyttävät hyvältä ja toimivat vielä paremmin.",
-  },
-  {
-    title: "Avaimet käteen.",
-    text: "Osaava tiimimme hoitaa sivustosi puolestasi – suunnittelusta ylläpitoon ja jokaiseen muutokseen. Sinä keskityt yritykseesi, me hoidamme loput.",
+    text: "Jokainen yksityiskohta on harkittu – typografiasta latausaikaan. Kuvaamme liiketilasi tai palvelusi itse, ja siksi sivumme näyttävät hyvältä ja toimivat vielä paremmin.",
   },
 ];
 
