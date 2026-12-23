@@ -40,12 +40,12 @@ type Props = {
 function Eyebrow({ text }: { text: string }) {
   const [main, rest] = text.split(" — ");
   return (
-    <p className="label !text-[0.95rem] leading-snug !tracking-[0.16em] !text-fg md:!text-[1.2rem]">
+    <p className="label !text-[0.82rem] leading-snug !tracking-[0.18em] md:!text-[1rem]">
       {main}
       {rest && (
         <>
           <span className="hidden md:inline"> — </span>
-          <span className="block text-muted md:inline md:text-fg">{rest}</span>
+          <span className="block md:inline">{rest}</span>
         </>
       )}
     </p>
