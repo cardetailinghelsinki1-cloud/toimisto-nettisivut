@@ -42,13 +42,12 @@ const blocks: LegalBlock[] = [
           <li>verkkosivuston ylläpito, hosting, tietoturva- ja ohjelmistopäivitykset sekä varmuuskopiointi</li>
           <li>verkkotunnus ja sen uusiminen sopimuksen voimassaoloaikana</li>
           <li>tekninen hakukoneoptimointi</li>
-          <li>ajanvaraus- ja arvostelupalvelun käyttöönotto sivustolla</li>
           <li>yhteydenottojen ohjaus asiakkaan ilmoittamaan sähköpostiosoitteeseen</li>
           <li>sivustolle tehtävät muutokset asiakkaan pyynnöstä (kohta 4)</li>
         </ul>
         <p>
           Base-paketissa sivustolla käytetään asiakkaan olemassa olevaa kuva- ja videomateriaalia. Peak-paketti sisältää lisäksi
-          muun muassa kuvaukset paikan päällä (kohta 5), logon viimeistelyn, tekoälyhakunäkyvyyden, kävijätietojen raportoinnin ja
+          muun muassa ajanvaraus- ja arvostelupalvelun käyttöönoton, kuvaukset paikan päällä (kohta 5), logon viimeistelyn, tekoälyhakunäkyvyyden, kävijätietojen raportoinnin ja
           evästeasetukset. Maximum-paketti sisältää Peakin sisällön lisäksi muun muassa suomen- ja englanninkielisen version, täyden
           brändi-ilmeen ja kattavan raportoinnin. Sivujen enimmäismäärä on Base-paketissa 5 ja Peak-paketissa 10; Maximum-paketissa
           sivumäärää ei ole rajattu. Yhtiö ei tarjoa yrityssähköpostipalvelua.

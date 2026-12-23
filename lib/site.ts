@@ -129,7 +129,7 @@ export const services: Service[] = [
     title: "Avaimet käteen",
     short: "Osaava tiimimme hoitaa kaiken puolestasi – ideasta julkaisuun ja sen jälkeen.",
     description:
-      "Hoidamme koko kokonaisuuden: verkkotunnuksen, ajanvarauksen, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään – olemme aina puhelun tai viestin päässä.",
+      "Hoidamme koko kokonaisuuden: verkkotunnuksen, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään – olemme aina puhelun tai viestin päässä.",
     tags: ["Kumppanuus", "Verkkotunnus", "Kokonaisuus"],
     deliverables: [
       "Yksi yhteyshenkilö koko projektille",
@@ -157,9 +157,7 @@ export const packages = [
       "Muutokset puolestasi",
       "Verkkotunnus, hosting, ylläpito ja varmuuskopiointi",
       "Tekninen hakukoneoptimointi",
-      "Ajanvaraus ja arvostelut",
       "Yhteydenotot omaan sähköpostiisi",
-      "Media asiakkaan vanhoilta sivuilta",
     ],
   },
   {
@@ -171,6 +169,7 @@ export const packages = [
     features: [
       "Kaikki Basen sisältö",
       "Enintään 10 sivua",
+      "Ajanvaraus ja arvostelut",
       "Kuvaukset paikan päällä – valokuvat ja videot",
       "Logon viimeistely",
       "Tekoälyhakunäkyvyys (AI search)",
@@ -212,7 +211,6 @@ export const included = [
   { title: "Muutokset puolestasi", text: "Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa. Laita viesti – me teemme muutoksen, jopa minuuteissa." },
   { title: "Verkkotunnus ja ylläpito", text: "Verkkotunnus rekisteröidään sinun nimiisi, ja hoidamme hostingin, päivitykset, tietoturvan ja varmuuskopioinnin." },
   { title: "Tekninen hakukoneoptimointi", text: "Nopea, saavutettava ja hakukoneille selkeä sivusto heti julkaisusta lähtien." },
-  { title: "Ajanvaraus ja arvostelut", text: "Otamme käyttöön ajanvarauksen ja asiakasarvostelut osaksi sivustoasi." },
   { title: "Yhteydenotot suoraan sinulle", text: "Lomakkeet ja muut yhteydenotot ohjataan haluamaasi sähköpostiosoitteeseen." },
 ] as const;
 

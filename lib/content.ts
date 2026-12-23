@@ -18,8 +18,8 @@ export const processSteps: Step[] = [
   {
     title: "Toteutus",
     duration: "1–2 viikkoa",
-    text: "Rakennamme sivuston nopeaksi, saavutettavaksi ja konvertoivaksi. Kytkemme mukaan tarvittavat palvelut, kuten ajanvarauksen. Saat esikatselulinkin, jossa näet edistymisen koko ajan.",
-    points: ["Räätälöity koodi ja animaatiot", "Testaus eri laitteilla", "Suorituskyky ja saavutettavuus", "Ajanvaraus, arvostelut ja lomakkeet"],
+    text: "Rakennamme sivuston nopeaksi, saavutettavaksi ja konvertoivaksi. Kytkemme mukaan tarvittavat palvelut, kuten yhteydenottolomakkeet sekä Peak- ja Maximum-paketeissa ajanvarauksen. Saat esikatselulinkin, jossa näet edistymisen koko ajan.",
+    points: ["Räätälöity koodi ja animaatiot", "Testaus eri laitteilla", "Suorituskyky ja saavutettavuus", "Lomakkeet ja tarvittavat palvelut"],
   },
   {
     title: "Julkaisu ja tuki",
@@ -33,7 +33,7 @@ export const processSteps: Step[] = [
 export const faqs: FaqItem[] = [
   {
     q: "Mitä kiinteään hintaan sisältyy?",
-    a: "Jokaisessa paketissa on räätälöity suunnittelu ilman valmispohjia, räätälöidyt animaatiot ja 3D-elementit, sivujen rakentaminen, tekninen hakukoneoptimointi, verkkotunnus, hosting, ylläpito, tietoturva ja varmuuskopiointi sekä ajanvaraus ja arvostelut. Myös kaikki muutokset teemme puolestasi. Peak lisää kuvaukset paikan päällä, logon viimeistelyn, tekoälyhakunäkyvyyden, kävijäraportoinnin ja evästeasetukset. Maximum lisää rajattoman sivumäärän, suomen- ja englanninkielisen version, täyden brändi-ilmeen ja kattavan raportoinnin.",
+    a: "Jokaisessa paketissa on räätälöity suunnittelu ilman valmispohjia, räätälöidyt animaatiot ja 3D-elementit, sivujen rakentaminen, tekninen hakukoneoptimointi, verkkotunnus, hosting, ylläpito, tietoturva ja varmuuskopiointi. Myös kaikki muutokset teemme puolestasi. Peak lisää ajanvarauksen ja arvostelut, kuvaukset paikan päällä, logon viimeistelyn, tekoälyhakunäkyvyyden, kävijäraportoinnin ja evästeasetukset. Maximum lisää rajattoman sivumäärän, suomen- ja englanninkielisen version, täyden brändi-ilmeen ja kattavan raportoinnin.",
   },
   {
     q: "Paljonko verkkosivut maksavat?",
