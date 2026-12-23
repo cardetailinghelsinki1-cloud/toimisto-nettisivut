@@ -49,7 +49,8 @@ const blocks: LegalBlock[] = [
           Base-paketissa sivustolla käytetään asiakkaan olemassa olevaa kuva- ja videomateriaalia. Peak-paketti sisältää lisäksi
           muun muassa ajanvaraus- ja arvostelupalvelun käyttöönoton, kuvaukset paikan päällä (kohta 5), logon viimeistelyn, tekoälyhakunäkyvyyden, kävijätietojen raportoinnin ja
           evästeasetukset. Maximum-paketti sisältää Peakin sisällön lisäksi muun muassa suomen- ja englanninkielisen version, täyden
-          brändi-ilmeen ja kattavan raportoinnin. Sivujen enimmäismäärä on Base-paketissa 5 ja Peak-paketissa 10; Maximum-paketissa
+          brändi-ilmeen, kattavan raportoinnin, konversio-optimoinnin, laajemman videotuotannon (esittelyvideo palvelusta tai
+          tiloista) ja prioriteettituen. Sivujen enimmäismäärä on Base-paketissa 5 ja Peak-paketissa 10; Maximum-paketissa
           sivumäärää ei ole rajattu. Yhtiö ei tarjoa yrityssähköpostipalvelua.
         </p>
         <p>
@@ -86,6 +87,10 @@ const blocks: LegalBlock[] = [
           Yhtiö tekee kaikki sivuston muutokset asiakkaan puolesta. Asiakas voi pyytää muutoksia puhelimitse, tekstiviestillä tai
           sähköpostitse. Pienet muutokset, kuten aukioloaikojen, hintojen, tekstien ja kuvien päivitykset, tehdään viipymättä,
           pääsääntöisesti saman tai seuraavan arkipäivän aikana.
+        </p>
+        <p>
+          Maximum-paketissa asiakkaan muutospyynnöt käsitellään ensisijaisesti, ja pienet muutokset tehdään saman arkipäivän aikana,
+          kun pyyntö on saapunut arkipäivänä viimeistään klo 12. Myöhemmin saapuneet pyynnöt tehdään seuraavan arkipäivän aikana.
         </p>
         <p>
           Muutokset sisältyvät palvelun hintaan kohtuullisen käytön puitteissa. Laajemmat kokonaisuudet, kuten uudet sivukokonaisuudet,

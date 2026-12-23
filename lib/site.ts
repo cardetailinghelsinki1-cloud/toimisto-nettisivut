@@ -118,6 +118,7 @@ export const services: Service[] = [
     tags: ["Valokuvaus", "Video", "Tunnelma"],
     deliverables: [
       "Kuvaukset aina tarvittaessa (Peak ja Maximum)",
+      "Laajempi esittelyvideo palvelusta tai tiloista (Maximum)",
       "Käsitellyt kuvat verkkoon optimoituna",
       "Lyhyt tunnelmavideo sivuston etusivulle",
       "Käyttöoikeudet kaikkiin kanaviin",
@@ -188,6 +189,9 @@ export const packages = [
       "Kieliversiot: suomi ja englanti",
       "Täysi brändi-ilme",
       "Kattava raportointi – tilastoseuranta, yhteydenotot ja näkyvyys",
+      "Konversio-optimointi – heikot kohdat parannetaan tulosten perusteella",
+      "Laajempi videotuotanto – esittelyvideo palvelusta tai tiloista",
+      "Prioriteettituki – muutokset saman arkipäivän aikana",
     ],
   },
 ] as const;
