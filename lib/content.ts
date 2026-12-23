@@ -33,7 +33,7 @@ export const processSteps: Step[] = [
 export const faqs: FaqItem[] = [
   {
     q: "Kenelle palvelunne sopii?",
-    a: "Palvelumme sopii palveluyritykselle, jonka asiakkaat varaavat ajan, soittavat tai pyytävät tarjousta – esimerkiksi remontti- ja siivousyritykselle, kahvilalle, kampaamolle tai tilitoimistolle. Yhteistä asiakkaillemme on, että he haluavat sivuston, joka näyttää yhtä hyvältä kuin heidän palvelunsa ja tuo uusia asiakkaita, mutta heillä ei ole aikaa tai halua opetella sivujen tekemistä ja päivittämistä itse. He arvostavat yhtä yhteyshenkilöä, joka hoitaa kaiken, sekä ennustettavaa kiinteää kuukausihintaa ilman aloitusmaksua ja yllätyslaskuja. Palvelu sopii sekä uudelle yritykselle, joka tarvitsee ensimmäisen kunnollisen sivustonsa, että vakiintuneelle yritykselle, jonka vanhat sivut eivät enää vastaa sen laatua. Verkkokauppoja emme tee.",
+    a: "Palveluyrityksille, jotka haluavat sivuston, joka näyttää hyvältä ja tuo asiakkaita – ilman että sivujen hoitamiseen kuluu omaa aikaa. Asiakkaitamme ovat esimerkiksi remontti- ja siivousyritykset, kahvilat, kampaamot ja asiantuntijat.",
   },
   {
     q: "Mitä kiinteään hintaan sisältyy?",
