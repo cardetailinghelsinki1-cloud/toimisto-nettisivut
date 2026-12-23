@@ -297,15 +297,24 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
     <section ref={section} aria-label="Esittely" className="relative h-[620vh] md:h-[720vh]">
       {preload}
       <div className="sticky top-0 h-dvh overflow-hidden">
-        {/* Ensimmäinen näkymä: kevyt CSS-tausta, joka näkyy ja liikkuu heti ennen WebGL:ää */}
-        <div aria-hidden className="hero-poster hero-poster-live absolute inset-0" />
+        {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu */}
+        <div aria-hidden className="hero-poster absolute inset-0" />
 
         {showCanvas && (
           <div
             aria-hidden
-            className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
           >
-            <TunnelScene state={state} tier={tier!} images={imgs} active={active} onReady={() => setReady(true)} />
+            <TunnelScene
+              state={state}
+              tier={tier!}
+              images={imgs}
+              active={active}
+              onReady={() => {
+                state.current.revealedAt = performance.now();
+                setReady(true);
+              }}
+            />
           </div>
         )}
 

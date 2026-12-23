@@ -13,6 +13,8 @@ export type TunnelState = {
   /** Hiiren sijainti -1…1 (parallaksi) */
   px: number;
   py: number;
+  /** Hetki (performance.now), jolloin WebGL-tunneli tuli näkyviin; ennen sitä seinät pysyvät paikallaan julistekuvan kanssa samassa asennossa */
+  revealedAt?: number;
 };
 
 export type Tier = "low" | "high";
@@ -153,14 +155,19 @@ function Panels({ tier, images, state, still }: Omit<Props, "onReady" | "active"
     materials.forEach((m) => m.dispose());
   }, [geometry, materials]);
 
-  useFrame(({ clock }, dt) => {
+  useFrame(({ clock }, dtRaw) => {
     const t = clock.elapsedTime;
+    // Raskas ensimmäinen ruutu (tekstuurit, varjostimet) ei saa aiheuttaa nykäystä
+    const dt = Math.min(dtRaw, 1 / 30);
     const p = state.current?.progress ?? 0;
+    // Pyöriminen alkaa vasta näkyviin tultua ja kiihtyy pehmeästi täyteen vauhtiin
+    const at = state.current?.revealedAt;
+    const spin = at === undefined ? 0 : smooth(0, 1.2, (performance.now() - at) / 1000);
     rings.current.forEach((g, i) => {
       if (!g) return;
       const dir = i % 2 === 0 ? 1 : -1;
       // Hidas pyöriminen + skrollin vauhdittama kierto
-      g.rotation.z += still ? 0 : dir * dt * 0.045;
+      g.rotation.z += still ? 0 : dir * dt * 0.045 * spin;
       g.rotation.z += still ? 0 : dir * (p - (g.userData.lastP ?? p)) * 1.2;
       g.userData.lastP = p;
     });
@@ -370,12 +377,26 @@ function CameraRig({ state, ringZ, still }: { state: Props["state"]; ringZ: numb
   return null;
 }
 
+/**
+ * Ilmoittaa valmiudesta vasta, kun varjostimet on käännetty, tekstuurit siirretty näytönohjaimelle
+ * ja ruudunpäivitys on tasaantunut – näin tunneli liikkuu sulavasti heti ensimmäisestä näkyvästä ruudusta.
+ */
 function Ready({ onReady }: { onReady?: () => void }) {
-  const done = useRef(false);
-  useFrame(() => {
-    if (!done.current) {
-      done.current = true;
-      requestAnimationFrame(() => onReady?.());
+  const { gl, scene, camera } = useThree();
+  const s = useRef({ done: false, compiled: false, start: 0, smooth: 0 });
+  useFrame((_, dt) => {
+    const r = s.current;
+    if (r.done) return;
+    if (!r.compiled) {
+      r.compiled = true;
+      r.start = performance.now();
+      gl.compile(scene, camera);
+      return;
+    }
+    r.smooth = dt < 0.034 ? r.smooth + 1 : 0;
+    if (r.smooth >= 4 || performance.now() - r.start > 1500) {
+      r.done = true;
+      onReady?.();
     }
   });
   return null;
