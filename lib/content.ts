@@ -32,6 +32,10 @@ export const processSteps: Step[] = [
 /** Usein kysytyt kysymykset (Palvelut-sivu ja etusivu). [TÄYDENNÄ] tarkista vastaukset. */
 export const faqs: FaqItem[] = [
   {
+    q: "Kenelle palvelunne sopii?",
+    a: "Palvelumme on tehty palveluyrityksille, joiden asiakkaat varaavat ajan, soittavat tai pyytävät tarjousta. Sopivia ovat esimerkiksi remontti-, rakennus-, sähkö- ja siivousyritykset, kahvilat ja ravintolat, parturit, kampaamot ja hoitolat sekä tilitoimistot ja muut asiantuntijat. Base sopii yritykselle, jolla on jo omaa kuvamateriaalia ja jonka asiakkaat ottavat yhteyttä puhelimella tai lomakkeella. Peak sopii, kun tunnelma, kuvat, ajanvaraus ja arvostelut ovat tärkeitä. Maximum on kasvavalle yritykselle, joka tarvitsee kaksi kieltä, täyden brändi-ilmeen ja kattavan raportoinnin. Verkkokauppoja emme tee.",
+  },
+  {
     q: "Mitä kiinteään hintaan sisältyy?",
     a: "Jokaisessa paketissa on räätälöity suunnittelu ilman valmispohjia, räätälöidyt animaatiot ja 3D-elementit, sivujen rakentaminen, tekninen hakukoneoptimointi, verkkotunnus, hosting, ylläpito, tietoturva ja varmuuskopiointi. Myös kaikki muutokset teemme puolestasi. Peak lisää ajanvarauksen ja arvostelut, kuvaukset paikan päällä, logon viimeistelyn, tekoälyhakunäkyvyyden, kävijäraportoinnin ja evästeasetukset. Maximum lisää rajattoman sivumäärän, suomen- ja englanninkielisen version, täyden brändi-ilmeen, kattavan raportoinnin, konversio-optimoinnin, laajemman videotuotannon ja prioriteettituen, jolloin muutokset tehdään saman arkipäivän aikana.",
   },
