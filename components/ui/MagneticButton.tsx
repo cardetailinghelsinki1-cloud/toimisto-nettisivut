@@ -6,13 +6,15 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 type Props = {
-  href: string;
+  /** Linkin osoite; ilman sitä painike on tavallinen <button> */
+  href?: string;
   children: ReactNode;
   variant?: "solid" | "outline" | "ghost";
   className?: string;
   strength?: number;
   onClick?: () => void;
   ariaLabel?: string;
+  ariaExpanded?: boolean;
 };
 
 const styles = {
@@ -22,7 +24,7 @@ const styles = {
   ghost: "text-fg hover:bg-white/5",
 };
 
-/** Magneettinen painike: seuraa hiirtä hienovaraisesti. Toimii linkkinä (sisäinen, tel:, mailto:). */
+/** Magneettinen painike: seuraa hiirtä hienovaraisesti. Toimii linkkinä (sisäinen, tel:, mailto:) tai ilman href:iä tavallisena painikkeena. */
 export default function MagneticButton({
   href,
   children,
@@ -31,6 +33,7 @@ export default function MagneticButton({
   strength = 0.35,
   onClick,
   ariaLabel,
+  ariaExpanded,
 }: Props) {
   const wrap = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);
@@ -65,11 +68,15 @@ export default function MagneticButton({
 
   const cls = `inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[0.95rem] font-medium transition-colors duration-300 ${styles[variant]} ${className}`;
   const content = <span ref={inner} className="inline-flex items-center gap-2">{children}</span>;
-  const external = /^(tel:|mailto:|https?:)/.test(href);
+  const external = href !== undefined && /^(tel:|mailto:|https?:)/.test(href);
 
   return (
     <span ref={wrap} className={`${className.includes("w-full") ? "block" : "inline-block"} will-change-transform`}>
-      {external ? (
+      {href === undefined ? (
+        <button type="button" className={cls} onClick={onClick} aria-label={ariaLabel} aria-expanded={ariaExpanded}>
+          {content}
+        </button>
+      ) : external ? (
         <a href={href} className={cls} onClick={onClick} aria-label={ariaLabel}>{content}</a>
       ) : (
         <Link href={href} className={cls} onClick={onClick} aria-label={ariaLabel}>{content}</Link>

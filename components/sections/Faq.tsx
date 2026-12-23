@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionHeader from "@/components/ui/SectionHeader";
+import MagneticButton from "@/components/ui/MagneticButton";
 import { prefersReducedMotion } from "@/lib/motion";
 
 export type FaqItem = { q: string; a: string };
@@ -97,15 +98,10 @@ export default function Faq({ items, index = "05", title = "Usein kysyttyä.", i
         </ul>
         {extra > 0 && (
           <div className="lg:col-start-2 -mt-6">
-            <button
-              type="button"
-              aria-expanded={all}
-              onClick={() => setAll((v) => !v)}
-              className="group inline-flex items-center gap-3 rounded-full border border-line-strong px-6 py-3 text-sm transition-colors hover:border-fg"
-            >
+            <MagneticButton variant="outline" ariaExpanded={all} onClick={() => setAll((v) => !v)}>
               {all ? "Näytä vähemmän" : `Näytä kaikki kysymykset (${items.length})`}
               <span aria-hidden className={`transition-transform duration-500 ${all ? "rotate-180" : ""}`}>↓</span>
-            </button>
+            </MagneticButton>
           </div>
         )}
       </div>
