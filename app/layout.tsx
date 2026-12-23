@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import BoxReveal from "@/components/providers/BoxReveal";
+import { Analytics } from "@vercel/analytics/next";
 import Grain from "@/components/ui/Grain";
 import Navbar from "@/components/layout/Navbar";
 import ContactFooter from "@/components/sections/ContactFooter";
@@ -67,6 +68,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <BoxReveal />
           <ContactFooter />
         </SmoothScroll>
+        {/* Evästeetön kävijäanalytiikka (Vercel Web Analytics) – ei vaadi suostumusta */}
+        <Analytics />
         <JsonLd
           data={{
             "@context": "https://schema.org",

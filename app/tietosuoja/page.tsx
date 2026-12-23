@@ -102,12 +102,26 @@ const blocks: LegalBlock[] = [
   {
     title: "Evästeet ja analytiikka",
     body: (
-      <p>
-        Sivustomme ei käytä seuranta- tai markkinointievästeitä eikä kävijäanalytiikkaa. Fontit ladataan omalta palvelimeltamme,
-        joten selaimesi ei ota niiden takia yhteyttä kolmansiin osapuoliin. Palvelimen tekniset lokitiedot (esim. IP-osoite ja
-        selaintiedot) voivat tallentua ylläpitäjän järjestelmiin lyhytaikaisesti tietoturvan ja toimivuuden varmistamiseksi. Jos
-        otamme analytiikan myöhemmin käyttöön, päivitämme tämän selosteen ja pyydämme tarvittaessa suostumuksesi.
-      </p>
+      <>
+        <p>
+          Sivustomme ei käytä evästeitä eikä seuranta- tai markkinointityökaluja. Fontit ladataan omalta palvelimeltamme, joten
+          selaimesi ei ota niiden takia yhteyttä kolmansiin osapuoliin.
+        </p>
+        <p>
+          Käytämme evästeetöntä kävijäanalytiikkaa (Vercel Web Analytics), jotta näemme, kuinka paljon sivustolla käydään, mitkä sivut
+          kiinnostavat ja mistä kävijät tulevat. Analytiikka ei tallenna laitteellesi mitään eikä tunnista sinua: kävijät lasketaan
+          nimettömänä tunnisteella, joka muodostetaan pyynnön tiedoista ja nollautuu vuorokauden välein, joten käyntejäsi ei voi
+          yhdistää eri päivinä tai eri sivustoilla. Näemme vain koostettuja tilastoja, kuten sivulatausten määrän, sivut,
+          viittaavan sivuston sekä maan, laitetyypin, selaimen ja käyttöjärjestelmän. Palvelun tarjoaa Vercel Inc., ja tietoja voidaan
+          käsitellä myös EU:n ja ETA:n ulkopuolella Euroopan komission hyväksymien suojatoimien, kuten vakiosopimuslausekkeiden,
+          perusteella. Käsittely perustuu oikeutettuun etuumme kehittää sivustoa.
+        </p>
+        <p>
+          Palvelimen tekniset lokitiedot (esim. IP-osoite ja selaintiedot) voivat tallentua ylläpitäjän järjestelmiin lyhytaikaisesti
+          tietoturvan ja toimivuuden varmistamiseksi. Jos otamme käyttöön evästeitä käyttäviä palveluja, päivitämme tämän selosteen
+          ja pyydämme ensin suostumuksesi.
+        </p>
+      </>
     ),
   },
   {
