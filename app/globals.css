@@ -123,6 +123,11 @@ html.lenis body {
   background-position: 100% 50%;
   -webkit-background-clip: text;
   background-clip: text;
+  /* Tausta ulottuu alapidennysten (g, j, p, y) alle, muuten niiden alaosa jää näkymättömäksi */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   color: transparent;
 }
 
@@ -300,4 +305,10 @@ html:not([data-navigated]) .page-enter {
 }
 @media (max-width: 767px) {
   .hero-dots { --dots-x: 82%; --dots-y: 24%; }
+}
+
+/* SplitTextin rivimaskit: tilaa alapidennyksille (g, j, p, y) ja ääkkösten pisteille, ettei maski leikkaa kirjaimia */
+.split-line-mask {
+  padding-block: 0.08em 0.2em;
+  margin-block: -0.08em -0.2em;
 }
