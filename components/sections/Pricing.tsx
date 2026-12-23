@@ -129,8 +129,7 @@ export default function Pricing({ index = "03" }: Props) {
                     )
                   )}
                 </div>
-                <p className="mt-8 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-dim">{pkg.includesLabel}</p>
-                <ul className="mt-4 grid gap-3" aria-label={`${pkg.name} sisältää`}>
+                <ul className="mt-8 grid gap-3" aria-label={`${pkg.name} sisältää`}>
                   {pkg.features.map((f) => (
                     <li key={f} className="flex gap-3">
                       <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-fg" aria-hidden>

@@ -148,7 +148,6 @@ export const packages = [
     monthly: 139,
     yearly: 1409,
     summary: "Räätälöity ja nopea sivusto yritykselle, jolla on jo omaa kuvamateriaalia.",
-    includesLabel: "Paketti sisältää:",
     features: [
       "Enintään 5 sivua",
       "Räätälöity suunnittelu ilman valmispohjia",
@@ -169,8 +168,8 @@ export const packages = [
     yearly: 2579,
     highlighted: true,
     summary: "Kasvavalle yritykselle – kuvaamme sivuston kuvat ja videot paikan päällä.",
-    includesLabel: "Kaikki Basen sisältö, ja lisäksi:",
     features: [
+      "Kaikki Basen sisältö",
       "Enintään 10 sivua",
       "Kuvaukset paikan päällä – valokuvat ja videot",
       "Logon viimeistely",
@@ -184,8 +183,8 @@ export const packages = [
     monthly: 449,
     yearly: 4579,
     summary: "Laajin kokonaisuus: täysi brändi-ilme, kaksi kieltä ja kattava raportointi.",
-    includesLabel: "Kaikki Peakin sisältö, ja lisäksi:",
     features: [
+      "Kaikki Peakin sisältö",
       "Rajaton sivumäärä",
       "Kieliversiot: suomi ja englanti",
       "Täysi brändi-ilme",
