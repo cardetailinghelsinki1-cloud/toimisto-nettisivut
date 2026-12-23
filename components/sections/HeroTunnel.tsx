@@ -36,6 +36,22 @@ type Props = {
  * Tunnelin pohjalla hehkuvan renkaan sisään muodostuu Northglass-partikkelilogo,
  * jonka jälkeen tunneli häipyy mustaan ja sivu jatkuu seuraavaan osioon.
  */
+/** Heron yläteksti korostettuna; " — " jälkeinen osa omalle rivilleen puhelimella. */
+function Eyebrow({ text }: { text: string }) {
+  const [main, rest] = text.split(" — ");
+  return (
+    <p className="label !text-[0.95rem] leading-snug !tracking-[0.16em] !text-fg md:!text-[1.2rem]">
+      {main}
+      {rest && (
+        <>
+          <span className="hidden md:inline"> — </span>
+          <span className="block text-muted md:inline md:text-fg">{rest}</span>
+        </>
+      )}
+    </p>
+  );
+}
+
 export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: Props) {
   const section = useRef<HTMLElement>(null);
   const state = useRef<TunnelState>({ progress: 0, px: 0, py: 0 });
@@ -276,8 +292,8 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
           <div className="absolute inset-0 bg-ink/50" />
         </div>
         <div className="container-x flex min-h-dvh flex-col justify-center gap-6 pt-[var(--nav-h)]">
-          <p className="label">{eyebrow}</p>
-          <h1 className="display text-[clamp(2.5rem,13.5vw,4rem)] md:text-[clamp(4rem,10.2vw,7.4rem)]">{title}</h1>
+          <Eyebrow text={eyebrow} />
+          <h1 className="display max-w-[14ch] text-[clamp(3.2rem,10vw,9.5rem)]">{title}</h1>
           <p className="max-w-xl text-lg text-muted">{intro}</p>
         </div>
         <ol className="container-x grid gap-12 pb-[var(--section-y)] md:grid-cols-2 xl:grid-cols-4">
@@ -328,8 +344,8 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
             aria-hidden
             className="pointer-events-none absolute -left-20 -top-24 -z-10 h-[150%] w-[85%] bg-[radial-gradient(ellipse_at_30%_55%,rgba(5,5,6,0.85)_0%,rgba(5,5,6,0.55)_45%,transparent_72%)]"
           />
-          <p className="label">{eyebrow}</p>
-          <h1 className="display mt-5 text-[clamp(2.5rem,13.5vw,4rem)] md:text-[clamp(4rem,10.2vw,7.4rem)]">{title}</h1>
+          <Eyebrow text={eyebrow} />
+          <h1 className="display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)]">{title}</h1>
           <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg">{intro}</p>
         </div>
 
