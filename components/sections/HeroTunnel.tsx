@@ -370,7 +370,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
             <h2 data-shine className="display text-shine mt-5 text-[clamp(3.45rem,12.6vw,5.5rem)] md:text-[clamp(4.8rem,8.75vw,9.9rem)]">
               {ph.title}
             </h2>
-            <p data-text className={`mt-6 max-w-[44rem] text-[1.27rem] leading-relaxed text-muted md:text-[1.55rem] ${i % 2 === 1 ? "md:ml-auto" : ""}`}>
+            <p data-text className={`mt-6 max-w-[40rem] text-[1.1rem] leading-relaxed text-muted md:text-[1.32rem] ${i % 2 === 1 ? "md:ml-auto" : ""}`}>
               {ph.text}
             </p>
           </div>

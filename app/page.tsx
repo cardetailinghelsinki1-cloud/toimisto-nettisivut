@@ -22,7 +22,7 @@ export const metadata = pageMetadata({
 const phrases = [
   {
     title: "Avaimet käteen.",
-    text: "Hoidamme sivustosi suunnittelusta toteutukseen ja ylläpitoon yhdellä kiinteällä hinnalla – ilman aloitusmaksua. Et siis maksa erikseen ylläpidosta, verkkotunnuksista, sisältöpäivityksistä tai mistään muusta. Lisäksi verkkotunnus pysyy aina omissa nimissäsi.",
+    text: "Hoidamme sivustosi suunnittelusta ylläpitoon yhdellä kiinteällä hinnalla – ilman aloitusmaksua ja erillisiä kuluja päivityksistä tai ylläpidosta. Verkkotunnus pysyy aina sinun nimissäsi.",
   },
   {
     title: "Ensivaikutelma ratkaisee.",
