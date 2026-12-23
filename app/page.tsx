@@ -55,10 +55,11 @@ export default function Home() {
   return (
     <>
       <HeroTunnel
-        eyebrow="Verkkokumppani palveluyrityksille — ilman aloitusmaksua"
+        eyebrow="Sivut, jotka jäävät mieleen — ilman aloitusmaksua"
         title={
           <>
-            Sivut, jotka <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
+            Verkkokumppani <br />
+            <em className="text-shine [background-position:0%_50%]">palveluyrityksille.</em>
           </>
         }
         intro="Osaava tiimimme suunnittelee, rakentaa ja hoitaa verkkosivujasi puolestasi – yhdellä kiinteällä hinnalla. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan."

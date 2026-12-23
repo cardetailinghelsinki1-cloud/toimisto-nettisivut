@@ -277,7 +277,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
         </div>
         <div className="container-x flex min-h-dvh flex-col justify-center gap-6 pt-[var(--nav-h)]">
           <p className="label">{eyebrow}</p>
-          <h1 className="display max-w-[14ch] text-[clamp(3.2rem,10vw,9.5rem)]">{title}</h1>
+          <h1 className="display text-[clamp(2.5rem,13.5vw,4rem)] md:text-[clamp(4rem,10.2vw,7.4rem)]">{title}</h1>
           <p className="max-w-xl text-lg text-muted">{intro}</p>
         </div>
         <ol className="container-x grid gap-12 pb-[var(--section-y)] md:grid-cols-2 xl:grid-cols-4">
@@ -329,7 +329,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
             className="pointer-events-none absolute -left-20 -top-24 -z-10 h-[150%] w-[85%] bg-[radial-gradient(ellipse_at_30%_55%,rgba(5,5,6,0.85)_0%,rgba(5,5,6,0.55)_45%,transparent_72%)]"
           />
           <p className="label">{eyebrow}</p>
-          <h1 className="display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)]">{title}</h1>
+          <h1 className="display mt-5 text-[clamp(2.5rem,13.5vw,4rem)] md:text-[clamp(4rem,10.2vw,7.4rem)]">{title}</h1>
           <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg">{intro}</p>
         </div>
 
