@@ -1,14 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import type { Testimonial } from "@/lib/testimonials";
-import { motion, prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function Stars({ rating }: { rating: number }) {
   return (
@@ -39,19 +34,6 @@ export default function TestimonialsPreview({
   const root = useRef<HTMLElement>(null);
   const [first, ...rest] = testimonials;
 
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      const items = gsap.utils.toArray<HTMLElement>("[data-quote]");
-      gsap.set(items, { y: 60, opacity: 0 });
-      ScrollTrigger.batch(items, {
-        start: motion.start,
-        once: true,
-        onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: motion.duration.slow, ease: motion.ease.out, stagger: 0.12 }),
-      });
-    },
-    { scope: root },
-  );
 
   return (
     <section ref={root} aria-labelledby="kertomukset-otsikko" className="section-y">
@@ -59,7 +41,7 @@ export default function TestimonialsPreview({
         <SectionHeader index={index} label="Asiakaskertomukset" title={title} link={link} id="kertomukset-otsikko" />
 
         <div className="mt-16 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <figure data-quote className="card-lift flex flex-col justify-between rounded-[1.75rem] border border-line bg-ink-2 p-8 md:p-12">
+          <figure data-box className="card-lift flex flex-col justify-between rounded-[1.75rem] border border-line bg-ink-2 p-8 md:p-12">
             <span aria-hidden className="font-serif text-[6rem] leading-[0.6] text-white/20">“</span>
             <blockquote className="display mt-6 text-[clamp(1.9rem,3.4vw,3.2rem)] leading-[1.08]">{first.quote}</blockquote>
             <figcaption className="mt-10 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
@@ -72,7 +54,7 @@ export default function TestimonialsPreview({
           </figure>
           <div className="grid gap-4">
             {rest.map((t) => (
-              <figure key={t.quote} data-quote className="card-lift flex flex-col justify-between rounded-[1.75rem] border border-line bg-ink-2 p-8">
+              <figure key={t.quote} data-box className="card-lift flex flex-col justify-between rounded-[1.75rem] border border-line bg-ink-2 p-8">
                 <blockquote className="text-[1.08rem] leading-relaxed">“{t.quote}”</blockquote>
                 <figcaption className="mt-8 flex items-end justify-between gap-4">
                   <div>

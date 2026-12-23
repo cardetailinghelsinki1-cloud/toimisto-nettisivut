@@ -43,7 +43,7 @@ export default function Page() {
               </div>
             </dl>
           </aside>
-          <div className="rounded-[1.75rem] border border-line bg-ink-2 p-7 md:p-12">
+          <div data-box className="rounded-[1.75rem] border border-line bg-ink-2 p-7 md:p-12">
             <ContactForm />
           </div>
         </div>

@@ -2,15 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import type { Service } from "@/lib/site";
-import { motion, prefersReducedMotion } from "@/lib/motion";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
 import SectionHeader from "@/components/ui/SectionHeader";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const IconCanvas = dynamic(() => import("@/components/three/IconCanvas"), { ssr: false });
 
@@ -45,6 +39,7 @@ function ServiceCard({
     <article
       id={service.slug}
       data-card
+      data-box
       onPointerEnter={() => (hovered.current = true)}
       onPointerLeave={() => (hovered.current = false)}
       onFocus={() => (hovered.current = true)}
@@ -115,20 +110,6 @@ export default function ServicesGrid({
   const idle = useIdleMount(200, tier !== "high");
   const show3d = Boolean(webgl && tier && idle);
 
-  useGSAP(
-    () => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
-      if (prefersReducedMotion()) return;
-      gsap.set(cards, { y: 70, opacity: 0 });
-      ScrollTrigger.batch(cards, {
-        start: motion.start,
-        once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, { y: 0, opacity: 1, duration: motion.duration.slow, ease: motion.ease.out, stagger: motion.stagger.item }),
-      });
-    },
-    { scope: root },
-  );
 
   return (
     <section ref={root} aria-labelledby="palvelut-otsikko" className="relative section-y">

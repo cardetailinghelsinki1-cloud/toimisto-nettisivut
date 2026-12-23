@@ -181,6 +181,61 @@ html.lenis body {
   scale: 1.03 !important;
   z-index: 10;
 }
+/* Isot laatikot (esim. vertailutaulukko) kasvavat hillitymmin */
+@media (hover: hover) and (pointer: fine) {
+  .card-lift.card-lift-sm:hover {
+    scale: 1.015 !important;
+  }
+}
+.card-lift.card-lift-sm:has(:focus-visible) {
+  scale: 1.015 !important;
+}
+
+/* Työprosessi: vaiheen kuvauslaatikko suurenee, kun skrollaus on sen kohdalla; muut pienenevät ja himmenevät */
+.process-box {
+  transform-origin: left center;
+  transition-property: scale, opacity, border-color, background-color, box-shadow;
+  transition-duration: 0.8s;
+  transition-timing-function: var(--ease-out-expo);
+}
+.process-step:not(.is-current) .process-box {
+  scale: 0.95;
+  opacity: 0.6;
+}
+.process-step.is-current .process-box {
+  scale: 1.04;
+  border-color: var(--color-line-strong);
+  background-color: var(--color-ink-3);
+  box-shadow: 0 30px 80px -40px rgb(255 255 255 / 0.25);
+}
+
+/* UKK: kysymys, jonka päällä hiiri on, suurenee ja muut himmenevät */
+.faq-item {
+  transform-origin: center;
+  transition-property: scale, opacity, background-color;
+  transition-duration: 0.6s;
+  transition-timing-function: var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq-item:hover {
+    scale: 1.03;
+    background-color: rgb(255 255 255 / 0.025);
+    position: relative;
+    z-index: 1;
+  }
+  ul:has(> .faq-item:hover) > .faq-item:not(:hover) {
+    opacity: 0.55;
+  }
+}
+.faq-item:has(:focus-visible) {
+  scale: 1.03;
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-box,
+  .faq-item {
+    transition-duration: 0.01s;
+  }
+}
 
 /* ---------- Sivunvaihto ---------- */
 .page-veil {

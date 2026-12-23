@@ -91,6 +91,7 @@ export default function Pricing({ index = "03" }: Props) {
               <article
                 key={pkg.name}
                 aria-labelledby={`${id}-${pkg.name}`}
+                data-box
                 className={`card-lift flex flex-col rounded-[1.75rem] border p-8 md:p-10 ${
                   hl ? "border-fg/40 bg-ink-3 shadow-[0_0_80px_-30px_rgba(255,255,255,0.35)]" : "border-line bg-ink-2"
                 }`}
@@ -150,7 +151,7 @@ export default function Pricing({ index = "03" }: Props) {
         </div>
 
         {/* Kaikkiin paketteihin sisältyvät peruspilarit */}
-        <div className="mt-6 rounded-[1.75rem] border border-line bg-ink-2 p-8 md:p-12">
+        <div data-box className="card-lift card-lift-sm mt-6 rounded-[1.75rem] border border-line bg-ink-2 p-8 hover:border-line-strong md:p-12">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)]">
             <div>
               <p className="label">Kaikki paketit sisältävät</p>

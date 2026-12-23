@@ -29,7 +29,7 @@ function Item({ item, i, hidden }: { item: FaqItem; i: number; hidden?: boolean 
   };
 
   return (
-    <li data-faq-item={i} hidden={hidden} className="border-b border-line">
+    <li data-faq-item={i} hidden={hidden} className="faq-item border-b border-line">
       <h3>
         <button
           type="button"

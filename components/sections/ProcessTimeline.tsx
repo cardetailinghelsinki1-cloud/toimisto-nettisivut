@@ -34,7 +34,11 @@ export default function ProcessTimeline({ steps, index = "04" }: Props) {
           trigger: el,
           start: "top 60%",
           end: "bottom 60%",
-          onToggle: (self) => el.classList.toggle("is-active", self.isActive || self.progress === 1),
+          onToggle: (self) => {
+            el.classList.toggle("is-active", self.isActive || self.progress === 1);
+            // Vain parhaillaan käsiteltävän vaiheen laatikko suurenee
+            el.classList.toggle("is-current", self.isActive);
+          },
           onLeave: () => el.classList.add("is-done"),
           onEnterBack: () => el.classList.remove("is-done"),
         });
@@ -77,7 +81,7 @@ export default function ProcessTimeline({ steps, index = "04" }: Props) {
                 <p className="label">Vaihe {String(i + 1).padStart(2, "0")} · {s.duration}</p>
                 <h3 className="display mt-4 text-[clamp(2.4rem,5vw,4.4rem)]">{s.title}</h3>
               </div>
-              <div data-fade className="md:pt-9">
+              <div data-box className="process-box rounded-[1.5rem] border border-line bg-ink-2 p-6 md:mt-9 md:p-8">
                 <p className="text-[1.05rem] leading-relaxed text-muted">{s.text}</p>
                 <ul className="mt-6 grid gap-2.5">
                   {s.points.map((p) => (

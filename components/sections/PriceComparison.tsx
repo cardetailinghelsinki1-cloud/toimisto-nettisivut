@@ -29,7 +29,7 @@ export default function PriceComparison({ index = "04" }: { index?: string }) {
           text="Hinta kattaa työn, jonka tavallisesti hankkisit 4–5 eri toimittajalta – ja jokaisen muutoksen, jonka tarvitset sivustosi elinkaaren aikana."
           id="vertailu-otsikko"
         />
-        <div className="mt-16 overflow-hidden rounded-[1.75rem] border border-line">
+        <div data-box className="card-lift card-lift-sm mt-16 overflow-hidden rounded-[1.75rem] border border-line hover:border-line-strong">
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">Vertailu: palvelut erikseen hankittuna ja Northglassilla</caption>
             <thead>
