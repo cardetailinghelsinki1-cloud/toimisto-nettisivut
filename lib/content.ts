@@ -33,7 +33,7 @@ export const processSteps: Step[] = [
 export const faqs: FaqItem[] = [
   {
     q: "Kenelle palvelunne sopii?",
-    a: "Palvelumme on tehty palveluyrityksille, joiden asiakkaat varaavat ajan, soittavat tai pyytävät tarjousta. Sopivia ovat esimerkiksi remontti-, rakennus-, sähkö- ja siivousyritykset, kahvilat ja ravintolat, parturit, kampaamot ja hoitolat sekä tilitoimistot ja muut asiantuntijat. Base sopii yritykselle, jolla on jo omaa kuvamateriaalia ja jonka asiakkaat ottavat yhteyttä puhelimella tai lomakkeella. Peak sopii, kun tunnelma, kuvat, ajanvaraus ja arvostelut ovat tärkeitä. Maximum on kasvavalle yritykselle, joka tarvitsee kaksi kieltä, täyden brändi-ilmeen ja kattavan raportoinnin. Verkkokauppoja emme tee.",
+    a: "Palvelumme sopii palveluyritykselle, jonka asiakkaat varaavat ajan, soittavat tai pyytävät tarjousta – esimerkiksi remontti- ja siivousyritykselle, kahvilalle, kampaamolle tai tilitoimistolle. Yhteistä asiakkaillemme on, että he haluavat sivuston, joka näyttää yhtä hyvältä kuin heidän palvelunsa ja tuo uusia asiakkaita, mutta heillä ei ole aikaa tai halua opetella sivujen tekemistä ja päivittämistä itse. He arvostavat yhtä yhteyshenkilöä, joka hoitaa kaiken, sekä ennustettavaa kiinteää kuukausihintaa ilman aloitusmaksua ja yllätyslaskuja. Palvelu sopii sekä uudelle yritykselle, joka tarvitsee ensimmäisen kunnollisen sivustonsa, että vakiintuneelle yritykselle, jonka vanhat sivut eivät enää vastaa sen laatua. Verkkokauppoja emme tee.",
   },
   {
     q: "Mitä kiinteään hintaan sisältyy?",
