@@ -33,7 +33,7 @@ export const processSteps: Step[] = [
 export const faqs: FaqItem[] = [
   {
     q: "Kenelle palvelunne sopii?",
-    a: "Palveluyrityksille, jotka haluavat sivuston, joka näyttää hyvältä ja tuo asiakkaita – ilman että sivujen hoitamiseen kuluu omaa aikaa. Asiakkaitamme ovat esimerkiksi remontti- ja siivousyritykset, kahvilat, kampaamot ja asiantuntijat.",
+    a: "Palveluyrityksille, jotka haluavat sivuston, joka näyttää hyvältä ja tuo asiakkaita – ilman että sivujen hoitamiseen kuluu omaa aikaa. Sopii esimerkiksi remontti- ja siivousyrityksille, kahviloille, kampaamoille ja asiantuntijoille.",
   },
   {
     q: "Mitä kiinteään hintaan sisältyy?",
