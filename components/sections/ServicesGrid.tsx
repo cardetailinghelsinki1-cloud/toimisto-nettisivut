@@ -17,6 +17,8 @@ type Props = {
   detailed?: boolean;
   link?: { href: string; label: string };
   headingAs?: "h1" | "h2";
+  /** Lisäluokat osiolle (esim. pienempi yläväli tunnelin jälkeen) */
+  className?: string;
 };
 
 function ServiceCard({
@@ -104,6 +106,7 @@ export default function ServicesGrid({
   detailed,
   link,
   headingAs = "h2",
+  className = "",
 }: Props) {
   const root = useRef<HTMLElement>(null);
   const { tier, reduced, webgl } = useDeviceTier();
@@ -112,7 +115,7 @@ export default function ServicesGrid({
 
 
   return (
-    <section ref={root} aria-labelledby="palvelut-otsikko" className="relative section-y">
+    <section ref={root} aria-labelledby="palvelut-otsikko" className={`relative section-y ${className}`}>
       <div className="container-x relative">
         <SectionHeader index={index} label="Palvelut" title={title} text={text} link={link} id="palvelut-otsikko" as={headingAs} />
         <div className={`mt-16 grid gap-4 md:mt-20 md:grid-cols-2 ${detailed ? "" : "xl:grid-cols-3"}`}>

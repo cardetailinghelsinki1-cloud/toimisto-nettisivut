@@ -66,6 +66,7 @@ export default function Home() {
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       <ServicesGrid
+        className="!pt-10 md:!pt-14"
         services={services}
         title="Mitä teemme."
         text="Brändistä ja kuvauksista sivuihin, hakunäkyvyyteen ja ylläpitoon – hoidamme kaiken puolestasi, eikä sinun tarvitse koordinoida viittä eri tekijää."

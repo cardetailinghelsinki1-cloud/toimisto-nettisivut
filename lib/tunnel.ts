@@ -27,8 +27,8 @@ export const TUNNEL = {
   interactive: [0.74, 0.91] as [number, number],
   /** "Vie hiiri päälle" -vihje */
   hint: [0.79, 0.89] as [number, number],
-  /** Lopetus: tunneli häipyy, logo kasvaa ja himmenee */
-  outro: [0.9, 0.985] as [number, number],
+  /** Lopetus: tunneli häipyy, logo kasvaa ja himmenee – päättyy täsmälleen heron loppuun, jotta seuraava osio alkaa heti */
+  outro: [0.915, 1] as [number, number],
 };
 
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
