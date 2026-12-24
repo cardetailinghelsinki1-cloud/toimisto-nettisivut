@@ -9,7 +9,7 @@ export const site = {
   tagline: "Verkkokumppani, joka hoitaa sivusi puolestasi.",
   description:
     "Northglass Digital on palveluyritysten verkkokumppani: suunnittelemme, kuvaamme, rakennamme ja hoidamme verkkosivusi puolestasi yhdellä kiinteällä hinnalla – ilman aloitusmaksua.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://toimisto-nettisivut.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://northglassdigital.fi",
   locale: "fi_FI",
   copyrightYear: 2026,
   contact: {

@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Vanha vercel.app-osoite ohjataan pysyvästi omaan verkkotunnukseen.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "toimisto-nettisivut.vercel.app" }],
+        destination: "https://northglassdigital.fi/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
