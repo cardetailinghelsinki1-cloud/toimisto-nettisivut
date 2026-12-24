@@ -310,7 +310,9 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
   }
 
   return (
-    <section ref={section} aria-label="Esittely" className="relative h-[620vh] md:h-[720vh]">
+    // Negatiivinen alamarginaali = logon häivytyksen pituus (7 % skrollialueesta):
+    // seuraava osio nousee tunnelin päälle jo häivytyksen aikana eikä väliin jää mustaa.
+    <section ref={section} aria-label="Esittely" className="relative -mb-[36vh] h-[620vh] md:-mb-[43vh] md:h-[720vh]">
       {preload}
       <div className="sticky top-0 h-dvh overflow-hidden">
         {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu */}

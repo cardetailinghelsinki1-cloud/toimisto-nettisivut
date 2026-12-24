@@ -2,9 +2,14 @@
 
 import dynamic from "next/dynamic";
 import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import type { Service } from "@/lib/site";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
 import SectionHeader from "@/components/ui/SectionHeader";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const IconCanvas = dynamic(() => import("@/components/three/IconCanvas"), { ssr: false });
 
@@ -19,6 +24,8 @@ type Props = {
   headingAs?: "h1" | "h2";
   /** Lisäluokat osiolle (esim. pienempi yläväli tunnelin jälkeen) */
   className?: string;
+  /** Etusivu: osio nousee tunnelin päälle himmeänä logon häipyessä ja kirkastuu täyteen, kun logo on poissa */
+  emerge?: boolean;
 };
 
 function ServiceCard({
@@ -107,15 +114,29 @@ export default function ServicesGrid({
   link,
   headingAs = "h2",
   className = "",
+  emerge = false,
 }: Props) {
   const root = useRef<HTMLElement>(null);
   const { tier, reduced, webgl } = useDeviceTier();
   const idle = useIdleMount(200, tier !== "high");
   const show3d = Boolean(webgl && tier && idle);
 
+  useGSAP(
+    () => {
+      if (!emerge || reduced || !root.current) return;
+      gsap.fromTo(
+        root.current,
+        { opacity: 0.25 },
+        // Täysi kirkkaus juuri, kun tunneli päästää irti (osion yläreuna on silloin ~55 % kohdalla)
+        { opacity: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 58%", scrub: true } },
+      );
+    },
+    { dependencies: [emerge, reduced] },
+  );
+
 
   return (
-    <section ref={root} aria-labelledby="palvelut-otsikko" className={`relative section-y ${className}`}>
+    <section ref={root} aria-labelledby="palvelut-otsikko" className={`relative section-y ${emerge ? "z-10" : ""} ${className}`}>
       <div className="container-x relative">
         <SectionHeader index={index} label="Palvelut" title={title} text={text} link={link} id="palvelut-otsikko" as={headingAs} />
         <div className={`mt-16 grid gap-4 md:mt-20 md:grid-cols-2 ${detailed ? "" : "xl:grid-cols-3"}`}>
