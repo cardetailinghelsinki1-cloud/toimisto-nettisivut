@@ -242,6 +242,56 @@ html.lenis body {
   }
 }
 
+/* Meistä – arvot: yläviiva piirtyy, otsikko nousee, tekstit kirkastuvat, muut arvot himmenevät */
+.value-item {
+  position: relative;
+  transition: opacity 0.6s var(--ease-out-expo);
+}
+.value-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--color-fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.value-title {
+  transition: translate 0.7s var(--ease-out-expo);
+}
+.value-num,
+.value-text {
+  transition: color 0.5s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .value-item:hover::before {
+    transform: scaleX(1);
+  }
+  .value-item:hover .value-title {
+    translate: 0 -0.12em;
+  }
+  .value-item:hover .value-num,
+  .value-item:hover .value-text {
+    color: var(--color-fg);
+  }
+  ol:has(> .value-item:hover) > .value-item:not(:hover) {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .value-item,
+  .value-item::before,
+  .value-title {
+    transition: none;
+  }
+  .value-item:hover .value-title {
+    translate: none;
+  }
+}
+
 /* Työprosessi: vaiheen kuvauslaatikko suurenee, kun skrollaus on sen kohdalla; muut pienenevät ja himmenevät */
 .process-box {
   transform-origin: left center;

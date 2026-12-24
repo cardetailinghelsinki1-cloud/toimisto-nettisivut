@@ -32,12 +32,12 @@ export default function StoryValues({ paragraphs, values, index = "02" }: Props)
         <h3 className="label mt-28">Arvomme</h3>
         <ol className="mt-8 grid border-t border-line md:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
-            <li key={v.title} className="border-b border-line py-10 md:pr-10 lg:border-b-0 lg:border-r lg:pl-8 lg:first:pl-0 lg:last:border-r-0">
-              <span className="font-mono text-xs tracking-[0.16em] text-dim">{String(i + 1).padStart(2, "0")}</span>
-              <AnimatedText as="h4" variant="shine" className="display mt-5 text-[2.6rem]">
+            <li key={v.title} className="value-item border-b border-line py-10 md:pr-10 lg:border-b-0 lg:border-r lg:pl-8 lg:first:pl-0 lg:last:border-r-0">
+              <span className="value-num font-mono text-xs tracking-[0.16em] text-dim">{String(i + 1).padStart(2, "0")}</span>
+              <AnimatedText as="h4" variant="shine" className="value-title display mt-5 text-[2.6rem]">
                 {v.title}
               </AnimatedText>
-              <p className="mt-4 leading-relaxed text-muted">{v.text}</p>
+              <p className="value-text mt-4 leading-relaxed text-muted">{v.text}</p>
             </li>
           ))}
         </ol>
