@@ -191,6 +191,57 @@ html.lenis body {
   scale: 1.015 !important;
 }
 
+/* Numeroina-osio: luku kasvaa ja kirkastuu, yläviiva piirtyy, muut luvut himmenevät */
+.stat-item {
+  position: relative;
+  transition: opacity 0.6s var(--ease-out-expo);
+}
+.stat-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--color-fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.stat-num {
+  transform-origin: left bottom;
+  transition: scale 0.7s var(--ease-out-expo), translate 0.7s var(--ease-out-expo), color 0.5s ease;
+}
+.stat-note {
+  transition: color 0.5s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stat-item:hover::before {
+    transform: scaleX(1);
+  }
+  .stat-item:hover .stat-num {
+    scale: 1.08;
+    translate: 0 -0.06em;
+  }
+  .stat-item:hover .stat-note {
+    color: var(--color-fg);
+  }
+  dl:has(> .stat-item:hover) > .stat-item:not(:hover) {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-item,
+  .stat-item::before,
+  .stat-num {
+    transition: none;
+  }
+  .stat-item:hover .stat-num {
+    scale: none;
+    translate: none;
+  }
+}
+
 /* Työprosessi: vaiheen kuvauslaatikko suurenee, kun skrollaus on sen kohdalla; muut pienenevät ja himmenevät */
 .process-box {
   transform-origin: left center;
