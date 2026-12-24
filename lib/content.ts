@@ -41,11 +41,11 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Paljonko verkkosivut maksavat?",
-    a: "Paketit alkavat 139 €/kk tai 1 409 €/vuosi (alv 0 %). Hinta on kiinteä, eikä erillistä aloitusmaksua ole – maksat vain valitsemasi paketin kuukausi- tai vuosimaksun.",
+    a: "Paketit alkavat 159 €/kk tai 1 619 €/vuosi (alv 0 %). Hinta on kiinteä, eikä erillistä aloitusmaksua ole – maksat vain valitsemasi paketin kuukausi- tai vuosimaksun.",
   },
   {
     q: "Mitä eroa on kuukausimaksulla ja vuosimaksulla?",
-    a: "Palvelu on sama. Kuukausimaksussa maksat kuukausittain, vuosimaksussa koko vuoden kerralla – ja edullisemmin. Esimerkiksi suosituin pakettimme Peak maksaa vuosimaksuna 2 579 €, kun kuukausimaksulla vuosi maksaa 12 × 269 € = 3 228 € – säästät 20 %.",
+    a: "Palvelu on sama. Kuukausimaksussa maksat kuukausittain, vuosimaksussa koko vuoden kerralla – ja edullisemmin. Esimerkiksi suosituin pakettimme Peak maksaa vuosimaksuna 2 959 €, kun kuukausimaksulla vuosi maksaa 12 × 309 € = 3 708 € – säästät 20 %.",
   },
   {
     q: "Miten tilaus uusiutuu ja voiko sen perua?",
