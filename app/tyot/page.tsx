@@ -23,7 +23,7 @@ export default function Page() {
         index="01"
         label="Työt"
         title="Näin ajattelemme."
-        intro="Konsepteja eri toimialoille: miltä palveluyrityksen sivusto voi näyttää, kun se suunnitellaan alusta asti juuri sille. Oikeat asiakastyöt lisätään tänne projektien valmistuttua."
+        intro="Konsepteja eri toimialoille: miltä palveluyrityksen sivusto voi näyttää, kun se suunnitellaan alusta asti juuri sille. Jokainen niistä on rakennettu samaan tavoitteeseen: että kävijästä tulee asiakas."
       />
       <ProjectsGrid projects={projects} index="02" />
     </>

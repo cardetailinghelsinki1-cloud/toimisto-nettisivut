@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import MagneticButton from "@/components/ui/MagneticButton";
 import Link from "next/link";
 import gsap from "gsap";
 import { NO_SITE, budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
@@ -233,13 +234,10 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-6">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="inline-flex items-center gap-3 rounded-full bg-fg px-8 py-4 font-medium text-ink shadow-[0_0_40px_-12px_rgba(255,255,255,0.45)] transition-colors hover:bg-white disabled:opacity-60"
-        >
-          {status === "sending" ? "Lähetetään…" : "Lähetä viesti"} <span aria-hidden>→</span>
-        </button>
+        <MagneticButton type="submit" disabled={status === "sending"} className="group/send px-8">
+          {status === "sending" ? "Lähetetään…" : "Lähetä viesti"}{" "}
+          <span aria-hidden className="transition-transform duration-300 group-hover/send:translate-x-1">→</span>
+        </MagneticButton>
         <p className="max-w-sm text-sm text-dim">
           Käytämme tietojasi vain yhteydenottoosi vastaamiseen. Lue lisää{" "}
           <Link href="/tietosuoja" className="text-muted underline underline-offset-4 transition-colors hover:text-fg">

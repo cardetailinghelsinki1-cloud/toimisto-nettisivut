@@ -15,6 +15,9 @@ type Props = {
   onClick?: () => void;
   ariaLabel?: string;
   ariaExpanded?: boolean;
+  /** Lomakkeen lähetyspainike */
+  type?: "button" | "submit";
+  disabled?: boolean;
 };
 
 const styles = {
@@ -34,6 +37,8 @@ export default function MagneticButton({
   onClick,
   ariaLabel,
   ariaExpanded,
+  type = "button",
+  disabled,
 }: Props) {
   const wrap = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);
@@ -73,7 +78,7 @@ export default function MagneticButton({
   return (
     <span ref={wrap} className={`${className.includes("w-full") ? "block" : "inline-block"} will-change-transform`}>
       {href === undefined ? (
-        <button type="button" className={cls} onClick={onClick} aria-label={ariaLabel} aria-expanded={ariaExpanded}>
+        <button type={type} disabled={disabled} className={`${cls} disabled:opacity-60`} onClick={onClick} aria-label={ariaLabel} aria-expanded={ariaExpanded}>
           {content}
         </button>
       ) : external ? (

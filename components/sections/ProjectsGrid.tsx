@@ -55,7 +55,7 @@ export default function ProjectsGrid({ projects, index = "02" }: Props) {
           index={index}
           label="Konseptit"
           title="Sivustoja eri toimialoille."
-          text="Alla olevat työt ovat konsepteja, joilla näytämme tyylimme ja osaamisemme. Oikeat asiakasreferenssit lisätään tähän projektien valmistuttua."
+          text="Alla olevat työt ovat konsepteja, joilla näytämme tyylimme ja osaamisemme. Jokaisella toimialalla on omat asiakkaansa ja omat tapansa valita, joten yksikään sivusto ei ala valmispohjasta."
           id="referenssit-otsikko"
         />
         <ul className="mt-16 grid gap-x-4 gap-y-14 md:grid-cols-2">
