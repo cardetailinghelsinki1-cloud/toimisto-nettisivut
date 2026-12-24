@@ -125,7 +125,7 @@ export default function ContactFooter({
               </span>
             </div>
             <p className="mt-5 leading-relaxed text-muted">
-              Elokuvamaiset, nopeat ja hakukoneystävälliset verkkosivut suomalaisille yrityksille. Avaimet käteen.
+              Verkkosivut, jotka tuovat palveluyrityksellesi asiakkaita. Me hoidamme kaiken, sinä keskityt asiakkaisiisi.
             </p>
           </div>
 
