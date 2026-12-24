@@ -15,7 +15,7 @@ export const site = {
   contact: {
     phone: "+358 44 2300456",
     phoneHref: "tel:+358442300456",
-    email: "cardetailing.helsinki1@gmail.com",
+    email: "contact@northglassdigital.fi",
     businessId: "3549626-1",
     area: "Helsinki · Espoo · Vantaa · muu Suomi sopimuksen mukaan",
   },
