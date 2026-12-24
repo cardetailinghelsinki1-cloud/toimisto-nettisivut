@@ -39,7 +39,7 @@ const phrases = [
 ];
 
 // Valitut työt -osiossa näytetään neljä projektia (kaikki näkyvät Työt-sivulla)
-const featured = ["saaristo-bistro", "nordvik-motors", "hotel-kaarna", "studio-sade"]
+const featured = ["saaristo-bistro", "hohde-siivous", "vire-sahko", "studio-sade"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
 
