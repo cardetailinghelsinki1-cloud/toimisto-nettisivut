@@ -156,7 +156,7 @@ export default function Pricing({ index = "03" }: Props) {
               <p className="label">Kaikki paketit sisältävät</p>
               <h3 className="display mt-4 text-[clamp(2.2rem,3.6vw,3.2rem)]">Yksi hinta. Kaikki mukana.</h3>
               <p className="mt-4 max-w-sm leading-relaxed text-muted">
-                Osaava tiimimme hoitaa sivustosi puolestasi. Sinun tarvitsee vain kertoa, mitä tarvitset.
+                Me hoidamme sivustosi puolestasi. Sinun tarvitsee vain kertoa, mitä tarvitset.
               </p>
             </div>
             <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">

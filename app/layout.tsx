@@ -35,7 +35,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} – premium-verkkosivut yrityksille`,
+    default: `${site.name} – verkkosivut palveluyrityksille`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

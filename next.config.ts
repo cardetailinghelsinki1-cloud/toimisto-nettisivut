@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // Vanha vercel.app-osoite ohjataan pysyvästi omaan verkkotunnukseen.
   async redirects() {
     return [
+      { source: "/asiakaskertomukset", destination: "/tyot", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "toimisto-nettisivut.vercel.app" }],

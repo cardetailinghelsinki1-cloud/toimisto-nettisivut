@@ -227,7 +227,7 @@ export default function SelectedWorks({ projects, index = "03", title = "Valitut
           title={title}
           text={text}
           id="tyot-otsikko"
-          link={{ href: "/asiakaskertomukset", label: "Kaikki referenssit" }}
+          link={{ href: "/tyot", label: "Kaikki työnäytteet" }}
         />
       </div>
 
@@ -318,7 +318,7 @@ export default function SelectedWorks({ projects, index = "03", title = "Valitut
                       ))}
                     </ul>
                     <div className="mt-9">
-                      <MagneticButton href={`/asiakaskertomukset#${proj.slug}`} variant="outline">
+                      <MagneticButton href={`/tyot#${proj.slug}`} variant="outline">
                         Katso projekti <span aria-hidden>→</span>
                       </MagneticButton>
                     </div>

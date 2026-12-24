@@ -53,8 +53,8 @@ export default function ProjectsGrid({ projects, index = "02" }: Props) {
       <div className="container-x">
         <SectionHeader
           index={index}
-          label="Referenssit"
-          title="Projekteja eri toimialoilta."
+          label="Konseptit"
+          title="Sivustoja eri toimialoille."
           text="Alla olevat työt ovat konsepteja, joilla näytämme tyylimme ja osaamisemme. Oikeat asiakasreferenssit lisätään tähän projektien valmistuttua."
           id="referenssit-otsikko"
         />

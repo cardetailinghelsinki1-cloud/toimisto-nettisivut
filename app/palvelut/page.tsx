@@ -30,7 +30,7 @@ export default function Page() {
         index="01"
         label="Palvelut"
         title="Kaikki mitä sivusi tarvitsevat."
-        intro="Suunnittelusta hakunäkyvyyteen ja ylläpitoon – osaava tiimimme hoitaa kaiken puolestasi yhdellä kiinteällä hinnalla, ilman aloitusmaksua."
+        intro="Suunnittelusta hakunäkyvyyteen ja ylläpitoon – me hoidamme kaiken puolestasi yhdellä kiinteällä hinnalla, ilman aloitusmaksua."
       />
       <ServicesGrid
         services={services}

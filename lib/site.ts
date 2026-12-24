@@ -24,7 +24,7 @@ export const site = {
 export const navLinks = [
   { href: "/", label: "Etusivu" },
   { href: "/palvelut", label: "Palvelut" },
-  { href: "/asiakaskertomukset", label: "Asiakaskertomukset" },
+  { href: "/tyot", label: "Työt" },
   { href: "/meista", label: "Meistä" },
   { href: "/yhteystiedot", label: "Yhteystiedot" },
 ] as const;
@@ -128,7 +128,7 @@ export const services: Service[] = [
   {
     slug: "avaimet-kateen",
     title: "Avaimet käteen",
-    short: "Osaava tiimimme hoitaa kaiken puolestasi – ideasta julkaisuun ja sen jälkeen.",
+    short: "Yksi kumppani hoitaa kaiken puolestasi – ideasta julkaisuun ja sen jälkeen.",
     description:
       "Hoidamme koko kokonaisuuden: verkkotunnuksen, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään – olemme aina puhelun tai viestin päässä.",
     tags: ["Kumppanuus", "Verkkotunnus", "Kokonaisuus"],

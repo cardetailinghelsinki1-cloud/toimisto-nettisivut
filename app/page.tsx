@@ -5,19 +5,19 @@ import Pricing from "@/components/sections/Pricing";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import SelectedWorks from "@/components/sections/SelectedWorks";
 import Stats from "@/components/sections/Stats";
-import TestimonialsPreview from "@/components/sections/TestimonialsPreview";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/site";
-import { testimonials } from "@/lib/testimonials";
 import { faqs, processSteps } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Premium-verkkosivut yrityksille",
+const base = pageMetadata({
+  title: "Verkkosivut palveluyrityksille – ilman aloitusmaksua",
   description:
     "Northglass Digital suunnittelee, rakentaa ja hoitaa verkkosivujasi puolestasi ja tekee niistä toimivan kasvukanavan – yhdellä kiinteällä hinnalla, ilman aloitusmaksua.",
   path: "/",
 });
+// Etusivulla otsikkopohja ei ole käytössä, joten brändi lisätään itse.
+export const metadata = { ...base, title: { absolute: "Verkkosivut palveluyrityksille – ilman aloitusmaksua | Northglass Digital" } };
 
 const phrases = [
   {
@@ -38,7 +38,7 @@ const phrases = [
   },
 ];
 
-// Valitut työt -osiossa näytetään neljä projektia (kaikki seitsemän näkyvät Asiakaskertomukset-sivulla)
+// Valitut työt -osiossa näytetään neljä projektia (kaikki näkyvät Työt-sivulla)
 const featured = ["saaristo-bistro", "nordvik-motors", "hotel-kaarna", "studio-sade"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
@@ -61,14 +61,14 @@ export default function Home() {
             Sivut, jotka <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
           </>
         }
-        intro="Osaava tiimimme suunnittelee, rakentaa ja hoitaa verkkosivujasi puolestasi – yhdellä kiinteällä hinnalla. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan."
+        intro="Suunnittelemme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kumppani, yksi kiinteä hinta. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan."
         phrases={phrases}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       <ServicesGrid
         services={services}
         title="Mitä teemme."
-        text="Brändistä ja kuvauksista sivuihin, hakunäkyvyyteen ja ylläpitoon – osaava tiimimme hoitaa kaiken puolestasi."
+        text="Brändistä ja kuvauksista sivuihin, hakunäkyvyyteen ja ylläpitoon – hoidamme kaiken puolestasi, eikä sinun tarvitse koordinoida viittä eri tekijää."
         link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
       />
       <ProcessTimeline steps={processSteps} index="03" />
@@ -79,8 +79,8 @@ export default function Home() {
         text="Konsepteja eri toimialoille – näin ajattelemme. Oikeat asiakasreferenssit päivittyvät tähän pian."
       />
       <Stats stats={stats} />
-      <TestimonialsPreview testimonials={testimonials} index="06" />
-      <Faq items={faqs} index="07" />
+      {/* Asiakaskertomukset piilotettu, kunnes oikeita on – palauta: <TestimonialsPreview testimonials={testimonials} index="06" /> */}
+      <Faq items={faqs} index="06" />
     </>
   );
 }

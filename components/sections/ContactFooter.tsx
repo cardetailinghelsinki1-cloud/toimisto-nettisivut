@@ -23,8 +23,8 @@ type Props = {
  * Lopetusosio jokaisen sivun lopussa: yhteystiedot + yhteydenottokehotus + alatunniste.
  */
 export default function ContactFooter({
-  ctaTitle = "Valmiina uusiin nettisivuihin?",
-  ctaText = "Kerro lyhyesti, mitä tarvitset. Palaamme asiaan yhden arkipäivän sisällä ja ehdotamme sopivinta ratkaisua.",
+  ctaTitle = "Aloitetaan – ilman aloitusmaksua.",
+  ctaText = "Kerro lyhyesti yrityksestäsi ja siitä, mitä tarvitset. Palaamme asiaan yhden arkipäivän sisällä ja ehdotamme sopivinta ratkaisua.",
 }: Props) {
   const root = useRef<HTMLElement>(null);
   // Vuosi päivitetään selaimessa (staattinen sivu ei vanhene vuodenvaihteessa)
