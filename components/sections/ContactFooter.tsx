@@ -106,7 +106,7 @@ export default function ContactFooter({
             <MagneticButton href={site.contact.phoneHref} variant="solid">
               Soita nyt
             </MagneticButton>
-            <MagneticButton href="/yhteystiedot" variant="outline">
+            <MagneticButton href="/yhteystiedot" variant="outline" zoom>
               Pyydä tarjous <span aria-hidden>→</span>
             </MagneticButton>
           </div>
