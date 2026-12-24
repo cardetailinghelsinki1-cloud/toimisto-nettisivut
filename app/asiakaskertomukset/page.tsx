@@ -24,7 +24,6 @@ export default function Page() {
         label="Asiakaskertomukset"
         title="Työ puhuu puolestaan."
         intro="Referenssejä, konsepteja ja asiakkaiden omia kokemuksia. Jokainen projekti on suunniteltu juuri kyseisen yrityksen tarpeisiin."
-        meta={[["Projekteja", String(projects.length).padStart(2, "0")]]}
       />
       <LogoMarquee logos={logos} />
       <ProjectsGrid projects={projects} index="02" />

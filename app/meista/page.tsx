@@ -41,7 +41,7 @@ export default function Page() {
         intro="Teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi, koska tiedämme, ettei kiireisen yrittäjän päivässä ole siihen ylimääräisiä tunteja."
         meta={[
           ["Kotipaikka", "Helsinki"],
-          ["Tiimi", "2–3 henkeä"],
+          ["Tiimisi", "2–3 henkeä"],
         ]}
       />
       <StoryValues paragraphs={story} values={values} index="02" />
