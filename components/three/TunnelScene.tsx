@@ -70,7 +70,7 @@ const panelFragment = /* glsl */ `
   void main() {
     vec4 tex = texture2D(uMap, vUv);
     float g = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-    vec3 col = mix(vec3(g), tex.rgb, uSat) * 0.86;
+    vec3 col = mix(vec3(g), tex.rgb, uSat) * 0.92;
 
     // Pyöristetyt kulmat + hopeinen reunaviiva
     vec2 p = (vUv - 0.5) * vec2(16.0, 9.0);
@@ -133,7 +133,7 @@ function Panels({ tier, images, state, still }: Omit<Props, "onReady" | "active"
           new THREE.ShaderMaterial({
             uniforms: {
               uMap: { value: t },
-              uSat: { value: 0.55 },
+              uSat: { value: 0.85 },
               uFogNear: { value: 10 },
               uFogFar: { value: 46 },
               uTime: { value: 0 },
