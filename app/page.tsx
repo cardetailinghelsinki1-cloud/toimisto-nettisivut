@@ -63,6 +63,12 @@ export default function Home() {
         }
         intro="Suunnittelemme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kumppani, yksi kiinteä hinta. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan."
         phrases={phrases}
+        stats={[
+          { value: "0 €", label: "Aloitusmaksu" },
+          { value: "1–3 vk", label: "Valmis sivusto" },
+          { value: "24 h", label: "Vastausaika" },
+          { value: "0", label: "Valmispohjaa" },
+        ]}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       <ServicesGrid

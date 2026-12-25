@@ -28,6 +28,8 @@ type Props = {
   intro: string;
   phrases: Phrase[];
   images: { high: string[]; low: string[] };
+  /** Pienoisnumerot heron alalaidassa (luottamusluvut) */
+  stats?: { value: string; label: string }[];
 };
 
 /**
@@ -36,6 +38,24 @@ type Props = {
  * Tunnelin pohjalla hehkuvan renkaan sisään muodostuu Northglass-partikkelilogo,
  * jonka jälkeen tunneli häipyy mustaan ja sivu jatkuu seuraavaan osioon.
  */
+/** Tiivis numerorivi heron johdannon alla. */
+function HeroStats({ stats }: { stats: { value: string; label: string }[] }) {
+  return (
+    <dl className="relative isolate mt-7 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 border-t border-line-strong pt-5 md:mt-9 md:grid-cols-4 md:pt-6">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -inset-x-10 -bottom-10 -top-4 -z-10 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.8)_0%,rgba(5,5,6,0.5)_50%,transparent_75%)]"
+      />
+      {stats.map((s) => (
+        <div key={s.label} data-hero-stat className="flex flex-col-reverse">
+          <dt className="label mt-2 !text-[0.66rem] md:!text-[0.7rem]">{s.label}</dt>
+          <dd className="font-serif text-[1.9rem] leading-none md:text-[clamp(2rem,2.6vw,2.6rem)]">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** Heron yläteksti korostettuna; " — " jälkeinen osa omalle rivilleen puhelimella. */
 function Eyebrow({ text }: { text: string }) {
   const [main, rest] = text.split(" — ");
@@ -52,7 +72,7 @@ function Eyebrow({ text }: { text: string }) {
   );
 }
 
-export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: Props) {
+export default function HeroTunnel({ eyebrow, title, intro, phrases, images, stats }: Props) {
   const section = useRef<HTMLElement>(null);
   const state = useRef<TunnelState>({ progress: 0, px: 0, py: 0 });
   const { tier, reduced, webgl, small } = useDeviceTier();
@@ -207,6 +227,8 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
           setIndex(i);
         },
       });
+      // Numerot nousevat esiin yksi kerrallaan heti latauksen jälkeen
+      gsap.from("[data-hero-stat]", { opacity: 0, y: 14, duration: 0.8, ease: "power3.out", stagger: 0.09, delay: 0.5 });
       // Johdanto häipyy, kun sukellus alkaa
       gsap.to("[data-intro]", {
         autoAlpha: 0,
@@ -295,6 +317,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
           <Eyebrow text={eyebrow} />
           <h1 className="display max-w-[14ch] text-[clamp(3.2rem,10vw,9.5rem)]">{title}</h1>
           <p className="max-w-xl text-lg text-muted">{intro}</p>
+          {stats && <HeroStats stats={stats} />}
         </div>
         <ol className="container-x grid gap-12 pb-[var(--section-y)] md:grid-cols-2 xl:grid-cols-4">
           {phrases.map((ph, i) => (
@@ -349,6 +372,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images }: P
           <Eyebrow text={eyebrow} />
           <h1 className="display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)]">{title}</h1>
           <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg">{intro}</p>
+          {stats && <HeroStats stats={stats} />}
         </div>
 
         {/* Numeroidut lauseet */}
