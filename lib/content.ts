@@ -6,26 +6,26 @@ export const processSteps: Step[] = [
   {
     title: "Kartoitus",
     duration: "1–2 päivää",
-    text: "Tutustumme yritykseesi, asiakkaisiisi ja kilpailijoihin. Selvitämme, mitä sivuston pitää saada aikaan – ja miten sen onnistumista mitataan.",
-    points: ["Aloituspalaveri (paikan päällä tai etänä)", "Tavoitteet ja mittarit", "Sisältö- ja sivukartta", "Sopiva paketti ja aikataulu"],
+    text: "Selvitämme yrityksesi tilanteen, tavoitteet ja toiveet joko paikan päällä tai etänä, kumpi sinulle sopii paremmin. Kysymme oikeat kysymykset, joten sinun ei tarvitse valmistella mitään. Vastaustesi pohjalta rakennamme suunnitelman sivuista, jotka tuovat sinulle asiakkaita.",
+    points: ["Tapaaminen paikan päällä tai etänä", "Tavoitteet, toiveet ja kohdeasiakkaat", "Sivukartta ja sisältösuunnitelma", "Sopiva paketti ja aikataulu"],
   },
   {
     title: "Suunnittelu",
     duration: "2–5 päivää",
-    text: "Luomme ulkoasun ja kirjoitamme tekstit. Peak- ja Maximum-paketeissa kuvaamme myös liiketilasi paikan päällä. Näet suunnitelman ennen kuin riviäkään koodia kirjoitetaan.",
-    points: ["Visuaalinen suunta ja ilme", "Ulkoasu desktopille ja mobiilille", "Tekstit ja hakukoneoptimointi", "Kuvaukset paikan päällä (Peak ja Maximum)"],
+    text: "Suunnittelemme ilmeen ja kirjoitamme tekstit. Voimme hyödyntää vanhojen sivujesi tekstejä tai kirjoittaa kaiken alusta, ja ohjeesi kulkevat aina mukana. Peak- ja Maximum-paketeissa kuvaamme lisäksi tilasi tai palvelusi paikan päällä. Pidämme sinut ajan tasalla projektin etenemisestä automaattisilla sähköpostiviesteillä.",
+    points: ["Ilme ja ulkoasu puhelimelle ja tietokoneelle", "Tekstit, uudet tai vanhoja hyödyntäen", "Hakukoneoptimoitu sisältö", "Kuvaukset paikan päällä (Peak ja Maximum)"],
   },
   {
     title: "Toteutus",
     duration: "1–2 viikkoa",
-    text: "Rakennamme sivuston nopeaksi, saavutettavaksi ja konvertoivaksi. Kytkemme mukaan tarvittavat palvelut, kuten yhteydenottolomakkeet sekä Peak- ja Maximum-paketeissa ajanvarauksen. Saat esikatselulinkin, jossa näet edistymisen koko ajan.",
-    points: ["Räätälöity koodi ja animaatiot", "Testaus eri laitteilla", "Suorituskyky ja saavutettavuus", "Lomakkeet ja tarvittavat palvelut"],
+    text: "Rakennamme sivuston ja kytkemme mukaan tarvittavat palvelut, kuten yhteydenottolomakkeen sekä Peak- ja Maximum-paketeissa ajanvarauksen. Testaamme jokaisen sivun puhelimella ja tietokoneella ennen kuin näytämme sen sinulle. Muokkaamme sivuja niin kauan, että olet tyytyväinen, eikä palautekierroksia ole rajattu.",
+    points: ["Rajattomasti palautekierroksia", "Testaus eri laitteilla ja selaimilla", "Nopea lataus myös puhelimella", "Lomakkeet ja tarvittavat palvelut"],
   },
   {
     title: "Julkaisu ja tuki",
     duration: "Jatkuva",
-    text: "Julkaisemme sivuston ja kytkemme verkkotunnuksen. Sen jälkeen hoidamme sivut puolestasi: teemme muutokset, päivitämme sisältöä ja kehitämme sivuja tulosten perusteella.",
-    points: ["Julkaisu ja verkkotunnuksen kytkentä", "Muutokset soitolla tai viestillä", "Ylläpito, tietoturva ja varmuuskopiot", "Raportointi ja kehitysehdotukset (Peak ja Maximum)"],
+    text: "Julkaisemme sivuston vasta, kun olet hyväksynyt kaiken sisällön. Laskutus alkaa vasta julkaisusta. Sen jälkeen hoidamme sivut puolestasi: teemme muutokset, päivitämme sisältöä ja kehitämme sivuja tulosten perusteella.",
+    points: ["Julkaisu hyväksyntäsi jälkeen, laskutus vasta silloin", "Muutokset soitolla tai viestillä", "Ylläpito, tietoturva ja varmuuskopiot", "Raportointi ja kehitysehdotukset (Peak ja Maximum)"],
   },
 ];
 

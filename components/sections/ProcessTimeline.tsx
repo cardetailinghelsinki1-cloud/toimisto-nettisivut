@@ -62,7 +62,7 @@ export default function ProcessTimeline({ steps, index = "04" }: Props) {
           index={index}
           label="Työprosessi"
           title="Näin projekti etenee."
-          text="Selkeät vaiheet, sovitut aikataulut ja yksi yhteyshenkilö koko matkan ajan."
+          text="Sinä kerrot, mitä tarvitset – me hoidamme loput. Yksi yhteyshenkilö koko matkan ajan, eikä laskutus ala ennen kuin sivusi on julkaistu."
           id="prosessi-otsikko"
         />
         <ol data-steps className="relative mt-20 md:ml-[8%]">
