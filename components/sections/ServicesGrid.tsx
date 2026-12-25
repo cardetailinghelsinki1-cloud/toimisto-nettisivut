@@ -45,9 +45,9 @@ function ServiceCard({
   still: boolean;
 }) {
   const hovered = useRef(false);
-  // Palvelut-sivulla puhelimella kortti on aluksi tiivis: vain numero, otsikko ja pieni symboli
-  const [open, setOpen] = useState(!detailed);
-  const collapsed = detailed && !open;
+  // Puhelimella kortti on aluksi tiivis: vain numero, otsikko ja pieni symboli
+  const [open, setOpen] = useState(false);
+  const collapsed = !open;
   const body = useRef<HTMLDivElement>(null);
   const opening = useRef(false);
   const bodyId = `${service.slug}-sisalto`;
@@ -124,22 +124,20 @@ function ServiceCard({
         {service.title}
       </h3>
 
-      {detailed && (
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={bodyId}
-          onClick={toggle}
-          data-toggle
-          className="relative col-span-2 mt-5 flex items-center justify-between gap-4 border-t border-line pt-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg md:hidden"
-        >
-          {open ? "Näytä vähemmän" : "Lue lisää"}
-          <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong">
-            <span className="absolute h-px w-3 bg-fg" />
-            <span className={`absolute h-px w-3 bg-fg transition-transform duration-500 ${open ? "rotate-0" : "rotate-90"}`} />
-          </span>
-        </button>
-      )}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={bodyId}
+        onClick={toggle}
+        data-toggle
+        className="relative col-span-2 mt-5 flex items-center justify-between gap-4 border-t border-line pt-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg md:hidden"
+      >
+        {open ? "Näytä vähemmän" : "Lue lisää"}
+        <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong">
+          <span className="absolute h-px w-3 bg-fg" />
+          <span className={`absolute h-px w-3 bg-fg transition-transform duration-500 ${open ? "rotate-0" : "rotate-90"}`} />
+        </span>
+      </button>
 
       <div ref={body} id={bodyId} className={`relative col-span-2 flex-col overflow-hidden md:flex md:overflow-visible ${collapsed ? "hidden" : "flex"}`}>
         <p className="mt-4 max-w-md leading-relaxed text-muted">{detailed ? service.description : service.short}</p>
