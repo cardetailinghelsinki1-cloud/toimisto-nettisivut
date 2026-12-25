@@ -1,13 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { Service } from "@/lib/site";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -44,25 +45,64 @@ function ServiceCard({
   still: boolean;
 }) {
   const hovered = useRef(false);
+  // Palvelut-sivulla puhelimella kortti on aluksi tiivis: vain numero, otsikko ja pieni symboli
+  const [open, setOpen] = useState(!detailed);
+  const collapsed = detailed && !open;
+  const body = useRef<HTMLDivElement>(null);
+  const opening = useRef(false);
+  const bodyId = `${service.slug}-sisalto`;
+
+  useEffect(() => {
+    if (!opening.current || !body.current) return;
+    opening.current = false;
+    if (prefersReducedMotion()) return;
+    gsap.fromTo(body.current, { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: 0.7, ease: "expo.out", clearProps: "height,opacity" });
+  }, [open]);
+
+  const toggle = () => {
+    if (!open) {
+      opening.current = true;
+      setOpen(true);
+      return;
+    }
+    const el = body.current;
+    if (!el || prefersReducedMotion()) return setOpen(false);
+    gsap.to(el, { height: 0, opacity: 0, duration: 0.45, ease: "power3.inOut", onComplete: () => { gsap.set(el, { clearProps: "height,opacity" }); setOpen(false); } });
+  };
+
   return (
     <article
       id={service.slug}
       data-card
       data-box
-      onPointerEnter={() => (hovered.current = true)}
+      // Symbolin hajoamisefekti vain hiirellä: puhelimella napautus ei jätä sitä päälle
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") hovered.current = true; }}
       onPointerLeave={() => (hovered.current = false)}
-      onFocus={() => (hovered.current = true)}
+      onFocus={(e) => {
+        // Avaa/sulje-painike ei käynnistä symbolin hover-efektiä
+        if (!(e.target as HTMLElement).closest("[data-toggle]")) hovered.current = true;
+      }}
       onBlur={() => (hovered.current = false)}
-      className="card-lift group flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 p-7 hover:border-line-strong hover:bg-ink-3 md:p-9"
+      className={`card-lift group grid scroll-mt-28 grid-cols-[minmax(0,1fr)_auto] content-start overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 hover:border-line-strong hover:bg-ink-3 md:grid-rows-[auto_auto_1fr] md:p-9 ${collapsed ? "p-6" : "p-7"}`}
     >
       {/* Kiilto reunalla hoverissa */}
       <div
         aria-hidden
         className="pointer-events-none absolute -inset-px rounded-[1.75rem] opacity-0 transition-opacity duration-700 group-hover:opacity-100 [background:radial-gradient(600px_circle_at_80%_0%,rgba(255,255,255,0.07),transparent_45%)]"
       />
-      <div className="relative flex items-start justify-between gap-4">
-        <span className="label">{String(i + 1).padStart(2, "0")}</span>
-        <div className="relative -mr-5 -mt-5 h-40 w-40 md:h-48 md:w-48" aria-hidden>
+      <span className="label relative col-start-1 row-start-1">{String(i + 1).padStart(2, "0")}</span>
+      <div
+        aria-hidden
+        className={`relative col-start-2 row-start-1 transition-[width,height,margin] duration-500 md:-mr-5 md:-mt-5 md:h-48 md:w-48 ${
+          collapsed ? "row-span-2 -mr-3 -mt-3 h-24 w-24 md:row-span-1" : "-mr-5 -mt-5 h-40 w-40"
+        }`}
+      >
+        {/* Canvas pysyy aina samankokoisena; tiivis kortti pienentää sen vain mittakaavalla */}
+        <div
+          className={`absolute right-0 top-0 h-40 w-40 origin-top-right transition-transform duration-500 md:h-48 md:w-48 md:scale-100 ${
+            collapsed ? "scale-[0.6]" : "scale-100"
+          }`}
+        >
           {show3d ? (
             <IconCanvas
               icon={service.icon}
@@ -76,30 +116,56 @@ function ServiceCard({
           )}
         </div>
       </div>
-      <h3 className="display relative mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]">{service.title}</h3>
-      <p className="relative mt-4 max-w-md leading-relaxed text-muted">{detailed ? service.description : service.short}</p>
+      <h3
+        className={`display relative row-start-2 md:col-span-2 md:mt-4 md:self-auto md:text-[clamp(2.1rem,3.4vw,3.1rem)] ${
+          collapsed ? "col-span-1 mt-1 self-end text-[2rem]" : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
+        }`}
+      >
+        {service.title}
+      </h3>
 
       {detailed && (
-        <div className="relative mt-8 border-t border-line pt-6">
-          <p className="label">Mitä saat</p>
-          <ul className="mt-4 grid gap-2.5">
-            {service.deliverables.map((d) => (
-              <li key={d} className="flex gap-3 text-[0.97rem]">
-                <span aria-hidden className="mt-[0.6em] h-px w-3 shrink-0 bg-fg/60" />
-                {d}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={bodyId}
+          onClick={toggle}
+          data-toggle
+          className="relative col-span-2 mt-5 flex items-center justify-between gap-4 border-t border-line pt-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg md:hidden"
+        >
+          {open ? "Näytä vähemmän" : "Lue lisää"}
+          <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong">
+            <span className="absolute h-px w-3 bg-fg" />
+            <span className={`absolute h-px w-3 bg-fg transition-transform duration-500 ${open ? "rotate-0" : "rotate-90"}`} />
+          </span>
+        </button>
       )}
 
-      <ul className="relative mt-auto flex flex-wrap gap-2 pt-8" aria-label="Tunnisteet">
-        {service.tags.map((t) => (
-          <li key={t} className="rounded-full border border-line px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
-            {t}
-          </li>
-        ))}
-      </ul>
+      <div ref={body} id={bodyId} className={`relative col-span-2 flex-col overflow-hidden md:flex md:overflow-visible ${collapsed ? "hidden" : "flex"}`}>
+        <p className="mt-4 max-w-md leading-relaxed text-muted">{detailed ? service.description : service.short}</p>
+
+        {detailed && (
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="label">Mitä saat</p>
+            <ul className="mt-4 grid gap-2.5">
+              {service.deliverables.map((d) => (
+                <li key={d} className="flex gap-3 text-[0.97rem]">
+                  <span aria-hidden className="mt-[0.6em] h-px w-3 shrink-0 bg-fg/60" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <ul className="mt-auto flex flex-wrap gap-2 pt-8" aria-label="Tunnisteet">
+          {service.tags.map((t) => (
+            <li key={t} className="rounded-full border border-line px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
     </article>
   );
 }
