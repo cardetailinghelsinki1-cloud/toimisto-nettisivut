@@ -36,7 +36,7 @@ export type Category = (typeof categories)[number];
 export const author = {
   name: "Hermanni Karvinen",
   initials: "HK",
-  role: "Northglass Digital",
+  role: "Perustaja, Northglass Digital",
   text: "Northglass Digital suunnittelee, kuvaa, rakentaa ja hoitaa palveluyritysten verkkosivut pääkaupunkiseudulla. Hermanni kirjoittaa tietopankkiin selkokielisiä oppaita verkkosivuista, näkyvyydestä ja siitä, miten sivut tuovat asiakkaita.",
 };
 
