@@ -367,7 +367,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         <div data-intro className="container-x isolate absolute inset-x-0 bottom-[12vh] z-10 md:bottom-[14vh]">
           <div
             aria-hidden
-            className="pointer-events-none absolute -left-20 -top-24 -z-10 h-[150%] w-[85%] bg-[radial-gradient(ellipse_at_30%_55%,rgba(5,5,6,0.85)_0%,rgba(5,5,6,0.55)_45%,transparent_72%)]"
+            className="pointer-events-none absolute -inset-x-10 -bottom-16 -top-24 -z-10 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.86)_0%,rgba(5,5,6,0.6)_50%,transparent_76%)] md:-left-24 md:right-[18%] md:bg-[radial-gradient(ellipse_at_38%_50%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.66)_52%,transparent_78%)]"
           />
           <Eyebrow text={eyebrow} />
           <h1 className="display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)]">{title}</h1>
