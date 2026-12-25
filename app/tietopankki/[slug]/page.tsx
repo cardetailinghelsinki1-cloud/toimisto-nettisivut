@@ -9,6 +9,7 @@ import ArticleCard from "@/components/article/ArticleCard";
 import AnimatedText from "@/components/ui/AnimatedText";
 import MagneticButton from "@/components/ui/MagneticButton";
 import JsonLd from "@/components/ui/JsonLd";
+import RowReveal from "@/components/ui/RowReveal";
 
 /** Sisällysluettelo: väliotsikot numeroituina ankkurilinkkeinä. */
 function Toc({ toc, className = "" }: { toc: string[]; className?: string }) {
@@ -124,7 +125,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
                 <h2 id={slugify("Usein kysyttyä")} className="display scroll-mt-28 text-[clamp(2rem,3.6vw,2.9rem)]">
                   Usein kysyttyä
                 </h2>
-                <div className="mt-8 border-t border-line">
+                <RowReveal className="mt-8 border-t border-line">
                   {a.faq.map((f) => (
                     <details key={f.q} className="group border-b border-line">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.1rem] [&::-webkit-details-marker]:hidden">
@@ -137,7 +138,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
                       <p className="-mt-1 max-w-xl pb-7 leading-relaxed text-muted">{f.a}</p>
                     </details>
                   ))}
-                </div>
+                </RowReveal>
               </section>
             )}
 
