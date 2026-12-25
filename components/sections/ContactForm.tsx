@@ -15,7 +15,7 @@ const empty: ContactData = { name: "", email: "", phone: "", company: "", curren
 const fields: { key: keyof ContactData; label: string; type?: string; required?: boolean; autoComplete?: string; placeholder?: string }[] = [
   { key: "name", label: "Nimi", required: true, autoComplete: "name", placeholder: "Etunimi Sukunimi" },
   { key: "email", label: "Sähköposti", type: "email", required: true, autoComplete: "email", placeholder: "nimi@yritys.fi" },
-  { key: "phone", label: "Puhelin", type: "tel", autoComplete: "tel", placeholder: "+358 40 123 4567" },
+  { key: "phone", label: "Puhelin", type: "tel", required: true, autoComplete: "tel", placeholder: "+358 40 123 4567" },
   { key: "company", label: "Yritys", autoComplete: "organization", placeholder: "Yritys Oy" },
 ];
 
@@ -184,9 +184,12 @@ export default function ContactForm() {
 
       <fieldset>
         <legend className="label">
-          Budjetti <span aria-hidden>*</span>
+          Paketti <span aria-hidden>*</span>
         </legend>
-        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-required aria-describedby={errors.budget && touched.budget ? "budget-virhe" : undefined}>
+        <p id="paketti-ohje" className="mt-2 text-sm text-dim">
+          Suosittelemme sinulle oikeaa pakettia suunnitteluvaiheessa.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-required aria-describedby={errors.budget && touched.budget ? "paketti-ohje budget-virhe" : "paketti-ohje"}>
           {budgets.map((b) => (
             <label key={b} className="cursor-pointer">
               <input
