@@ -41,7 +41,7 @@ type Props = {
 /** Tiivis numerorivi heron johdannon alla. */
 function HeroStats({ stats }: { stats: { value: string; label: string }[] }) {
   return (
-    <dl className="relative isolate mt-7 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 border-t border-line-strong pt-5 md:mt-9 md:max-w-none md:grid-cols-4 md:gap-x-10 md:pr-[17rem] md:pt-6 xl:pr-[21rem]">
+    <dl className="relative isolate mt-7 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 border-t border-line-strong pt-5 md:mt-9 md:max-w-[50rem] md:grid-cols-4 md:gap-x-10 md:pt-6 xl:max-w-[56rem]">
       <span
         aria-hidden
         className="pointer-events-none absolute -inset-x-10 -bottom-10 -top-4 -z-10 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.8)_0%,rgba(5,5,6,0.5)_50%,transparent_75%)]"
