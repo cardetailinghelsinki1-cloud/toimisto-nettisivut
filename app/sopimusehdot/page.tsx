@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 // [TÄYDENNÄ] Ehdot ovat luonnos. Tarkista ne ennen käyttöönottoa, mieluiten juristin kanssa.
-const updated = "20.12.2026";
+const updated = "25.12.2026";
 
 const blocks: LegalBlock[] = [
   {
@@ -73,8 +73,9 @@ const blocks: LegalBlock[] = [
           mahdolliset olemassa olevat logot ja aineistot. Asiakkaasta johtuvat viivästykset siirtävät aikataulua vastaavasti.
         </p>
         <p>
-          Asiakas saa sivustosta esikatselulinkin ennen julkaisua. Sivusto julkaistaan, kun asiakas on hyväksynyt sen. Jos asiakas ei
-          ole antanut palautetta 14 päivän kuluessa esikatselun toimittamisesta, yhtiöllä on oikeus julkaista sivusto.
+          Yhtiö esittelee sivuston asiakkaalle ennen julkaisua, ja sivustoa muokataan asiakkaan palautteen perusteella ilman
+          rajattua määrää palautekierroksia. Sivusto julkaistaan vasta, kun asiakas on hyväksynyt sen sisällön. Jos asiakas ei vastaa
+          30 päivän kuluessa sivuston esittelystä, osapuolet sopivat jatkosta erikseen.
         </p>
       </>
     ),
