@@ -96,13 +96,13 @@ function ServiceCard({
       <div
         aria-hidden
         className={`relative col-start-2 row-start-1 transition-[width,height,margin] duration-500 md:row-span-1 md:-mr-5 md:-mt-5 md:h-48 md:w-48 md:self-start ${
-          collapsed ? "max-md:row-span-2 max-md:h-16 max-md:w-16" : "-mr-5 -mt-5 h-40 w-40"
+          collapsed ? "max-md:row-span-2 max-md:h-[5.5rem] max-md:w-[5.5rem]" : "-mr-5 -mt-5 h-40 w-40"
         }`}
       >
         {/* Canvas pysyy aina samankokoisena; tiivis kortti pienentää sen vain mittakaavalla */}
         <div
           className={`absolute right-0 top-0 h-40 w-40 origin-top-right transition-transform duration-500 md:h-48 md:w-48 md:scale-100 ${
-            collapsed ? "max-md:scale-[0.4]" : "scale-100"
+            collapsed ? "max-md:scale-[0.55]" : "scale-100"
           }`}
         >
           {show3d ? (

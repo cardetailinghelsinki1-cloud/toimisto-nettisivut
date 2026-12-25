@@ -33,6 +33,8 @@ export default function IconCanvas({ icon, count, hovered, still, dpr }: Props) 
     <div ref={box} className="absolute inset-0">
       <Canvas
         dpr={dpr}
+        // Mittaa asettelukoon (ei transformia): tiivis kortti pienentää symbolia scale-arvolla
+        resize={{ offsetSize: true }}
         frameloop={still ? "demand" : visible ? "always" : "never"}
         camera={{ position: [0, 0, 3.7], fov: 35 }}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
