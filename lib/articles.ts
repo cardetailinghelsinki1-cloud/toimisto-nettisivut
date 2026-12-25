@@ -35,7 +35,7 @@ export type Category = (typeof categories)[number];
 
 export const author = {
   name: "Northglass Digital",
-  text: "Suunnittelemme, kuvaamme, rakennamme ja hoidamme palveluyritysten verkkosivut pääkaupunkiseudulla. Kirjoitamme tietopankkiin vastauksia kysymyksiin, joita asiakkaamme kysyvät meiltä useimmin.",
+  text: "Suunnittelemme, kuvaamme, rakennamme ja hoidamme palveluyritysten verkkosivut pääkaupunkiseudulla. Kirjoitamme tietopankkiin selkokielisiä oppaita verkkosivuista, näkyvyydestä ja siitä, miten sivut tuovat asiakkaita.",
 };
 
 export const articles: Article[] = [

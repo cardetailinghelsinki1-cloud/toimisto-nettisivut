@@ -40,7 +40,7 @@ export default function ArticleList({ articles, index = "02" }: { articles: Arti
           label="Artikkelit"
           id="artikkelit-otsikko"
           title="Selkeät vastaukset."
-          text="Kirjoitamme vastauksia kysymyksiin, joita palveluyrittäjät kysyvät meiltä useimmin: hinnoista, näkyvyydestä hauissa ja siitä, miten sivut tuovat asiakkaita."
+          text="Vastauksia kysymyksiin, jotka tulevat vastaan, kun palveluyritys hankkii tai uudistaa verkkosivujaan: mitä sivut maksavat, miten asiakas löytää sinut ja mikä saa kävijän ottamaan yhteyttä."
         />
 
         <div role="group" aria-label="Suodata aiheen mukaan" className="mt-14 flex flex-wrap gap-2.5">
