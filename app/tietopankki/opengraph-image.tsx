@@ -1,9 +1,9 @@
 import { ogContentType, ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Northglass Digitalin työnäytteet";
+export const alt = "Northglass Digitalin tietopankki";
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOg({ label: "Työt", title: "Näin ajattelemme." });
+  return renderOg({ label: "Tietopankki", title: "Tietoa ennen päätöstä." });
 }

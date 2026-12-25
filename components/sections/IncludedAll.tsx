@@ -1,6 +1,6 @@
 import { included, terms } from "@/lib/site";
 
-/** Kaikkiin paketteihin sisältyvät peruspilarit ja tilauksen ehdot (Työt-sivun lopussa). */
+/** Kaikkiin paketteihin sisältyvät peruspilarit ja tilauksen ehdot (Tietopankki-sivun lopussa). */
 export default function IncludedAll() {
   return (
     <section aria-labelledby="kaikki-mukana-otsikko" className="section-y border-t border-line">

@@ -16,7 +16,7 @@ type Props = { index?: string };
 
 /**
  * Paketit Base / Peak / Maximum, kytkin kuukausimaksun ja vuosimaksun välillä,
- * (Kaikkiin paketteihin sisältyvät peruspilarit: IncludedAll, Työt-sivun lopussa.)
+ * (Kaikkiin paketteihin sisältyvät peruspilarit: IncludedAll, Tietopankki-sivun lopussa.)
  */
 export default function Pricing({ index = "03" }: Props) {
   const [mode, setMode] = useState<"monthly" | "yearly">("yearly");
@@ -34,7 +34,7 @@ export default function Pricing({ index = "03" }: Props) {
   );
 
   return (
-    <section ref={root} aria-labelledby="paketit-otsikko" className="section-y border-t border-line">
+    <section ref={root} id="paketit" aria-labelledby="paketit-otsikko" className="section-y scroll-mt-20 border-t border-line">
       <div className="container-x">
         <SectionHeader
           index={index}

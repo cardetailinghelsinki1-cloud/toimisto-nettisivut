@@ -29,7 +29,7 @@ export default function TestimonialsPreview({
   testimonials,
   index = "05",
   title = "Asiakkaat omin sanoin.",
-  link = { href: "/tyot", label: "Kaikki työt" },
+  link = { href: "/tietopankki#tyonaytteet", label: "Kaikki työt" },
 }: Props) {
   const root = useRef<HTMLElement>(null);
   const [first, ...rest] = testimonials;

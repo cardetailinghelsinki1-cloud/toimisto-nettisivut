@@ -38,7 +38,7 @@ const phrases = [
   },
 ];
 
-// Valitut työt -osiossa näytetään neljä projektia (kaikki näkyvät Työt-sivulla)
+// Valitut työt -osiossa näytetään neljä projektia (kaikki näkyvät Tietopankki-sivun lopussa)
 const featured = ["saaristo-bistro", "hohde-siivous", "vire-sahko", "studio-sade"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);

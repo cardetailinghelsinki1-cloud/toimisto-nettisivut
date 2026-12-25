@@ -24,7 +24,7 @@ export const site = {
 export const navLinks = [
   { href: "/", label: "Etusivu" },
   { href: "/palvelut", label: "Palvelut" },
-  { href: "/tyot", label: "Työt" },
+  { href: "/tietopankki", label: "Tietopankki" },
   { href: "/meista", label: "Meistä" },
   { href: "/yhteystiedot", label: "Yhteystiedot" },
 ] as const;
