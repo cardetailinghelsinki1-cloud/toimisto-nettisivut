@@ -18,17 +18,17 @@ const story = [
 ];
 
 const values = [
-  { title: "Selkeys", text: "Puhumme suoraan, hinnoittelemme läpinäkyvästi ja teemme sivuja, joista kävijä löytää olennaisen heti." },
-  { title: "Laatu", text: "Viimeistelemme yksityiskohdat – typografiasta latausaikaan. Hyvä ei riitä, kun erinomainen on mahdollista." },
-  { title: "Rohkeus", text: "Emme kopioi kilpailijoita. Etsimme ratkaisun, joka erottaa sinut ja jää mieleen." },
-  { title: "Kumppanuus", text: "Olemme aina puhelun tai viestin päässä. Julkaisu ei ole loppu – kehitämme sivuja kanssasi tulosten perusteella." },
+  { title: "Selkeys", text: "Puhumme suoraan ja ymmärrettävästi, ilman vaikeita teknisiä termejä. Yksi kiinteä hinta, ei piilokuluja eikä yllätyslaskuja." },
+  { title: "Huolellisuus", text: "Viimeistelemme jokaisen yksityiskohdan, ja sivusto julkaistaan vasta, kun olet hyväksynyt kaiken. Muokkaamme niin kauan, että olet tyytyväinen." },
+  { title: "Rohkeus", text: "Emme kopioi kilpailijoita emmekä käytä valmispohjia. Etsimme ratkaisun, joka erottaa sinut ja jää asiakkaan mieleen." },
+  { title: "Kumppanuus", text: "Julkaisu ei ole loppu vaan alku. Olemme aina puhelun tai viestin päässä ja kehitämme sivujasi tulosten perusteella." },
 ];
 
 const reasons = [
-  { title: "Osaava tiimi hoitaa kaiken", text: "Suunnittelu, tekstit, kuvat, sivut, ylläpito ja jokainen muutos – puolestasi. Yksi yhteyshenkilö, ei pallottelua eri toimittajien välillä." },
-  { title: "Räätälöity, ei pohjaa", text: "Jokainen sivusto suunnitellaan alusta asti sinun yrityksellesi. Siksi se myös erottuu." },
-  { title: "Nopeat ja löydettävät", text: "Tekninen laatu, hakukoneoptimointi ja tekoälyoptimointi kuuluvat jokaiseen projektiin – eivät ole lisämaksullisia jälkiajatuksia." },
-  { title: "Yksi hinta, kaikki mukana", text: "Kiinteä kuukausi- tai vuosimaksu sisältää suunnittelun, ylläpidon, verkkotunnuksen ja tarvittavat palvelut. Ei aloitusmaksua." },
+  { title: "Yksi kumppani, ei viittä", text: "Suunnittelu, tekstit, kuvaukset, sivut, ylläpito ja jokainen muutos hoituvat meiltä. Sinulla on yksi yhteyshenkilö, eikä asioita tarvitse pallotella eri toimittajien välillä." },
+  { title: "Suunniteltu juuri sinulle", text: "Jokainen sivusto suunnitellaan alusta asti sinun yrityksellesi ja asiakkaillesi. Siksi se myös erottuu." },
+  { title: "Et maksa ennen julkaisua", text: "Ei aloitusmaksua, ja laskutus alkaa vasta, kun olet hyväksynyt sivusi ja ne on julkaistu. Kiinteä kuukausi- tai vuosimaksu kattaa kaiken muun." },
+  { title: "Lähellä, kun tarvitset", text: "Toimimme pääkaupunkiseudulla, joten tapaamme sinut ja kuvaamme tilasi tarvittaessa paikan päällä. Muutokset hoituvat soitolla tai viestillä." },
 ];
 
 export default function Page() {
