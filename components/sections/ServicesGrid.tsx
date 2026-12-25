@@ -83,24 +83,26 @@ function ServiceCard({
         if (!(e.target as HTMLElement).closest("[data-toggle]")) hovered.current = true;
       }}
       onBlur={() => (hovered.current = false)}
-      className={`card-lift group grid scroll-mt-28 grid-cols-[minmax(0,1fr)_auto] content-start overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 hover:border-line-strong hover:bg-ink-3 md:grid-rows-[auto_auto_1fr] md:p-9 ${collapsed ? "p-6" : "p-7"}`}
+      className={`card-lift group grid scroll-mt-28 content-start overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 hover:border-line-strong hover:bg-ink-3 md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_auto_1fr] md:gap-x-0 md:p-9 ${
+        collapsed ? "max-md:grid-cols-[minmax(0,1fr)_auto_auto] max-md:items-center max-md:gap-x-3 max-md:px-5 max-md:py-4" : "grid-cols-[minmax(0,1fr)_auto] p-7"
+      }`}
     >
       {/* Kiilto reunalla hoverissa */}
       <div
         aria-hidden
         className="pointer-events-none absolute -inset-px rounded-[1.75rem] opacity-0 transition-opacity duration-700 group-hover:opacity-100 [background:radial-gradient(600px_circle_at_80%_0%,rgba(255,255,255,0.07),transparent_45%)]"
       />
-      <span className="label relative col-start-1 row-start-1">{String(i + 1).padStart(2, "0")}</span>
+      <span className={`label relative col-start-1 row-start-1 md:self-start ${collapsed ? "max-md:self-end" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
       <div
         aria-hidden
-        className={`relative col-start-2 row-start-1 transition-[width,height,margin] duration-500 md:-mr-5 md:-mt-5 md:h-48 md:w-48 ${
-          collapsed ? "row-span-2 -mr-3 -mt-3 h-24 w-24 md:row-span-1" : "-mr-5 -mt-5 h-40 w-40"
+        className={`relative col-start-2 row-start-1 transition-[width,height,margin] duration-500 md:row-span-1 md:-mr-5 md:-mt-5 md:h-48 md:w-48 md:self-start ${
+          collapsed ? "max-md:row-span-2 max-md:h-16 max-md:w-16" : "-mr-5 -mt-5 h-40 w-40"
         }`}
       >
         {/* Canvas pysyy aina samankokoisena; tiivis kortti pienentää sen vain mittakaavalla */}
         <div
           className={`absolute right-0 top-0 h-40 w-40 origin-top-right transition-transform duration-500 md:h-48 md:w-48 md:scale-100 ${
-            collapsed ? "scale-[0.6]" : "scale-100"
+            collapsed ? "max-md:scale-[0.4]" : "scale-100"
           }`}
         >
           {show3d ? (
@@ -118,7 +120,7 @@ function ServiceCard({
       </div>
       <h3
         className={`display relative row-start-2 md:col-span-2 md:mt-4 md:self-auto md:text-[clamp(2.1rem,3.4vw,3.1rem)] ${
-          collapsed ? "col-span-1 mt-1 self-end text-[2rem]" : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
+          collapsed ? "max-md:col-span-1 max-md:mt-0.5 max-md:self-start max-md:text-[1.6rem] max-md:leading-[1.05]" : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
         }`}
       >
         {service.title}
@@ -130,16 +132,19 @@ function ServiceCard({
         aria-controls={bodyId}
         onClick={toggle}
         data-toggle
-        className="relative col-span-2 mt-5 flex items-center justify-between gap-4 border-t border-line pt-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg md:hidden"
+        className={`relative flex items-center justify-between gap-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg md:hidden ${
+          collapsed ? "max-md:col-start-3 max-md:row-span-2 max-md:row-start-1" : "col-span-2 mt-5 border-t border-line pt-4"
+        }`}
       >
-        {open ? "Näytä vähemmän" : "Lue lisää"}
+        {/* Tiiviissä kortissa näkyy vain plus-painike; teksti jää ruudunlukijoille */}
+        <span className={collapsed ? "max-md:sr-only" : ""}>{open ? "Näytä vähemmän" : `Lue lisää: ${service.title}`}</span>
         <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong">
           <span className="absolute h-px w-3 bg-fg" />
           <span className={`absolute h-px w-3 bg-fg transition-transform duration-500 ${open ? "rotate-0" : "rotate-90"}`} />
         </span>
       </button>
 
-      <div ref={body} id={bodyId} className={`relative col-span-2 flex-col overflow-hidden md:flex md:overflow-visible ${collapsed ? "hidden" : "flex"}`}>
+      <div ref={body} id={bodyId} className={`relative col-span-2 flex-col overflow-hidden md:flex md:overflow-visible ${collapsed ? "max-md:hidden" : "flex"}`}>
         <p className="mt-4 max-w-md leading-relaxed text-muted">{detailed ? service.description : service.short}</p>
 
         {detailed && (
