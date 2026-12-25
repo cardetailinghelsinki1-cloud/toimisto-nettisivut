@@ -19,7 +19,6 @@ export const budgets = [
   "Base – 159 €/kk tai 1 619 €/v",
   "Peak – 309 €/kk tai 2 959 €/v",
   "Maximum – 519 €/kk tai 5 289 €/v",
-  "Räätälöity / yli 5 000 €",
 ] as const;
 
 /** Arvo, kun yrityksellä ei ole tällä hetkellä verkkosivuja. */
