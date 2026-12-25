@@ -27,6 +27,13 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const pathname = usePathname();
 
+  // iOS Safari näyttää :active-tilan (painalluspalautteen) vain, jos sivulla on kosketuskuuntelija
+  useEffect(() => {
+    const noop = () => {};
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
+
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const instance = new Lenis({

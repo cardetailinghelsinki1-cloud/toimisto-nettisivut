@@ -71,7 +71,7 @@ export default function MagneticButton({
     };
   }, { scope: wrap });
 
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[0.95rem] font-medium transition-colors duration-300 ${styles[variant]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[0.95rem] font-medium press press-${variant} transition-[color,background-color,border-color,box-shadow,scale] duration-300 ${styles[variant]} ${className}`;
   const content = <span ref={inner} className="inline-flex items-center gap-2">{children}</span>;
   const external = href !== undefined && /^(tel:|mailto:|https?:)/.test(href);
 
