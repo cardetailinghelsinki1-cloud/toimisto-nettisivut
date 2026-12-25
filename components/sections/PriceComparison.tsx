@@ -1,4 +1,13 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Hintavertailu: mitä asiakas joutuisi hankkimaan erikseen vs. mitä kiinteä hinta kattaa. */
 const rows: [string, string][] = [
@@ -19,6 +28,26 @@ function Check() {
 }
 
 export default function PriceComparison({ index = "04" }: { index?: string }) {
+  const table = useRef<HTMLDivElement>(null);
+
+  // Taulukko tulee esiin rivi kerrallaan: kehys ensin, sitten rivit ylhäältä alas
+  useGSAP(
+    () => {
+      if (prefersReducedMotion() || !table.current) return;
+      const rows = table.current.querySelectorAll("tr");
+      gsap
+        .timeline({ scrollTrigger: { trigger: table.current, start: "top 82%", once: true } })
+        .fromTo(table.current, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" })
+        .fromTo(
+          rows,
+          { opacity: 0, y: 22, filter: "blur(6px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out", stagger: 0.14, clearProps: "transform,filter" },
+          0.1,
+        );
+    },
+    { scope: table },
+  );
+
   return (
     <section aria-labelledby="vertailu-otsikko" className="section-y border-t border-line">
       <div className="container-x">
@@ -29,7 +58,7 @@ export default function PriceComparison({ index = "04" }: { index?: string }) {
           text="Hinta kattaa työn, jonka tavallisesti hankkisit 4–5 eri toimittajalta – ja jokaisen muutoksen, jonka tarvitset sivustosi elinkaaren aikana."
           id="vertailu-otsikko"
         />
-        <div data-box className="card-lift card-lift-sm mt-16 overflow-hidden rounded-[1.75rem] border border-line hover:border-line-strong">
+        <div ref={table} className="card-lift card-lift-sm mt-16 overflow-hidden rounded-[1.75rem] border border-line hover:border-line-strong">
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">Vertailu: palvelut erikseen hankittuna ja Northglassilla</caption>
             <thead>

@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { projects } from "@/lib/projects";
 import PageHero from "@/components/sections/PageHero";
 import ProjectsGrid from "@/components/sections/ProjectsGrid";
+import IncludedAll from "@/components/sections/IncludedAll";
 
 export const metadata = pageMetadata({
   title: "Työnäytteet",
@@ -26,6 +27,7 @@ export default function Page() {
         intro="Konsepteja eri toimialoille: miltä palveluyrityksen sivusto voi näyttää, kun se suunnitellaan alusta asti juuri sille. Jokainen niistä on rakennettu samaan tavoitteeseen: että kävijästä tulee asiakas."
       />
       <ProjectsGrid projects={projects} index="02" />
+      <IncludedAll />
     </>
   );
 }

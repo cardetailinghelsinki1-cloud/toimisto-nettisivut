@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { zoomNavigate } from "@/lib/zoomNavigate";
 import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -20,8 +18,6 @@ type Props = {
   /** Lomakkeen lähetyspainike */
   type?: "button" | "submit";
   disabled?: boolean;
-  /** Sisäinen linkki avautuu "painikkeen läpi" -siirtymällä */
-  zoom?: boolean;
 };
 
 const styles = {
@@ -43,9 +39,7 @@ export default function MagneticButton({
   ariaExpanded,
   type = "button",
   disabled,
-  zoom = false,
 }: Props) {
-  const router = useRouter();
   const wrap = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);
 
@@ -90,20 +84,7 @@ export default function MagneticButton({
       ) : external ? (
         <a href={href} className={cls} onClick={onClick} aria-label={ariaLabel}>{content}</a>
       ) : (
-        <Link
-          href={href}
-          className={cls}
-          aria-label={ariaLabel}
-          onClick={(e) => {
-            onClick?.();
-            if (!zoom || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            e.preventDefault();
-            zoomNavigate(e.currentTarget, href, router);
-          }}
-        >
-          {content}
-        </Link>
+        <Link href={href} className={cls} onClick={onClick} aria-label={ariaLabel}>{content}</Link>
       )}
     </span>
   );
