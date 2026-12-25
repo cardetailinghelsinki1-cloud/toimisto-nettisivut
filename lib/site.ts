@@ -52,10 +52,10 @@ export const services: Service[] = [
   {
     slug: "verkkosivut",
     title: "Verkkosivut",
-    short: "Näyttävät ja nopeat sivut, jotka tekevät kävijästä asiakkaan.",
+    short: "Sivusto, joka on suunniteltu yhteen tehtävään: tuomaan sinulle asiakkaita.",
     description:
-      "Suunnittelemme ja rakennamme sivuston juuri sinun yrityksellesi. Se latautuu hetkessä, näyttää hyvältä jokaisella näytöllä ja ohjaa kävijän varaamaan, soittamaan tai pyytämään tarjouksen.",
-    tags: ["UI-suunnittelu", "Next.js", "Animaatiot"],
+      "Suunnittelemme ja rakennamme sivustosi alusta asti juuri sinun yrityksellesi, ilman valmispohjia. Se latautuu hetkessä, toimii jokaisella näytöllä ja ohjaa kävijän soittamaan, varaamaan tai pyytämään tarjouksen. Kun haluat muuttaa jotain, soitto tai viesti riittää.",
+    tags: ["Räätälöity", "Mobiili", "Yhteydenotot"],
     deliverables: [
       "Räätälöity ulkoasu ilman valmispohjia",
       "Mobiili ensin – puhelimesta tablettiin ja tietokoneeseen",
@@ -67,10 +67,10 @@ export const services: Service[] = [
   {
     slug: "brandi",
     title: "Brändi ja ilme",
-    short: "Logo, värit ja typografia, jotka kertovat kuka olet.",
+    short: "Yhtenäinen ilme, josta asiakas tunnistaa sinut ja muistaa sinut.",
     description:
-      "Rakennamme visuaalisen identiteetin, joka erottuu kilpailijoista ja näkyy yhtenäisenä koko sivustollasi.",
-    tags: ["Art direction", "Logo", "Typografia"],
+      "Rakennamme yrityksellesi ilmeen, joka erottuu kilpailijoista ja näkyy samanlaisena kaikkialla, sivuilta somekuviin. Peak-paketissa viimeistelemme logosi, ja Maximum-paketissa suunnittelemme koko brändi-ilmeen logosta väreihin ja fontteihin.",
+    tags: ["Logo", "Värit", "Tunnistettavuus"],
     deliverables: [
       "Ilmeen soveltaminen koko sivustolle",
       "Logon viimeistely (Peak)",
@@ -82,10 +82,10 @@ export const services: Service[] = [
   {
     slug: "hakukoneoptimointi",
     title: "Hakukoneoptimointi ja ylläpito",
-    short: "Näkyvyyttä Googlessa ja sivut, jotka pysyvät kunnossa.",
+    short: "Löydyt Googlesta, kun asiakas etsii, ja sivusi pysyvät aina kunnossa.",
     description:
-      "Teknisesti kunnossa oleva sivusto ja säännöllinen ylläpito. Sinä keskityt liiketoimintaan, me pidämme sivut iskussa.",
-    tags: ["SEO", "Raportointi", "Ylläpito"],
+      "Rakennamme sivuston niin, että Google ymmärtää, mitä teet ja missä. Huolehdimme päivityksistä, varmuuskopioista ja tietoturvasta puolestasi, joten sinun ei tarvitse ajatella sivuja lainkaan. Peak- ja Maximum-paketeissa näet raporteista, kuinka moni sivuillasi käy ja ottaa yhteyttä.",
+    tags: ["Google", "Ylläpito", "Raportit"],
     deliverables: [
       "Tekninen hakukoneoptimointi",
       "Päivitykset, varmuuskopiot ja tietoturva",
@@ -97,10 +97,10 @@ export const services: Service[] = [
   {
     slug: "tekoalyoptimointi",
     title: "Tekoälyoptimointi",
-    short: "Löydy myös ChatGPT:n, Clauden ja Googlen tekoälyvastauksista.",
+    short: "Kun asiakas kysyy tekoälyltä suositusta, vastauksessa näkyy sinun yrityksesi.",
     description:
-      "Yhä useampi etsii palveluita tekoälyltä. Rakennamme sisällön ja rakenteen niin, että tekoälyhaut ymmärtävät ja suosittelevat yritystäsi. Sisältyy Peak- ja Maximum-paketteihin.",
-    tags: ["AI-haku", "Rakenteinen data", "Sisältö"],
+      "Yhä useampi kysyy palvelusuositukset suoraan ChatGPT:ltä tai Googlen tekoälyltä. Muokkaamme sivustosi sisällön ja rakenteen sellaisiksi, että tekoäly ymmärtää palvelusi ja osaa suositella niitä. Sisältyy Peak- ja Maximum-paketteihin.",
+    tags: ["ChatGPT", "Google AI", "Suosittelu"],
     deliverables: [
       "Rakenteinen data (schema.org)",
       "Tekoälylle selkeä sisältörakenne",
@@ -112,10 +112,10 @@ export const services: Service[] = [
   {
     slug: "kuvaukset",
     title: "Tilakuvaukset",
-    short: "Valokuvat ja videot liiketilastasi suoraan sivuille.",
+    short: "Oikeat kuvat ja videot sinun tiloistasi ja palveluistasi, ei kuvapankista.",
     description:
-      "Kuvaamme liiketilasi, palvelusi ja tunnelman paikan päällä – projektin alussa ja aina, kun haluat päivittää sivujen kuvia. Kuvaukset sisältyvät Peak- ja Maximum-paketteihin ilman lisäkustannuksia.",
-    tags: ["Valokuvaus", "Video", "Tunnelma"],
+      "Tulemme paikan päälle ja kuvaamme tilasi, palvelusi ja tunnelman, joka erottaa sinut muista. Kuvaamme projektin alussa ja aina, kun haluat päivittää kuvia. Kuvaukset sisältyvät Peak- ja Maximum-paketteihin ilman lisämaksua.",
+    tags: ["Valokuvat", "Video", "Paikan päällä"],
     deliverables: [
       "Kuvaukset aina tarvittaessa (Peak ja Maximum)",
       "Laajempi esittelyvideo palvelusta tai tiloista (Maximum)",
@@ -128,10 +128,10 @@ export const services: Service[] = [
   {
     slug: "avaimet-kateen",
     title: "Avaimet käteen",
-    short: "Yksi kumppani hoitaa kaiken puolestasi – ideasta julkaisuun ja sen jälkeen.",
+    short: "Yksi kumppani viiden eri tekijän sijaan, ja kaikki hoituu puolestasi.",
     description:
-      "Hoidamme koko kokonaisuuden: verkkotunnuksen, ilmeen, sisällöt, kuvat, sivut ja ylläpidon. Sinun ei tarvitse huolehtia mistään – olemme aina puhelun tai viestin päässä.",
-    tags: ["Kumppanuus", "Verkkotunnus", "Kokonaisuus"],
+      "Verkkotunnus, ilme, tekstit, kuvat, sivut ja ylläpito tulevat yhdeltä kumppanilta yhdellä kiinteällä hinnalla. Sinulla on yksi yhteyshenkilö, joka vastaa puhelimeen myös silloin, kun tarvitset muutosta heti.",
+    tags: ["Yksi kumppani", "Kiinteä hinta", "Kokonaisuus"],
     deliverables: [
       "Yksi yhteyshenkilö koko projektille",
       "Verkkotunnus nimiisi, hosting ja varmuuskopiot",
