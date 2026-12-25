@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { prefersReducedMotion } from "@/lib/motion";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export type FaqItem = { q: string; a: string };
 
@@ -69,6 +72,27 @@ export default function Faq({ items, index = "05", title = "Usein kysyttyä.", i
   const [all, setAll] = useState(false);
   const list = useRef<HTMLUListElement>(null);
   const extra = items.length - initial;
+
+  // Kysymykset tulevat esiin rivi kerrallaan, kuten hintavertailun taulukko
+  useGSAP(
+    () => {
+      const ul = list.current;
+      if (prefersReducedMotion() || !ul) return;
+      const rows = [...ul.querySelectorAll<HTMLElement>("[data-faq-item]")].filter((r) => !r.hidden);
+      // CSS:n hover-siirtymä ei saa hidastaa sisääntuloa
+      gsap.set(rows, { transition: "none" });
+      gsap
+        .timeline({ scrollTrigger: { trigger: ul, start: "top 82%", once: true } })
+        .fromTo(ul, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" })
+        .fromTo(
+          rows,
+          { opacity: 0, y: 22, filter: "blur(6px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out", stagger: 0.14, clearProps: "transform,filter,opacity,transition" },
+          0.1,
+        );
+    },
+    { scope: list },
+  );
 
   // Kun lista laajenee tai supistuu, sivun korkeus muuttuu → skrolliefektit lasketaan uudelleen
   const first = useRef(true);
