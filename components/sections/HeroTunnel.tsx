@@ -364,7 +364,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/90 to-transparent" />
 
         {/* Johdanto (h1) */}
-        <div data-intro className="container-x isolate absolute inset-x-0 bottom-[12vh] z-10 md:bottom-[14vh]">
+        <div data-intro className="container-x isolate absolute inset-x-0 bottom-[12vh] z-10 md:bottom-[9vh]">
           <div
             aria-hidden
             className="pointer-events-none absolute -inset-x-10 -bottom-16 -top-24 -z-10 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.86)_0%,rgba(5,5,6,0.6)_50%,transparent_76%)] md:-left-24 md:right-[18%] md:bg-[radial-gradient(ellipse_at_38%_50%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.66)_52%,transparent_78%)]"
@@ -403,7 +403,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         ))}
 
         {/* Skrollausvihje ja edistymispalkki */}
-        <div data-scrollhint className="absolute bottom-6 right-[var(--gutter)] z-10 hidden items-center gap-3 md:flex">
+        <div data-scrollhint className="absolute bottom-[9vh] right-[var(--gutter)] z-10 hidden items-end gap-3 md:flex">
           <span className="label">Skrollaa ja sukella sisään</span>
           <span aria-hidden className="relative h-10 w-px overflow-hidden bg-line">
             <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-fg" />
