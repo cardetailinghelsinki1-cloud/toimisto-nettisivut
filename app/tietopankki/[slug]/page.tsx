@@ -146,11 +146,13 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
             {/* Kirjoittaja */}
             <div className="mt-20 flex gap-5 border-t border-line pt-8">
               <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line-strong font-serif text-2xl">
-                N
+                {author.initials}
               </span>
               <div>
                 <p className="label">Kirjoittaja</p>
-                <p className="mt-2 text-[1.05rem]">{author.name}</p>
+                <p className="mt-2 text-[1.05rem]">
+                  {author.name} <span className="text-dim">· {author.role}</span>
+                </p>
                 <p className="mt-2 max-w-lg text-[0.95rem] leading-relaxed text-muted">{author.text}</p>
               </div>
             </div>
@@ -211,7 +213,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
           inLanguage: "fi",
           mainEntityOfPage: url,
           url,
-          author: { "@type": "Organization", name: site.name, url: site.url },
+          author: { "@type": "Person", name: author.name, worksFor: { "@id": `${site.url}/#yritys` } },
           publisher: { "@id": `${site.url}/#yritys` },
           articleSection: a.category,
         }}

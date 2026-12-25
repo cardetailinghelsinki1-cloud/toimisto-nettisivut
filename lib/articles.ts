@@ -34,8 +34,10 @@ export const categories = ["Hinnat", "Verkkosivut", "Hakukoneet", "Tekoälynäky
 export type Category = (typeof categories)[number];
 
 export const author = {
-  name: "Northglass Digital",
-  text: "Suunnittelemme, kuvaamme, rakennamme ja hoidamme palveluyritysten verkkosivut pääkaupunkiseudulla. Kirjoitamme tietopankkiin selkokielisiä oppaita verkkosivuista, näkyvyydestä ja siitä, miten sivut tuovat asiakkaita.",
+  name: "Hermanni Karvinen",
+  initials: "HK",
+  role: "Northglass Digital",
+  text: "Northglass Digital suunnittelee, kuvaa, rakentaa ja hoitaa palveluyritysten verkkosivut pääkaupunkiseudulla. Hermanni kirjoittaa tietopankkiin selkokielisiä oppaita verkkosivuista, näkyvyydestä ja siitä, miten sivut tuovat asiakkaita.",
 };
 
 export const articles: Article[] = [
