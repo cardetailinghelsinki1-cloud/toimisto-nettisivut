@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -12,6 +12,72 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export type Step = { title: string; text: string; duration: string; points: string[] };
 
 type Props = { steps: Step[]; index?: string };
+
+/** Vaiheen laatikko. Puhelimella aluksi vain muutama rivi; "Lue lisää" avaa koko sisällön. */
+function StepBox({ step, i }: { step: Step; i: number }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const id = `vaihe-${i + 1}-sisalto`;
+
+  const toggle = () => {
+    const el = wrap.current;
+    const reduced = prefersReducedMotion();
+    if (!el || reduced) {
+      setOpen((v) => !v);
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      return;
+    }
+    if (!open) {
+      const from = el.offsetHeight;
+      setOpen(true);
+      requestAnimationFrame(() => {
+        gsap.fromTo(el, { height: from }, { height: "auto", duration: 0.7, ease: "expo.out", clearProps: "height", onComplete: () => ScrollTrigger.refresh() });
+      });
+    } else {
+      const from = el.offsetHeight;
+      setOpen(false);
+      requestAnimationFrame(() => {
+        const to = el.offsetHeight;
+        gsap.fromTo(el, { height: from }, { height: to, duration: 0.5, ease: "power3.inOut", clearProps: "height", onComplete: () => ScrollTrigger.refresh() });
+      });
+    }
+  };
+
+  return (
+    <div data-box className="process-box rounded-[1.5rem] border border-line bg-ink-2 p-6 md:mt-9 md:p-8">
+      <div
+        ref={wrap}
+        id={id}
+        className={`overflow-hidden md:max-h-none md:overflow-visible md:[mask-image:none] ${
+          open ? "" : "max-h-[5.25rem] [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+        }`}
+      >
+        <p className="text-[1.05rem] leading-relaxed text-muted">{step.text}</p>
+        <ul className="mt-6 grid gap-2.5">
+          {step.points.map((p) => (
+            <li key={p} className="flex gap-3 text-[0.97rem]">
+              <span aria-hidden className="mt-[0.6em] h-px w-3 shrink-0 bg-fg/60" />
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={toggle}
+        className="mt-4 flex w-full items-center justify-between gap-4 border-t border-line pt-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg md:hidden"
+      >
+        {open ? "Näytä vähemmän" : "Lue lisää"}
+        <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong">
+          <span className="absolute h-px w-3 bg-fg" />
+          <span className={`absolute h-px w-3 bg-fg transition-transform duration-500 ${open ? "rotate-0" : "rotate-90"}`} />
+        </span>
+      </button>
+    </div>
+  );
+}
 
 /** Työprosessi skrollin mukaan etenevänä aikajanana: viiva täyttyy ja vaiheet syttyvät. */
 export default function ProcessTimeline({ steps, index = "04" }: Props) {
@@ -81,17 +147,7 @@ export default function ProcessTimeline({ steps, index = "04" }: Props) {
                 <p className="label">Vaihe {String(i + 1).padStart(2, "0")} · {s.duration}</p>
                 <h3 className="display mt-4 text-[clamp(2.4rem,5vw,4.4rem)]">{s.title}</h3>
               </div>
-              <div data-box className="process-box rounded-[1.5rem] border border-line bg-ink-2 p-6 md:mt-9 md:p-8">
-                <p className="text-[1.05rem] leading-relaxed text-muted">{s.text}</p>
-                <ul className="mt-6 grid gap-2.5">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex gap-3 text-[0.97rem]">
-                      <span aria-hidden className="mt-[0.6em] h-px w-3 shrink-0 bg-fg/60" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <StepBox step={s} i={i} />
             </li>
           ))}
         </ol>
