@@ -107,7 +107,8 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
             <Toc toc={toc} className="sticky top-28" />
           </aside>
 
-          <div className="max-w-[44rem]">
+          {/* min-w-0: leveä taulukko ei saa venyttää palstaa (ja koko sivua) puhelimen näyttöä leveämmäksi */}
+          <div className="min-w-0 max-w-[44rem]">
             {/* Lyhyt vastaus heti alkuun */}
             <div className="rounded-[1.75rem] border border-line-strong bg-ink-2 p-7 md:p-9">
               <p className="label text-fg">Lyhyt vastaus</p>
