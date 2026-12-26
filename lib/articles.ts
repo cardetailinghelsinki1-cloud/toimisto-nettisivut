@@ -45,14 +45,14 @@ export const articles: Article[] = [
     slug: "mita-verkkokumppani-tuo-palveluyritykselle",
     title: "Mitä verkkokumppani tuo palveluyritykselle – ja mitä jää saamatta ilman",
     excerpt:
-      "Millaisista tilanteista palveluyritykset tulevat asiakkaiksemme, mitä muutamme ja mihin muutokset voivat parhaimmillaan johtaa. Kerroimme myös, mitä menetät, jos sivut jäävät hoitamatta.",
+      "Millaisista tilanteista palveluyritykset tulevat asiakkaiksemme, mitä muutamme ja mihin muutokset voivat parhaimmillaan johtaa. Kerromme myös, mitä menetät, jos sivut jäävät hoitamatta.",
     category: "Verkkosivut",
     date: "2026-12-26",
     short:
       "Verkkokumppani hoitaa sivut, näkyvyyden ja muutokset puolestasi yhdellä kiinteällä hinnalla. Parhaimmillaan sivut tuovat yhteydenottoja, saavat yrityksen näyttämään siltä tasolta kuin työ on ja vapauttavat sinun aikasi asiakkaille. Ilman toimivia sivuja asiakkaita menetetään huomaamatta: ne valitsevat kilpailijan, eikä siitä jää jälkeä mihinkään.",
     body: [
       { t: "p", text: "Useimmat palveluyrittäjät eivät halua verkkosivuja. He haluavat lisää oikeanlaisia asiakkaita, vähemmän turhaa työtä ja yrityksen, joka näyttää ulospäin yhtä ammattimaiselta kuin se on. Verkkosivut ovat keino, eivät tavoite." },
-      { t: "p", text: "Tässä artikkelissa kerroimme suoraan, millaisista tilanteista yritykset tulevat asiakkaiksemme, mitä teemme ja mihin muutokset voivat parhaimmillaan johtaa. Kerroimme myös, mitä menetät, jos sivut jäävät hoitamatta. Tulosta emme voi luvata, koska siihen vaikuttavat myös palvelusi, hintasi ja kilpailutilanne. Polun voimme kertoa." },
+      { t: "p", text: "Tässä artikkelissa kerromme suoraan, millaisista tilanteista yritykset tulevat asiakkaiksemme, mitä teemme ja mihin muutokset voivat parhaimmillaan johtaa. Kerromme myös, mitä menetät, jos sivut jäävät hoitamatta. Tulosta emme voi luvata, koska siihen vaikuttavat myös palvelusi, hintasi ja kilpailutilanne. Polun voimme kertoa." },
       { t: "h2", text: "Millaisista tilanteista asiakkaamme tulevat?" },
       { t: "p", text: "Lähtötilanteet toistuvat yllättävän samanlaisina alasta riippumatta. Moni tunnistaa itsensä useammasta kohdasta." },
       {
@@ -132,13 +132,13 @@ export const articles: Article[] = [
     slug: "verkkosivujen-hinta",
     title: "Paljonko verkkosivut maksavat palveluyritykselle?",
     excerpt:
-      "Kertahinta, kuukausimaksu vai tee se itse? Avasimme, mistä verkkosivujen hinta koostuu ja mitkä kulut jäävät usein huomaamatta.",
+      "Kertahinta, kuukausimaksu vai tee se itse? Avaamme, mistä verkkosivujen hinta koostuu ja mitkä kulut jäävät usein huomaamatta.",
     category: "Hinnat",
     date: "2026-12-25",
     short:
       "Hinta riippuu siitä, mitä kaikkea sivuihin kuuluu. Pelkkä sivujen rakentaminen on vain osa kokonaisuutta: tekstit, kuvat, ylläpito, palvelin, verkkotunnus ja muutokset maksavat myös. Vertaa siksi aina kokonaiskustannusta muutaman vuoden ajalta, älä pelkkää aloitushintaa.",
     body: [
-      { t: "p", text: "Verkkosivujen hintaa on vaikea verrata, koska tarjoukset sisältävät keskenään aivan eri asioita. Yksi tarjous kattaa pelkän ulkoasun, toinen myös tekstit, kuvat ja vuosien ylläpidon. Tässä artikkelissa kävimme läpi, mistä hinta koostuu ja miten vertaat tarjouksia reilusti." },
+      { t: "p", text: "Verkkosivujen hintaa on vaikea verrata, koska tarjoukset sisältävät keskenään aivan eri asioita. Yksi tarjous kattaa pelkän ulkoasun, toinen myös tekstit, kuvat ja vuosien ylläpidon. Tässä artikkelissa käymme läpi, mistä hinta koostuu ja miten vertaat tarjouksia reilusti." },
       { t: "h2", text: "Mistä verkkosivujen hinta koostuu?" },
       { t: "p", text: "Palveluyrityksen sivusto koostuu useammasta osasta. Kaikki eivät näy tarjouksessa omana rivinään, mutta jokainen niistä maksaa jollekulle – joko sinulle rahana tai omana aikanasi." },
       {
@@ -225,7 +225,7 @@ export const articles: Article[] = [
     slug: "miksi-kavija-ei-ota-yhteytta",
     title: "Miksi kävijä ei ota yhteyttä? 7 yleistä syytä palveluyrityksen sivuilla",
     excerpt:
-      "Sivuilla käy ihmisiä, mutta puhelin ei soi. Kävimme läpi seitsemän yleistä syytä ja kerroimme, miten korjaat ne.",
+      "Sivuilla käy ihmisiä, mutta puhelin ei soi. Käymme läpi seitsemän yleistä syytä ja kerromme, miten korjaat ne.",
     category: "Verkkosivut",
     date: "2026-12-25",
     short:
@@ -288,7 +288,7 @@ export const articles: Article[] = [
     slug: "nakyvyys-tekoalyhauissa",
     title: "Näin yrityksesi löytyy, kun asiakas kysyy tekoälyltä",
     excerpt:
-      "Yhä useampi kysyy suosituksia ChatGPT:ltä tai Googlen tekoälyvastauksista. Kerroimme, miten tekoäly valitsee suosittelemansa yritykset ja mitä voit tehdä.",
+      "Yhä useampi kysyy suosituksia ChatGPT:ltä tai Googlen tekoälyvastauksista. Kerromme, miten tekoäly valitsee suosittelemansa yritykset ja mitä voit tehdä.",
     category: "Tekoälynäkyvyys",
     date: "2026-12-25",
     short:
