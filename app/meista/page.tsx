@@ -6,7 +6,7 @@ import WhyUs from "@/components/sections/WhyUs";
 export const metadata = pageMetadata({
   title: "Meistä",
   description:
-    "Tiedämme, miltä kiireisen palveluyrityksen arki tuntuu. Siksi teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi.",
+    "Northglass Digital on helsinkiläinen verkkosivutoimisto palveluyrityksille. Tiedämme, miltä kiireisen palveluyrityksen arki tuntuu – siksi teemme verkkosivuista toimivan kasvukanavan ja hoidamme ne puolestasi.",
   path: "/meista",
 });
 
@@ -38,7 +38,7 @@ export default function Page() {
         index="01"
         label="Meistä"
         title="Enemmän kuin nettisivut."
-        intro="Teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi, koska tiedämme, ettei kiireisen yrittäjän päivässä ole siihen ylimääräisiä tunteja."
+        intro="Olemme helsinkiläinen verkkosivutoimisto. Teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi, koska tiedämme, ettei kiireisen yrittäjän päivässä ole siihen ylimääräisiä tunteja."
         meta={[
           ["Kotipaikka", "Helsinki"],
           ["Tiimisi", "2–3 henkeä"],
