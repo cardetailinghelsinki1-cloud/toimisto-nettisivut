@@ -53,7 +53,7 @@ export default function DepthTitle({ className, children }: { className?: string
   );
 
   return (
-    <div ref={el} className={className}>
+    <div ref={el} data-depth-title className={className}>
       {children}
     </div>
   );

@@ -130,7 +130,7 @@ export default function ThankYou() {
         </div>
       </section>
 
-      <DepthField mobileOnly>
+      <DepthField mobileOnly extras>
       <section aria-labelledby="askeleet-otsikko" className="section-y border-t border-line">
         <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -187,6 +187,7 @@ export default function ThankYou() {
               <Tag
                 key={c.title}
                 href={c.href}
+                data-depth
                 className="card-lift card-lift-sm group flex flex-col rounded-[1.5rem] border border-line-strong bg-ink-2 p-7 md:p-8"
               >
                 <p className="label">{c.label}</p>

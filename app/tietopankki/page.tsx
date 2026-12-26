@@ -31,7 +31,7 @@ export default function Page() {
         title="Tietoa ennen päätöstä."
         intro="Oppaita ja vastauksia palveluyrittäjälle: mitä verkkosivut maksavat, miten asiakas löytää sinut ja mikä saa kävijän ottamaan yhteyttä. Selkokielellä, ilman teknisiä termejä."
       />
-      <DepthField mobileOnly>
+      <DepthField mobileOnly extras>
       <ArticleList articles={articles} index="02" />
       <Dictionary index="03" />
       <div id="tyonaytteet" className="scroll-mt-20 border-t border-line">

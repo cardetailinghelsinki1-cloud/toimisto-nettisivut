@@ -60,7 +60,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
   return (
     <>
       {/* Puhelimella syvyys kuten etusivulla; koneella sivu ennallaan */}
-      <DepthField mobileOnly>
+      <DepthField mobileOnly extras>
       <article>
         {/* Otsikko ja tiedot */}
         <header className="relative overflow-hidden">
@@ -113,7 +113,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
           {/* min-w-0: leveä taulukko ei saa venyttää palstaa (ja koko sivua) puhelimen näyttöä leveämmäksi */}
           <div className="min-w-0 max-w-[44rem]">
             {/* Lyhyt vastaus heti alkuun */}
-            <div className="rounded-[1.75rem] border border-line-strong bg-ink-2 p-7 md:p-9">
+            <div data-depth className="rounded-[1.75rem] border border-line-strong bg-ink-2 p-7 md:p-9">
               <p className="label text-fg">Lyhyt vastaus</p>
               <p className="mt-4 text-[1.15rem] leading-[1.7] md:text-[1.22rem]">{a.short}</p>
             </div>
@@ -147,7 +147,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
             )}
 
             {/* Kirjoittaja */}
-            <div className="mt-20 flex gap-5 border-t border-line pt-8">
+            <div data-depth className="mt-20 flex gap-5 border-t border-line pt-8">
               <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line-strong font-serif text-2xl">
                 {author.initials}
               </span>

@@ -13,6 +13,7 @@ export default function WhyUs({ reasons, index = "04" }: Props) {
           {reasons.map((r, i) => (
             <li
               key={r.title}
+              data-depth
               className="group grid gap-4 border-b border-line py-10 transition-colors duration-500 hover:bg-white/[0.02] md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)] md:items-baseline md:gap-10"
             >
               <span className="font-mono text-xs tracking-[0.16em] text-dim">{String(i + 1).padStart(2, "0")}</span>

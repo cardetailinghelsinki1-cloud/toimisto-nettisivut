@@ -143,6 +143,7 @@ export default function ArticleBody({ blocks }: { blocks: Block[] }) {
             return (
               <aside
                 key={i}
+                data-depth
                 className="mt-10 rounded-2xl border border-line-strong bg-ink-2 p-6 md:p-7"
               >
                 <p className="label text-fg">{b.title}</p>
@@ -151,7 +152,7 @@ export default function ArticleBody({ blocks }: { blocks: Block[] }) {
             );
           case "dodont":
             return (
-              <div key={i} className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div key={i} data-depth className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line p-5">
                   <p className="label">✕ Vältä</p>
                   <p className="mt-2.5 leading-relaxed text-dim">{b.dont}</p>

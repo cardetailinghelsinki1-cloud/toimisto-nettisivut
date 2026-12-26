@@ -20,7 +20,7 @@ export default function Page() {
         title="Aloitetaan projektisi."
         intro="Kerro lyhyesti, mitä tarvitset. Palaamme yhden arkipäivän sisällä ja ehdotamme sopivinta ratkaisua – ilman sitoumuksia."
       />
-      <DepthField mobileOnly>
+      <DepthField mobileOnly extras>
       <section aria-labelledby="lomake-otsikko" className="section-y pt-0">
         <div className="container-x grid gap-16 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
           <aside className="lg:sticky lg:top-28 lg:self-start">

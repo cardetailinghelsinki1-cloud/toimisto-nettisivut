@@ -22,7 +22,16 @@ const DEPTH = 1600;
  * `mobileOnly`: syvyys vain puhelimella ja tabletilla, koneella sivu pysyy ennallaan.
  * Sisällä olevat osio-otsikot (DepthTitle) nousevat syvyydestä.
  */
-export default function DepthField({ children, mobileOnly = false }: { children: ReactNode; mobileOnly?: boolean }) {
+export default function DepthField({
+  children,
+  mobileOnly = false,
+  extras = false,
+}: {
+  children: ReactNode;
+  mobileOnly?: boolean;
+  /** Puhelimella myös otsikot (h2), kortit ([data-box]) ja korostetut laatikot ([data-depth]) nousevat syvyydestä */
+  extras?: boolean;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -34,8 +43,28 @@ export default function DepthField({ children, mobileOnly = false }: { children:
     if (!ctx) return;
 
     const reduced = prefersReducedMotion();
+
+    // Puhelin ja tabletti: sisältö nousee syvyydestä vierityksen tahdissa (kuten hintakortit)
+    const mm = gsap.matchMedia();
+    if (extras && !reduced) {
+      mm.add("(max-width: 1023px)", () => {
+        const els = Array.from(el.querySelectorAll<HTMLElement>("h2, [data-box], [data-depth]")).filter(
+          (e) => !e.closest("[data-depth-title]") && !e.closest("[data-pkg]") && !(e.parentElement?.closest("[data-box], [data-depth]")),
+        );
+        els.forEach((e) => {
+          const heading = e.tagName === "H2";
+          // CSS-siirtymä ei saa kilpailla vierityksen kanssa (fromTo lukee arvot itse)
+          gsap.set(e, { transition: "none" });
+          gsap.fromTo(
+            e,
+            { z: heading ? -260 : -400, transformPerspective: 900, opacity: heading ? 0.3 : 0 },
+            { z: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: e, start: "top 98%", end: "top 65%", scrub: 0.6 } },
+          );
+        });
+      });
+    }
     // Vain puhelin -tilassa koneella ei piirretä mitään
-    if (mobileOnly && window.matchMedia("(min-width: 1024px)").matches) return;
+    if (mobileOnly && window.matchMedia("(min-width: 1024px)").matches) return () => mm.revert();
     const small = window.matchMedia("(max-width: 767px)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
     const count = small ? 120 : 320;
@@ -182,16 +211,17 @@ export default function DepthField({ children, mobileOnly = false }: { children:
     document.addEventListener("visibilitychange", onVis);
 
     return () => {
+      mm.revert();
       stop();
       io.disconnect();
       st.kill();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [mobileOnly]);
+  }, [mobileOnly, extras]);
 
   return (
-    <div ref={wrap} className="relative [overflow-x:clip]">
+    <div ref={wrap} data-depth-boxes={extras ? "" : undefined} className="relative [overflow-x:clip]">
       <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 z-0 opacity-0" />
       <DepthMode.Provider value={mobileOnly ? "mobile" : "all"}>
         <div className="relative z-[1]">{children}</div>

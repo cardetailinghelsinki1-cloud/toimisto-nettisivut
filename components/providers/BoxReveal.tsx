@@ -19,7 +19,7 @@ export default function BoxReveal() {
     if (prefersReducedMotion()) return;
     // Puhelimella syvyysanimaation saavat laatikot ([data-box-phone-off]) jätetään tälle väliin
     const phone = window.matchMedia("(max-width: 1023px)").matches;
-    const boxes = gsap.utils.toArray<HTMLElement>("[data-box]").filter((b) => !(phone && b.hasAttribute("data-box-phone-off")));
+    const boxes = gsap.utils.toArray<HTMLElement>("[data-box]").filter((b) => !(phone && (b.hasAttribute("data-box-phone-off") || b.closest("[data-depth-boxes]"))));
     if (!boxes.length) return;
     gsap.set(boxes, { opacity: 0, y: 70, scale: 0.94, filter: "blur(8px)" });
     const triggers = ScrollTrigger.batch(boxes, {
