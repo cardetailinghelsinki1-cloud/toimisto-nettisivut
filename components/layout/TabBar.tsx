@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { navLinks } from "@/lib/site";
 
+/** Alapalkin sivut: Yhteystiedot jää pois, koska yläpalkin Aloita projekti -painike vie sinne. */
+const tabs = navLinks.filter((l) => l.href !== "/yhteystiedot");
+
 /** Välilehtien kuvakkeet (24 × 24, viiva). Aktiivinen täytetään kevyesti. */
 const icons: Record<string, (active: boolean) => ReactNode> = {
   "/": (a) => <path d="M3.5 10.2 12 3.5l8.5 6.7v9.3a1 1 0 0 1-1 1h-4.8v-6.2H9.3v6.2H4.5a1 1 0 0 1-1-1z" fill={a ? "currentColor" : "none"} fillOpacity={0.18} />,
@@ -30,28 +33,32 @@ const icons: Record<string, (active: boolean) => ReactNode> = {
       <path d="M16.4 14.1c2.7.2 4.6 2.5 4.8 5.4h-4" />
     </g>
   ),
-  "/yhteystiedot": (a) => (
-    <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9.5L5 20.5V17H6a2 2 0 0 1-2-2z" fill={a ? "currentColor" : "none"} fillOpacity={0.18} />
-  ),
 };
 
 /**
- * Puhelimen ja tabletin alapalkki (iOS-tyylinen välilehtipalkki): viisi pääsivua kuvakkeineen
+ * Puhelimen ja tabletin alapalkki (iOS-tyylinen välilehtipalkki): neljä pääsivua kuvakkeineen
  * lasisessa palkissa. Valinta liukuu joustavasti uuden sivun kohdalle heti napautuksesta.
  * Koneella ei näy (koneella on yläpalkin valikko).
  */
 export default function TabBar() {
   const pathname = usePathname();
   // Napautettu välilehti näytetään valittuna heti, vaikka sivu vielä latautuu
-  const [pending, setPending] = useState<{ href: string; from: string } | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
+  // Kun sivu vaihtuu millä tahansa tavalla (linkki, painike, selaimen takaisin), palkki seuraa
+  // todellista sivua eikä enää muista aiempaa napautusta
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    setPending(null);
+  }
 
-  const current = navLinks.findIndex((l) => (l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)));
-  const pendingIndex = pending && pending.from === pathname ? navLinks.findIndex((l) => l.href === pending.href) : -1;
+  const current = tabs.findIndex((l) => (l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)));
+  const pendingIndex = pending ? tabs.findIndex((l) => l.href === pending) : -1;
   const active = pendingIndex >= 0 ? pendingIndex : current;
 
   return (
     <nav
-      aria-label="Sivut"
+      aria-label="Alapalkki"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] lg:hidden"
     >
       <div className="tabbar pointer-events-auto relative mx-auto flex max-w-[30rem] rounded-full border border-white/[0.11] bg-[rgba(24,24,28,0.5)] p-1.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-2xl backdrop-saturate-150">
@@ -61,16 +68,16 @@ export default function TabBar() {
           className={`tab-pill absolute inset-y-1.5 left-1.5 rounded-full border border-white/[0.12] bg-gradient-to-b from-white/[0.16] to-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(0.34,1.4,0.5,1)] motion-reduce:transition-none ${
             active < 0 ? "opacity-0" : "opacity-100"
           }`}
-          style={{ width: "calc((100% - 0.75rem) / 5)", transform: `translateX(${Math.max(active, 0) * 100}%)` }}
+          style={{ width: `calc((100% - 0.75rem) / ${tabs.length})`, transform: `translateX(${Math.max(active, 0) * 100}%)` }}
         />
-        {navLinks.map((l, i) => {
+        {tabs.map((l, i) => {
           const on = i === active;
           return (
             <Link
               key={l.href}
               href={l.href}
               aria-current={i === current ? "page" : undefined}
-              onClick={() => setPending({ href: l.href, from: pathname })}
+              onClick={() => setPending(l.href === pathname ? null : l.href)}
               className={`tab-item relative z-[1] flex min-w-0 flex-1 flex-col items-center gap-[3px] rounded-full pb-1.5 pt-2 transition-colors duration-300 ${
                 on ? "text-fg" : "text-muted"
               }`}
