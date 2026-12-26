@@ -1,10 +1,11 @@
 import { pageMetadata } from "@/lib/metadata";
 import { projects } from "@/lib/projects";
-import { articles, glossary } from "@/lib/articles";
+import { articles } from "@/lib/articles";
+import { glossary } from "@/lib/glossary";
 import { site } from "@/lib/site";
 import PageHero from "@/components/sections/PageHero";
 import ArticleList from "@/components/article/ArticleList";
-import Glossary from "@/components/article/Glossary";
+import Dictionary from "@/components/article/Dictionary";
 import ProjectsGrid from "@/components/sections/ProjectsGrid";
 import IncludedAll from "@/components/sections/IncludedAll";
 import JsonLd from "@/components/ui/JsonLd";
@@ -30,7 +31,7 @@ export default function Page() {
         intro="Oppaita ja vastauksia palveluyrittäjälle: mitä verkkosivut maksavat, miten asiakas löytää sinut ja mikä saa kävijän ottamaan yhteyttä. Selkokielellä, ilman teknisiä termejä."
       />
       <ArticleList articles={articles} index="02" />
-      <Glossary items={glossary} index="03" />
+      <Dictionary index="03" />
       <div id="tyonaytteet" className="scroll-mt-20 border-t border-line">
         <ProjectsGrid projects={projects} index="04" />
       </div>
@@ -55,7 +56,7 @@ export default function Page() {
         data={{
           "@context": "https://schema.org",
           "@type": "DefinedTermSet",
-          name: "Verkkosivujen sanasto",
+          name: "Verkkosivujen sanakirja",
           hasDefinedTerm: glossary.map((g) => ({ "@type": "DefinedTerm", name: g.term, description: g.def })),
         }}
       />

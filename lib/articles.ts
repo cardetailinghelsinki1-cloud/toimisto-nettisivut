@@ -455,24 +455,6 @@ export const articles: Article[] = [
   },
 ];
 
-/** Sanasto: lyhyet selitykset verkkosivujen termeille. */
-export const glossary: { term: string; def: string }[] = [
-  { term: "Analytiikka", def: "Työkalu, joka kertoo, montako kävijää sivuilla käy, mistä he tulevat ja mitä he tekevät sivuilla." },
-  { term: "Domain eli verkkotunnus", def: "Sivustosi osoite, esimerkiksi yrityksesi.fi. Verkkotunnus rekisteröidään ja uusitaan vuosittain." },
-  { term: "Google-yritysprofiili", def: "Ilmainen yritysesittely, joka näkyy Googlen hauissa ja kartoissa: osoite, aukioloajat, kuvat ja arvostelut." },
-  { term: "Hakukoneoptimointi (SEO)", def: "Toimenpiteet, joilla sivusto saadaan näkymään paremmin Googlen tavallisissa hakutuloksissa." },
-  { term: "Konversio", def: "Kävijän tekemä toivottu toimenpide, kuten soitto, varaus tai yhteydenottolomakkeen lähettäminen." },
-  { term: "Latausnopeus", def: "Aika, jossa sivu avautuu kävijän laitteella. Hidas sivu karkottaa kävijöitä ja heikentää näkyvyyttä hauissa." },
-  { term: "Metakuvaus", def: "Lyhyt sivun kuvaus, joka näkyy usein hakutuloksessa otsikon alla." },
-  { term: "Palvelin eli hosting", def: "Tietokone, jolla sivustosi tiedostot sijaitsevat ja josta ne näytetään kävijöille ympäri vuorokauden." },
-  { term: "Rakenteinen data", def: "Koneiden luettavassa muodossa oleva kuvaus yrityksestä ja sivun sisällöstä. Auttaa hakukoneita ja tekoälyä ymmärtämään sivut oikein." },
-  { term: "Responsiivisuus", def: "Sivun kyky mukautua eri näyttöihin, niin että se toimii puhelimella, tabletilla ja tietokoneella." },
-  { term: "SSL-varmenne", def: "Suojaus, joka salaa kävijän ja sivuston välisen liikenteen. Näkyy osoitteen alussa https-merkintänä." },
-  { term: "Tekoälynäkyvyys", def: "Se, mainitaanko yrityksesi, kun asiakas kysyy suositusta tekoälypalvelulta, kuten ChatGPT:ltä tai Googlen tekoälyvastauksista." },
-  { term: "Toimintakehote", def: "Painike tai linkki, joka ohjaa kävijää seuraavaan askeleeseen, esimerkiksi ”Varaa aika” tai ”Pyydä tarjous”." },
-  { term: "Ylläpito", def: "Sivuston päivitykset, tietoturva, varmuuskopiot ja vikojen korjaus julkaisun jälkeen." },
-];
-
 const wordsIn = (b: Block): string => {
   switch (b.t) {
     case "ul":
