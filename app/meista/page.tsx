@@ -2,6 +2,8 @@ import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/sections/PageHero";
 import DepthField from "@/components/depth/DepthField";
 import SpaceJourney from "@/components/depth/SpaceJourney";
+import StoryValues from "@/components/sections/StoryValues";
+import WhyUs from "@/components/sections/WhyUs";
 
 export const metadata = pageMetadata({
   title: "Meistä",
@@ -44,10 +46,20 @@ export default function Page() {
           ["Tiimisi", "2–3 henkeä"],
         ]}
       />
-      {/* Tarina, arvot ja syyt yhtenä avaruusmatkana. Entinen asettelu: StoryValues + WhyUs.
+      {/* Koneella tarina, arvot ja syyt yhtenä avaruusmatkana; puhelimella tavallinen asettelu etusivun syvyysefekteillä.
           Tiimiosio piilotettu toistaiseksi – palauta: <Team team={team} index="03" /> (lib/team.ts) */}
       <DepthField>
-        <SpaceJourney story={story} values={values} reasons={reasons} />
+        <SpaceJourney
+          story={story}
+          values={values}
+          reasons={reasons}
+          fallback={
+            <>
+              <StoryValues paragraphs={story} values={values} index="02" />
+              <WhyUs reasons={reasons} index="03" />
+            </>
+          }
+        />
       </DepthField>
     </>
   );

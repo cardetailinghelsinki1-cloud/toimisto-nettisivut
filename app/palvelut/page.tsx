@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/site";
 import { faqs, processSteps } from "@/lib/content";
+import DepthField from "@/components/depth/DepthField";
 import PageHero from "@/components/sections/PageHero";
 import ServicesGrid from "@/components/sections/ServicesGrid";
 import Pricing from "@/components/sections/Pricing";
@@ -32,6 +33,8 @@ export default function Page() {
         title="Kaikki mitä sivusi tarvitsevat."
         intro="Suunnittelusta hakunäkyvyyteen ja ylläpitoon – me hoidamme kaiken puolestasi yhdellä kiinteällä hinnalla, ilman aloitusmaksua."
       />
+      {/* Puhelimella syvyys kuten etusivulla; koneella sivu ennallaan */}
+      <DepthField mobileOnly>
       <ServicesGrid
         services={services}
         index="02"
@@ -40,10 +43,11 @@ export default function Page() {
         detailed
         collapseDesktop
       />
-      <Pricing index="03" />
+      <Pricing index="03" depth="mobile" />
       <PriceComparison index="04" />
       <ProcessTimeline steps={processSteps} index="05" />
       <Faq items={faqs} index="06" />
+      </DepthField>
     </>
   );
 }

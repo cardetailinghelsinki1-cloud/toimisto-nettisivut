@@ -9,7 +9,13 @@ import { prefersReducedMotion } from "@/lib/motion";
 gsap.registerPlugin(ScrollTrigger);
 
 type Item = { title: string; text: string };
-type Props = { story: string[]; values: Item[]; reasons: Item[] };
+type Props = {
+  story: string[];
+  values: Item[];
+  reasons: Item[];
+  /** Puhelimella, tabletilla ja vähennetyllä liikkeellä näytettävä tavallinen asettelu */
+  fallback: ReactNode;
+};
 
 type Stop = { key: string; chapter: string; node: ReactNode };
 
@@ -20,9 +26,9 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
  * Meistä-sivun avaruusmatka: koko osio on yksi kolmiulotteinen tila. Tekstit leijuvat eri
  * syvyyksillä ja eri suunnissa, ja vieritys lennättää kameraa niiden luo ja ohi.
  * Kamera pysähtyy hetkeksi jokaisen kohdalle, jotta tekstin ehtii lukea.
- * Ilman JavaScriptiä tai vähennetyllä liikkeellä sisältö näkyy tavallisena listana.
+ * Puhelimella, ilman JavaScriptiä tai vähennetyllä liikkeellä näytetään `fallback` (tavallinen asettelu).
  */
-export default function SpaceJourney({ story, values, reasons }: Props) {
+export default function SpaceJourney({ story, values, reasons, fallback }: Props) {
   const [on, setOn] = useState(false);
   const root = useRef<HTMLElement>(null);
   const items = useRef<(HTMLDivElement | null)[]>([]);
@@ -76,8 +82,9 @@ export default function SpaceJourney({ story, values, reasons }: Props) {
   const n = stops.length;
 
   useEffect(() => {
+    // Avaruusmatka vain tietokoneella; puhelimella sivu käyttää tavallista asettelua
     // eslint-disable-next-line react-hooks/set-state-in-effect -- liike päätetään vasta selaimessa
-    if (!prefersReducedMotion()) setOn(true);
+    if (!prefersReducedMotion() && window.matchMedia("(min-width: 1024px)").matches) setOn(true);
   }, []);
 
   useEffect(() => {
@@ -143,21 +150,7 @@ export default function SpaceJourney({ story, values, reasons }: Props) {
     };
   }, [on, n]);
 
-  if (!on) {
-    // Tavallinen lista: sama sisältö ilman avaruutta
-    return (
-      <section ref={root} aria-labelledby="tarina-otsikko" className="section-y">
-        <div className="container-x grid gap-20">
-          {stops.map((s) => (
-            <div key={s.key} className="max-w-3xl">
-              <p className="label mb-5">{s.chapter}</p>
-              {s.node}
-            </div>
-          ))}
-        </div>
-      </section>
-    );
-  }
+  if (!on) return <>{fallback}</>;
 
   return (
     <section ref={root} aria-labelledby="tarina-otsikko" className="relative" style={{ height: `${n * 95 + 100}svh` }}>

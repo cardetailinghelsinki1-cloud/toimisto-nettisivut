@@ -10,6 +10,7 @@ import AnimatedText from "@/components/ui/AnimatedText";
 import MagneticButton from "@/components/ui/MagneticButton";
 import JsonLd from "@/components/ui/JsonLd";
 import RowReveal from "@/components/ui/RowReveal";
+import DepthField from "@/components/depth/DepthField";
 
 /** Sisällysluettelo: väliotsikot numeroituina ankkurilinkkeinä. */
 function Toc({ toc, className = "" }: { toc: string[]; className?: string }) {
@@ -58,6 +59,8 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
 
   return (
     <>
+      {/* Puhelimella syvyys kuten etusivulla; koneella sivu ennallaan */}
+      <DepthField mobileOnly>
       <article>
         {/* Otsikko ja tiedot */}
         <header className="relative overflow-hidden">
@@ -202,6 +205,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
         </div>
       </section>
 
+      </DepthField>
       <JsonLd
         data={{
           "@context": "https://schema.org",

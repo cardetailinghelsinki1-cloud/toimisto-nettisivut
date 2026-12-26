@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { site } from "@/lib/site";
 import { prefersReducedMotion } from "@/lib/motion";
+import DepthField from "@/components/depth/DepthField";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -129,6 +130,7 @@ export default function ThankYou() {
         </div>
       </section>
 
+      <DepthField mobileOnly>
       <section aria-labelledby="askeleet-otsikko" className="section-y border-t border-line">
         <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -204,6 +206,7 @@ export default function ThankYou() {
           </div>
         </div>
       </section>
+      </DepthField>
     </div>
   );
 }

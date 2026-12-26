@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { depthCam } from "@/lib/depth";
 import { prefersReducedMotion } from "@/lib/motion";
+import { DepthMode } from "@/components/depth/DepthTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,8 +19,10 @@ const DEPTH = 1600;
  * liikuttaa kameraa eteen- tai taaksepäin. Alas vieritettäessä liikutaan syvemmälle,
  * ylös vieritettäessä peruutetaan. Osiot voivat lisäksi ohjata kameraa (lib/depth.ts).
  * Kenttä himmenee esiin, kun lapsielementit tulevat näkyviin, ja häipyy niiden lopussa.
+ * `mobileOnly`: syvyys vain puhelimella ja tabletilla, koneella sivu pysyy ennallaan.
+ * Sisällä olevat osio-otsikot (DepthTitle) nousevat syvyydestä.
  */
-export default function DepthField({ children }: { children: ReactNode }) {
+export default function DepthField({ children, mobileOnly = false }: { children: ReactNode; mobileOnly?: boolean }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -31,6 +34,8 @@ export default function DepthField({ children }: { children: ReactNode }) {
     if (!ctx) return;
 
     const reduced = prefersReducedMotion();
+    // Vain puhelin -tilassa koneella ei piirretä mitään
+    if (mobileOnly && window.matchMedia("(min-width: 1024px)").matches) return;
     const small = window.matchMedia("(max-width: 767px)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
     const count = small ? 120 : 320;
@@ -176,51 +181,21 @@ export default function DepthField({ children }: { children: ReactNode }) {
     const onVis = () => (document.hidden ? stop() : el.getBoundingClientRect().bottom > 0 && start());
     document.addEventListener("visibilitychange", onVis);
 
-    // Osioiden otsikot nousevat syvyydestä ja ohittaessaan lentävät kameran ohi (sisään ja ulos)
-    const mm = gsap.matchMedia();
-    if (!reduced) {
-      const titles = gsap.utils.toArray<HTMLElement>("[data-depth-title]", el);
-      mm.add("(min-width: 1024px)", () => {
-        titles.forEach((t) => {
-          gsap.fromTo(
-            t,
-            { z: -700, transformPerspective: 1200, opacity: 0.15, transformOrigin: "30% 50%" },
-            { z: 0, opacity: 1, ease: "power2.out", scrollTrigger: { trigger: t, start: "top 100%", end: "top 55%", scrub: 0.8 } },
-          );
-          gsap.to(t, {
-            z: 380,
-            opacity: 0,
-            ease: "power1.in",
-            immediateRender: false,
-            scrollTrigger: { trigger: t, start: "bottom 30%", end: "bottom -15%", scrub: 0.8 },
-          });
-        });
-      });
-      mm.add("(max-width: 1023px)", () => {
-        titles.forEach((t) =>
-          gsap.fromTo(
-            t,
-            { z: -260, transformPerspective: 900, opacity: 0.3 },
-            { z: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: t, start: "top 100%", end: "top 65%", scrub: 0.6 } },
-          ),
-        );
-      });
-    }
-
     return () => {
-      mm.revert();
       stop();
       io.disconnect();
       st.kill();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, []);
+  }, [mobileOnly]);
 
   return (
-    <div ref={wrap} className="relative">
+    <div ref={wrap} className="relative [overflow-x:clip]">
       <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 z-0 opacity-0" />
-      <div className="relative z-[1]">{children}</div>
+      <DepthMode.Provider value={mobileOnly ? "mobile" : "all"}>
+        <div className="relative z-[1]">{children}</div>
+      </DepthMode.Provider>
     </div>
   );
 }

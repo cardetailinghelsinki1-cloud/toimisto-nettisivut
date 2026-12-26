@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AnimatedText from "./AnimatedText";
+import DepthTitle from "@/components/depth/DepthTitle";
 
 type Props = {
   index: string;
@@ -14,7 +15,7 @@ type Props = {
 /** Osion yläotsikko: numero + tunniste monospacella, iso serif-otsikko, kuvaus ja linkki. */
 export default function SectionHeader({ index, label, title, text, link, id, as = "h2" }: Props) {
   return (
-    <div data-depth-title className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+    <DepthTitle className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
       <div>
         <p className="label flex items-center gap-3">
           <span className="text-fg">{index}</span>
@@ -39,6 +40,6 @@ export default function SectionHeader({ index, label, title, text, link, id, as 
           <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">→</span>
         </Link>
       )}
-    </div>
+    </DepthTitle>
   );
 }

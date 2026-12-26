@@ -16,8 +16,8 @@ const eur = (n: number) => new Intl.NumberFormat("fi-FI").format(n);
 
 type Props = {
   index?: string;
-  /** Syvyys: kortit saapuvat syvyydestä vinosti ja kamera liukuu oikealle (etusivu) */
-  depth?: boolean;
+  /** Syvyys: kortit saapuvat syvyydestä vinosti ja kamera liukuu oikealle (etusivu). "mobile" = vain puhelimella. */
+  depth?: boolean | "mobile";
 };
 
 /**
@@ -46,7 +46,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
       const cards = gsap.utils.toArray<HTMLElement>("[data-pkg]", root.current);
       const grid = root.current.querySelector("[data-pkg-grid]");
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
+      if (depth === true) mm.add("(min-width: 1024px)", () => {
         const tl = gsap.timeline({ scrollTrigger: { trigger: grid, start: "top 95%", end: "top 30%", scrub: 0.8 } });
         cards.forEach((c, i) => {
           tl.fromTo(
@@ -125,7 +125,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
             : "Vuosimaksu veloitetaan kerran vuodessa ja on aina kuukausimaksua edullisempi. Säästö on laskettu verrattuna 12 kuukausimaksuun. Uusiutuu automaattisesti – voit perua ennen seuraavaa vuotta. Hinnat alv 0 %."}
         </p>
 
-        <div data-pkg-grid className={`mt-12 grid gap-4 lg:grid-cols-3 ${depth ? "[perspective:1600px] [transform-style:preserve-3d]" : ""}`}>
+        <div data-pkg-grid className={`mt-12 grid gap-4 lg:grid-cols-3 ${depth === true ? "[perspective:1600px] [transform-style:preserve-3d]" : depth ? "max-lg:[perspective:1600px]" : ""}`}>
           {packages.map((pkg) => {
             const hl = "highlighted" in pkg && pkg.highlighted;
             const saving = yearlySaving(pkg);
@@ -133,7 +133,8 @@ export default function Pricing({ index = "03", depth = false }: Props) {
               <article
                 key={pkg.name}
                 aria-labelledby={`${id}-${pkg.name}`}
-                data-box={depth ? undefined : true}
+                data-box={depth === true ? undefined : true}
+                data-box-phone-off={depth === "mobile" ? true : undefined}
                 data-pkg
                 className={`card-lift flex flex-col rounded-[1.75rem] border p-8 md:p-10 ${
                   hl ? "border-fg/40 bg-ink-3 shadow-[0_0_80px_-30px_rgba(255,255,255,0.35)]" : "border-line bg-ink-2"
