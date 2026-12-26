@@ -176,7 +176,39 @@ export default function DepthField({ children }: { children: ReactNode }) {
     const onVis = () => (document.hidden ? stop() : el.getBoundingClientRect().bottom > 0 && start());
     document.addEventListener("visibilitychange", onVis);
 
+    // Osioiden otsikot nousevat syvyydestä ja ohittaessaan lentävät kameran ohi (sisään ja ulos)
+    const mm = gsap.matchMedia();
+    if (!reduced) {
+      const titles = gsap.utils.toArray<HTMLElement>("[data-depth-title]", el);
+      mm.add("(min-width: 1024px)", () => {
+        titles.forEach((t) => {
+          gsap.fromTo(
+            t,
+            { z: -700, transformPerspective: 1200, opacity: 0.15, transformOrigin: "30% 50%" },
+            { z: 0, opacity: 1, ease: "power2.out", scrollTrigger: { trigger: t, start: "top 100%", end: "top 55%", scrub: 0.8 } },
+          );
+          gsap.to(t, {
+            z: 380,
+            opacity: 0,
+            ease: "power1.in",
+            immediateRender: false,
+            scrollTrigger: { trigger: t, start: "bottom 30%", end: "bottom -15%", scrub: 0.8 },
+          });
+        });
+      });
+      mm.add("(max-width: 1023px)", () => {
+        titles.forEach((t) =>
+          gsap.fromTo(
+            t,
+            { z: -260, transformPerspective: 900, opacity: 0.3 },
+            { z: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: t, start: "top 100%", end: "top 65%", scrub: 0.6 } },
+          ),
+        );
+      });
+    }
+
     return () => {
+      mm.revert();
       stop();
       io.disconnect();
       st.kill();

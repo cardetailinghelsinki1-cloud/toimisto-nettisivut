@@ -11,7 +11,12 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export type Step = { title: string; text: string; duration: string; points: string[] };
 
-type Props = { steps: Step[]; index?: string };
+type Props = {
+  steps: Step[];
+  index?: string;
+  /** Syvyys: vaiheet saapuvat syvältä vuorotellen vasemmalta ja oikealta kuin porteista (etusivu) */
+  depth?: boolean;
+};
 
 /** Vaiheen laatikko. Puhelimella aluksi vain muutama rivi; "Lue lisää" avaa koko sisällön. */
 function StepBox({ step, i }: { step: Step; i: number }) {
@@ -80,7 +85,7 @@ function StepBox({ step, i }: { step: Step; i: number }) {
 }
 
 /** Työprosessi skrollin mukaan etenevänä aikajanana: viiva täyttyy ja vaiheet syttyvät. */
-export default function ProcessTimeline({ steps, index = "04" }: Props) {
+export default function ProcessTimeline({ steps, index = "04", depth = false }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -117,8 +122,22 @@ export default function ProcessTimeline({ steps, index = "04" }: Props) {
           scrollTrigger: { trigger: el, start: "top 75%", once: true },
         });
       });
+
+      if (!depth) return;
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el, i) => {
+          const side = i % 2 ? 1 : -1;
+          gsap.fromTo(
+            el,
+            { z: -900, x: side * 260, rotateY: side * -12, transformPerspective: 1400, opacity: 0 },
+            { z: 0, x: 0, rotateY: 0, opacity: 1, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 105%", end: "top 55%", scrub: 0.8 } },
+          );
+        });
+      });
+      return () => mm.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [depth] },
   );
 
   return (

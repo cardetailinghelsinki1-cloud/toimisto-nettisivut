@@ -79,7 +79,7 @@ export default function Home() {
         text="Brändistä ja kuvauksista sivuihin, hakunäkyvyyteen ja ylläpitoon – hoidamme kaiken puolestasi, eikä sinun tarvitse koordinoida viittä eri tekijää."
         link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
       />
-      <ProcessTimeline steps={processSteps} index="03" />
+      <ProcessTimeline steps={processSteps} index="03" depth />
       <Pricing index="04" depth />
       <SelectedWorks
         projects={featured}
