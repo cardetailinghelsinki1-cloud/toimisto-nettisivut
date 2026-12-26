@@ -5,6 +5,7 @@ import Pricing from "@/components/sections/Pricing";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import SelectedWorks from "@/components/sections/SelectedWorks";
 import Stats from "@/components/sections/Stats";
+import DepthField from "@/components/depth/DepthField";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/site";
 import { faqs, processSteps } from "@/lib/content";
@@ -68,6 +69,8 @@ export default function Home() {
         stats={heroStats}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
+      {/* Tunnelin jälkeen sisältö leijuu avaruudessa: vieritys liikuttaa kameraa syvemmälle */}
+      <DepthField>
       <ServicesGrid
         emerge
         className="!pt-10 md:!pt-14"
@@ -77,15 +80,16 @@ export default function Home() {
         link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
       />
       <ProcessTimeline steps={processSteps} index="03" />
-      <Pricing index="04" />
+      <Pricing index="04" depth />
       <SelectedWorks
         projects={featured}
         index="05"
         text="Konsepteja eri toimialoille – näin ajattelemme. Oikeat asiakasreferenssit päivittyvät tähän pian."
       />
-      <Stats stats={stats} />
+      <Stats stats={stats} depth />
       {/* Asiakaskertomukset piilotettu, kunnes oikeita on – palauta: <TestimonialsPreview testimonials={testimonials} index="06" /> */}
       <Faq items={faqs} index="06" />
+      </DepthField>
     </>
   );
 }

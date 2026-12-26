@@ -2,23 +2,29 @@
 
 import { useId, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { depthCam } from "@/lib/depth";
 import { packages, yearlySaving } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const eur = (n: number) => new Intl.NumberFormat("fi-FI").format(n);
 
-type Props = { index?: string };
+type Props = {
+  index?: string;
+  /** Syvyys: kortit saapuvat syvyydestä vinosti ja kamera liukuu oikealle (etusivu) */
+  depth?: boolean;
+};
 
 /**
  * Paketit Base / Peak / Maximum, kytkin kuukausimaksun ja vuosimaksun välillä,
  * (Kaikkiin paketteihin sisältyvät peruspilarit: IncludedAll, Tietopankki-sivun lopussa.)
  */
-export default function Pricing({ index = "03" }: Props) {
+export default function Pricing({ index = "03", depth = false }: Props) {
   const [mode, setMode] = useState<"monthly" | "yearly">("yearly");
   const maxSaving = Math.max(...packages.map(yearlySaving));
   const root = useRef<HTMLElement>(null);
@@ -31,6 +37,42 @@ export default function Pricing({ index = "03" }: Props) {
       gsap.fromTo("[data-price]", { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: motion.ease.out, stagger: 0.06 });
     },
     { scope: root, dependencies: [mode] },
+  );
+
+  // Syvyys: kortit liukuvat syvältä paikoilleen, ja avaruus taustalla kääntyy samalla sivulle
+  useGSAP(
+    () => {
+      if (!depth || prefersReducedMotion() || !root.current) return;
+      const cards = gsap.utils.toArray<HTMLElement>("[data-pkg]", root.current);
+      const grid = root.current.querySelector("[data-pkg-grid]");
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: grid, start: "top 95%", end: "top 30%", scrub: 0.8 } });
+        cards.forEach((c, i) => {
+          tl.fromTo(
+            c,
+            { z: -1100, x: [-380, 0, 380][i] ?? 0, rotateY: [22, 0, -22][i] ?? 0, opacity: 0, filter: "blur(10px)" },
+            { z: 0, x: 0, rotateY: 0, opacity: 1, filter: "blur(0px)", ease: "power2.out", duration: 1 },
+            i * 0.12,
+          );
+        });
+        // Kamera kääntyy osion aikana oikealle ja palaa: liike on samalla sisään ja sivulle
+        gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 1 } })
+          .to(depthCam, { x: 0.7, y: -0.15, ease: "sine.inOut", duration: 1 })
+          .to(depthCam, { x: 0, y: 0, ease: "sine.inOut", duration: 1 });
+        return () => {
+          depthCam.x = 0;
+          depthCam.y = 0;
+        };
+      });
+      mm.add("(max-width: 1023px)", () => {
+        cards.forEach((c) =>
+          gsap.fromTo(c, { z: -400, opacity: 0 }, { z: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: c, start: "top 98%", end: "top 65%", scrub: 0.6 } }),
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [depth] },
   );
 
   return (
@@ -83,7 +125,7 @@ export default function Pricing({ index = "03" }: Props) {
             : "Vuosimaksu veloitetaan kerran vuodessa ja on aina kuukausimaksua edullisempi. Säästö on laskettu verrattuna 12 kuukausimaksuun. Uusiutuu automaattisesti – voit perua ennen seuraavaa vuotta. Hinnat alv 0 %."}
         </p>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div data-pkg-grid className={`mt-12 grid gap-4 lg:grid-cols-3 ${depth ? "[perspective:1600px] [transform-style:preserve-3d]" : ""}`}>
           {packages.map((pkg) => {
             const hl = "highlighted" in pkg && pkg.highlighted;
             const saving = yearlySaving(pkg);
@@ -91,7 +133,8 @@ export default function Pricing({ index = "03" }: Props) {
               <article
                 key={pkg.name}
                 aria-labelledby={`${id}-${pkg.name}`}
-                data-box
+                data-box={depth ? undefined : true}
+                data-pkg
                 className={`card-lift flex flex-col rounded-[1.75rem] border p-8 md:p-10 ${
                   hl ? "border-fg/40 bg-ink-3 shadow-[0_0_80px_-30px_rgba(255,255,255,0.35)]" : "border-line bg-ink-2"
                 }`}
