@@ -102,7 +102,7 @@ function ServiceCard({
       className={`card-lift group grid scroll-mt-28 content-start overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 hover:border-line-strong hover:bg-ink-3 ${
         all
           ? collapsed
-            ? "cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-5 py-4 md:gap-x-6 md:py-5 md:pl-9 md:pr-6"
+            ? "cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-5 py-4 md:items-start md:gap-x-6 md:py-8 md:pl-9 md:pr-7"
             : "grid-cols-[minmax(0,1fr)_auto] p-7 md:p-9"
           : `md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_auto_1fr] md:gap-x-0 md:p-9 ${
               collapsed ? "max-md:grid-cols-[minmax(0,1fr)_auto_auto] max-md:items-center max-md:gap-x-3 max-md:px-5 max-md:py-4" : "grid-cols-[minmax(0,1fr)_auto] p-7"
@@ -114,13 +114,13 @@ function ServiceCard({
         aria-hidden
         className="pointer-events-none absolute -inset-px rounded-[1.75rem] opacity-0 transition-opacity duration-700 group-hover:opacity-100 [background:radial-gradient(600px_circle_at_80%_0%,rgba(255,255,255,0.07),transparent_45%)]"
       />
-      <span className={`label relative col-start-1 row-start-1 ${all ? (collapsed ? "self-end" : "self-start") : `md:self-start ${collapsed ? "max-md:self-end" : ""}`}`}>{String(i + 1).padStart(2, "0")}</span>
+      <span className={`label relative col-start-1 row-start-1 ${all ? (collapsed ? "self-end md:self-start" : "self-start") : `md:self-start ${collapsed ? "max-md:self-end" : ""}`}`}>{String(i + 1).padStart(2, "0")}</span>
       <div
         aria-hidden
         className={`relative col-start-2 row-start-1 transition-[width,height,margin] duration-500 ${
           all
             ? collapsed
-              ? "row-span-2 h-[5.5rem] w-[5.5rem] md:h-[6.5rem] md:w-[6.5rem]"
+              ? "row-span-2 h-[5.5rem] w-[5.5rem] md:row-span-3 md:h-[8rem] md:w-[8rem]"
               : "-mr-5 -mt-5 h-40 w-40 self-start md:h-48 md:w-48"
             : `md:row-span-1 md:-mr-5 md:-mt-5 md:h-48 md:w-48 md:self-start ${
                 collapsed ? "max-md:row-span-2 max-md:h-[5.5rem] max-md:w-[5.5rem]" : "-mr-5 -mt-5 h-40 w-40"
@@ -130,7 +130,7 @@ function ServiceCard({
         {/* Canvas pysyy aina samankokoisena; tiivis kortti pienentää sen vain mittakaavalla */}
         <div
           className={`absolute right-0 top-0 h-40 w-40 origin-top-right transition-transform duration-500 md:h-48 md:w-48 ${
-            all ? (collapsed ? "scale-[0.55] md:scale-[0.54]" : "scale-100") : `md:scale-100 ${collapsed ? "max-md:scale-[0.55]" : "scale-100"}`
+            all ? (collapsed ? "scale-[0.55] md:scale-[0.667]" : "scale-100") : `md:scale-100 ${collapsed ? "max-md:scale-[0.55]" : "scale-100"}`
           }`}
         >
           {show3d ? (
@@ -150,7 +150,7 @@ function ServiceCard({
         className={`display relative row-start-2 ${
           all
             ? collapsed
-              ? "col-span-1 mt-0.5 self-start text-[1.6rem] leading-[1.05] md:mt-1 md:text-[clamp(1.8rem,2.4vw,2.3rem)]"
+              ? "col-span-1 mt-0.5 self-start text-[1.6rem] leading-[1.05] md:mt-3 md:text-[clamp(2rem,2.8vw,2.6rem)]"
               : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
             : `md:col-span-2 md:mt-4 md:self-auto md:text-[clamp(2.1rem,3.4vw,3.1rem)] ${
                 collapsed ? "max-md:col-span-1 max-md:mt-0.5 max-md:self-start max-md:text-[1.6rem] max-md:leading-[1.05]" : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
@@ -159,6 +159,15 @@ function ServiceCard({
       >
         {service.title}
       </h3>
+      {/* Tietokoneella tiivis kortti näyttää alun kuvauksesta, joka häivytetään loppua kohti */}
+      {all && collapsed && (
+        <p
+          aria-hidden
+          className="relative col-start-1 row-start-3 mt-4 hidden max-w-lg leading-relaxed text-muted [mask-image:linear-gradient(to_bottom,black_45%,transparent)] md:line-clamp-3"
+        >
+          {detailed ? service.description : service.short}
+        </p>
+      )}
 
       <button
         type="button"
@@ -169,7 +178,7 @@ function ServiceCard({
         className={`relative flex items-center justify-between gap-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg ${
           all
             ? collapsed
-              ? "col-start-3 row-span-2 row-start-1"
+              ? "col-start-3 row-span-2 row-start-1 md:row-span-1 md:self-start"
               : "col-span-2 mt-5 border-t border-line pt-4"
             : `md:hidden ${collapsed ? "max-md:col-start-3 max-md:row-span-2 max-md:row-start-1" : "col-span-2 mt-5 border-t border-line pt-4"}`
         }`}
