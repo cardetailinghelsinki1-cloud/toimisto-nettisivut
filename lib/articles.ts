@@ -37,7 +37,7 @@ export const author = {
   name: "Hermanni Karvinen",
   initials: "HK",
   role: "Perustaja, Northglass Digital",
-  text: "Northglass Digital suunnittelee, kuvaa, rakentaa ja hoitaa palveluyritysten verkkosivut pääkaupunkiseudulla. Hermanni kirjoittaa tietopankkiin selkokielisiä oppaita verkkosivuista, näkyvyydestä ja siitä, miten sivut tuovat asiakkaita.",
+  text: "Northglass Digital on helsinkiläinen verkkosivutoimisto, joka suunnittelee, kuvaa, rakentaa ja hoitaa palveluyritysten verkkosivut yhdellä kiinteällä hinnalla. Ei aloitusmaksua – laskutus alkaa vasta, kun sivusi on julkaistu.",
 };
 
 export const articles: Article[] = [
