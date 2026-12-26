@@ -69,7 +69,7 @@ export default function Navbar() {
             {/* Puhelimella sivut ovat alapalkissa (TabBar); tässä vain Aloita projekti */}
             <div>
               <MagneticButton href="/yhteystiedot" variant="solid" className="!px-5 !py-2.5 text-[0.88rem] whitespace-nowrap max-sm:!px-4 max-sm:!py-2 max-sm:text-[0.8rem]">
-                Aloita projekti <span aria-hidden>→</span>
+                Aloita projekti <span aria-hidden className="max-lg:hidden">→</span>
               </MagneticButton>
             </div>
           </div>
