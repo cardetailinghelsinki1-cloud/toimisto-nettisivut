@@ -35,13 +35,15 @@ export default function PriceComparison({ index = "04" }: { index?: string }) {
     () => {
       if (prefersReducedMotion() || !table.current) return;
       const rows = table.current.querySelectorAll("tr");
+      // Hover-siirtymät pois animaation ajaksi, jotta ne eivät hidasta sisääntuloa
+      gsap.set(rows, { transition: "none" });
       gsap
         .timeline({ scrollTrigger: { trigger: table.current, start: "top 82%", once: true } })
         .fromTo(table.current, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" })
         .fromTo(
           rows,
           { opacity: 0, y: 22, filter: "blur(6px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out", stagger: 0.14, clearProps: "transform,filter" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out", stagger: 0.14, clearProps: "transform,filter,opacity,transition" },
           0.1,
         );
     },
@@ -69,7 +71,7 @@ export default function PriceComparison({ index = "04" }: { index?: string }) {
             </thead>
             <tbody>
               {rows.map(([own, ours]) => (
-                <tr key={own} className="border-t border-line">
+                <tr key={own} className="row-hover border-t border-line">
                   <td className="px-5 py-5 text-muted md:px-10 md:py-6 md:text-lg">{own}</td>
                   <td className="border-l border-line px-5 py-5 md:px-10 md:py-6 md:text-lg">
                     <span className="flex items-start gap-3">
@@ -81,7 +83,7 @@ export default function PriceComparison({ index = "04" }: { index?: string }) {
                   </td>
                 </tr>
               ))}
-              <tr className="border-t border-line-strong bg-ink-2">
+              <tr className="row-hover border-t border-line-strong bg-ink-2">
                 <td className="px-5 py-6 text-muted md:px-10 md:py-8 md:text-lg">Monta laskua ja monta yhteyshenkilöä</td>
                 <td className="border-l border-line px-5 py-6 md:px-10 md:py-8">
                   <span className="font-serif text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight">Yksi kiinteä hinta, yksi yhteyshenkilö</span>
