@@ -43,13 +43,15 @@ const featured = ["saaristo-bistro", "hohde-siivous", "vire-sahko", "studio-sade
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
 
-// Lupaukset, eivät keksittyjä tuloksia
+// Lupaukset, eivät keksittyjä tuloksia. Sama lista näkyy Numeroina-osiossa ja heron pienoismallissa:
+// muuta tätä, niin molemmat päivittyvät.
 const stats = [
+  { value: 100, suffix: " %", label: "Tehty Suomessa", note: "Suunnittelu, tekstit, kuvaus ja tuki tehdään Suomessa suomalaisella tiimillä." },
   { value: 0, suffix: " €", label: "Aloitusmaksu", note: "Ei aloitusmaksua – vain kiinteä kuukausi- tai vuosihinta, joka sisältää kaiken." },
   { value: 3, prefix: "1–", suffix: " vk", label: "Valmis sivusto", note: "Tyypillinen projekti aloituspalaverista julkaisuun." },
   { value: 24, suffix: " h", label: "Vastausaika", note: "Olemme puhelun tai viestin päässä – myös äkillisissä muutoksissa." },
-  { value: 100, suffix: " %", label: "Tehty Suomessa", note: "Suunnittelu, tekstit, kuvaus ja tuki tehdään Suomessa suomalaisella tiimillä." },
 ];
+const heroStats = stats.map((s) => ({ value: `${s.prefix ?? ""}${s.value}${s.suffix ?? ""}`, label: s.label }));
 
 export default function Home() {
   return (
@@ -63,12 +65,7 @@ export default function Home() {
         }
         intro="Suunnittelemme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kumppani, yksi kiinteä hinta. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan."
         phrases={phrases}
-        stats={[
-          { value: "0 €", label: "Aloitusmaksu" },
-          { value: "1–3 vk", label: "Valmis sivusto" },
-          { value: "24 h", label: "Vastausaika" },
-          { value: "0", label: "Valmispohjaa" },
-        ]}
+        stats={heroStats}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       <ServicesGrid
