@@ -48,7 +48,7 @@ const stats = [
   { value: 0, suffix: " €", label: "Aloitusmaksu", note: "Ei aloitusmaksua – vain kiinteä kuukausi- tai vuosihinta, joka sisältää kaiken." },
   { value: 3, prefix: "1–", suffix: " vk", label: "Valmis sivusto", note: "Tyypillinen projekti aloituspalaverista julkaisuun." },
   { value: 24, suffix: " h", label: "Vastausaika", note: "Olemme puhelun tai viestin päässä – myös äkillisissä muutoksissa." },
-  { value: 0, label: "Valmispohjaa", note: "Jokainen sivusto suunnitellaan alusta asti juuri sinulle." },
+  { value: 100, suffix: " %", label: "Tehty Suomessa", note: "Suunnittelu, tekstit, kuvaus ja tuki tehdään Suomessa suomalaisella tiimillä." },
 ];
 
 export default function Home() {
