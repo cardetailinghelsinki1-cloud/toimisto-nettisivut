@@ -61,7 +61,7 @@ export default function TabBar() {
       aria-label="Alapalkki"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] lg:hidden"
     >
-      <div className="tabbar pointer-events-auto relative mx-auto flex max-w-[30rem] rounded-full border border-white/[0.11] bg-[rgba(24,24,28,0.5)] p-1.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-2xl backdrop-saturate-150">
+      <div className="tabbar pointer-events-auto relative mx-auto flex max-w-[30rem] rounded-full border border-white/[0.14] bg-gradient-to-b from-[rgba(40,40,46,0.26)] to-[rgba(16,16,20,0.3)] p-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-[10px] backdrop-saturate-[1.8] [text-shadow:0_1px_6px_rgba(0,0,0,0.65)]">
         {/* Liukuva lasinen valinta */}
         <span
           aria-hidden
