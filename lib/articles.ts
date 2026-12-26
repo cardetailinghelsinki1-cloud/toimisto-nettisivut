@@ -42,6 +42,93 @@ export const author = {
 
 export const articles: Article[] = [
   {
+    slug: "mita-verkkokumppani-tuo-palveluyritykselle",
+    title: "Mitä verkkokumppani tuo palveluyritykselle – ja mitä jää saamatta ilman",
+    excerpt:
+      "Millaisista tilanteista palveluyritykset tulevat asiakkaiksemme, mitä muutamme ja mihin muutokset voivat parhaimmillaan johtaa. Kerromme myös, mitä menetät, jos sivut jäävät hoitamatta.",
+    category: "Verkkosivut",
+    date: "2026-12-26",
+    short:
+      "Verkkokumppani hoitaa sivut, näkyvyyden ja muutokset puolestasi yhdellä kiinteällä hinnalla. Parhaimmillaan sivut tuovat yhteydenottoja, saavat yrityksen näyttämään siltä tasolta kuin työ on ja vapauttavat sinun aikasi asiakkaille. Ilman toimivia sivuja asiakkaita menetetään huomaamatta: ne valitsevat kilpailijan, eikä siitä jää jälkeä mihinkään.",
+    body: [
+      { t: "p", text: "Useimmat palveluyrittäjät eivät halua verkkosivuja. He haluavat lisää oikeanlaisia asiakkaita, vähemmän turhaa työtä ja yrityksen, joka näyttää ulospäin yhtä ammattimaiselta kuin se on. Verkkosivut ovat keino, eivät tavoite." },
+      { t: "p", text: "Tässä artikkelissa kerromme suoraan, millaisista tilanteista yritykset tulevat asiakkaiksemme, mitä teemme ja mihin muutokset voivat parhaimmillaan johtaa. Kerromme myös, mitä menetät, jos sivut jäävät hoitamatta. Tulosta emme voi luvata, koska siihen vaikuttavat myös palvelusi, hintasi ja kilpailutilanne. Polun voimme kertoa." },
+      { t: "h2", text: "Millaisista tilanteista asiakkaamme tulevat?" },
+      { t: "p", text: "Lähtötilanteet toistuvat yllättävän samanlaisina alasta riippumatta. Moni tunnistaa itsensä useammasta kohdasta." },
+      {
+        t: "ul",
+        items: [
+          ["Sivuja ei ole tai on vain somesivu. ", "Asiakkaat tulevat suosittelujen kautta, mutta uusi asiakas ei löydä yritystä hakemalla eikä voi tarkistaa palveluita tai hintoja."],
+          ["Sivut ovat vuosia vanhat. ", "Joku teki ne aikanaan, eikä kukaan enää osaa tai ehdi päivittää niitä. Puhelimella ne näyttävät rikkinäisiltä, ja osa tiedoista on vanhentunut."],
+          ["Sivut on tehty itse. ", "Sivustotyökalulla syntyi jotain, mutta siihen kului iltoja, eikä tulos tuo yhteydenottoja. Jokainen muutos jää taas omalle vastuulle."],
+          ["Tekijöitä on liikaa. ", "Verkkotunnus on yhdellä, sivut toisella, kuvat kolmannella ja sähköposti neljännellä. Kun jotain pitää muuttaa, kukaan ei tiedä, kenelle soittaa."],
+          ["Yritys on kasvanut sivujen ohi. ", "Palvelut, hinnat ja laatu ovat kehittyneet, mutta sivut kertovat yhä aloittavasta yrityksestä."],
+        ],
+      },
+      { t: "h2", text: "Mitä käytännössä muutamme?" },
+      { t: "p", text: "Emme vaihda pelkkää ulkoasua. Käymme läpi koko polun siitä hetkestä, kun asiakas etsii palvelua, siihen, kun hän soittaa tai varaa ajan." },
+      {
+        t: "ol",
+        items: [
+          ["Viesti ja rakenne. ", "Sivun yläosa kertoo heti, mitä teet, kenelle ja missä. Palvelut, hinnat ja yhteystiedot löytyvät muutamalla painalluksella."],
+          ["Tekstit asiakkaan kielellä. ", "Kirjoitamme tekstit puolestasi ja käytämme samoja sanoja, joilla asiakkaasi palvelua hakevat."],
+          ["Aidot kuvat. ", "Peak- ja Maximum-paketeissa kuvaamme tilasi, tiimisi ja työsi paikan päällä, jotta asiakas näkee, mihin on tulossa."],
+          ["Selkeä seuraava askel. ", "Soita, varaa aika tai pyydä tarjous. Jokaisella sivulla on yksi selkeä toimintakehote."],
+          ["Tekniikka kuntoon. ", "Sivut toimivat puhelimella, latautuvat nopeasti, ovat suojattuja ja hakukoneiden ymmärrettävissä."],
+          ["Kaikki yhteen paikkaan. ", "Verkkotunnus, palvelin, ylläpito, varmuuskopiot ja muutokset ovat meillä. Sinulla on yksi kumppani, ei viittä."],
+        ],
+      },
+      { t: "h2", text: "Mihin muutokset voivat parhaimmillaan johtaa?" },
+      { t: "p", text: "Alla on tyypillisiä lähtötilanteita ja sitä, mitä muutokset voivat niissä tarkoittaa. Kyse on suunnasta, ei takuusta: lopputulos riippuu aina myös yrityksen palvelusta ja markkinasta." },
+      {
+        t: "table",
+        head: ["Lähtötilanne", "Mitä teemme", "Parhaimmillaan"],
+        rows: [
+          ["Asiakkaat vain suosittelujen kautta", "Sivut, jotka löytyvät palvelua ja aluetta hakemalla", "Uusia asiakkaita myös heiltä, jotka eivät vielä tunne sinua"],
+          ["Vanhat sivut, joita ei kehtaa näyttää", "Uusi ilme, tekstit ja omat kuvat", "Sivut, joihin voit ohjata asiakkaan ylpeänä"],
+          ["Puhelin soi hinnoista ja aukioloista", "Selkeät palvelu- ja hintatiedot sivuille", "Vähemmän toistuvia kysymyksiä, enemmän valmiita päätöksiä"],
+          ["Sivujen päivitys jää aina huomiseen", "Muutokset hoidetaan viestillä tai soitolla", "Ajantasaiset sivut ilman omaa työtä"],
+          ["Hinta tuntuu asiakkaasta kalliilta", "Sivut, jotka näyttävät työn laadun ja tekijät", "Asiakas ymmärtää, mistä maksaa, ennen kuin soittaa"],
+        ],
+      },
+      { t: "h2", text: "Miten arvoa syntyy?" },
+      {
+        t: "ul",
+        items: [
+          ["Aikaa vapautuu. ", "Et opettele sivustotyökaluja, etsi kuvia tai kirjoita tekstejä iltaisin. Se aika palaa asiakastyöhön tai vapaa-aikaan."],
+          ["Asiakas valitsee sinut helpommin. ", "Kun tieto löytyy nopeasti ja yritys näyttää luotettavalta, kynnys ottaa yhteyttä madaltuu."],
+          ["Oikeat asiakkaat. ", "Kun sivut kertovat selkeästi, mitä teet ja mitä se maksaa, yhteydenotot tulevat niiltä, jotka oikeasti etsivät juuri sinun palveluasi."],
+          ["Ennustettavat kulut. ", "Kiinteä hinta kattaa suunnittelun, ylläpidon ja muutokset. Yllätyslaskuja ei tule, eikä aloitusmaksua ole."],
+          ["Vähemmän riippuvuutta yhdestä kanavasta. ", "Suosittelut ja some ovat arvokkaita, mutta omat sivut ovat kanava, jota mikään algoritmi ei voi viedä sinulta."],
+        ],
+      },
+      { t: "h2", text: "Mitä menetät, jos sivut jäävät hoitamatta?" },
+      { t: "p", text: "Puuttuvien tai vanhentuneiden sivujen hinta on hankala nähdä, koska se ei näy laskuna. Se näkyy asiakkaina, joita ei koskaan tullut." },
+      {
+        t: "ul",
+        items: [
+          ["Näkymättömät menetykset. ", "Asiakas, joka ei löydä puhelinnumeroa tai hintaa, ei jätä viestiä. Hän soittaa kilpailijalle, eikä siitä jää jälkeä mihinkään raporttiin."],
+          ["Ensivaikutelma ratkaisee. ", "Vanhentunut sivu saa yrityksen näyttämään vanhentuneelta, vaikka työ olisi huippuluokkaa."],
+          ["Näkyvyys valuu muille. ", "Hauissa ja tekoälyvastauksissa näkyvät ne, joiden sivut kertovat selkeästi, mitä he tekevät ja missä."],
+          ["Oma aika kuluu väärään paikkaan. ", "Itse tehty ylläpito vie iltoja, ja tärkeät päivitykset jäävät silti tekemättä."],
+          ["Riskit kasvavat. ", "Päivittämättömät sivut altistuvat tietoturvaongelmille, ja vanhat tiedot voivat johtaa asiakasta harhaan."],
+          ["Uudistus tulee myöhemmin isompana. ", "Mitä pidempään odotat, sitä enemmän on korjattavaa kerralla."],
+        ],
+      },
+      { t: "dodont", dont: "Odotat, että asiakkaat löytävät sinut joskus, ja korjaat sivut sitten kun ehdit.", doo: "Annat sivut kumppanin hoidettavaksi ja keskityt itse asiakkaisiin. Sivut kehittyvät jatkuvasti ilman omaa työtäsi." },
+      { t: "h2", text: "Milloin emme ole oikea valinta?" },
+      { t: "p", text: "Rehellisyyden nimissä: verkkokumppanuus ei sovi kaikille. Jos haluat muokata sivuja itse joka päivä, tarvitset verkkokaupan tai kalenterisi on täynnä vuosiksi eteenpäin etkä halua uusia asiakkaita, jokin muu ratkaisu palvelee sinua paremmin. Kerromme sen kyllä jo ensimmäisessä keskustelussa." },
+      { t: "tip", title: "Aloita kysymyksellä", text: "Mieti, mistä nykyiset asiakkaasi löysivät sinut ja mistä uudet voisivat löytää. Jos vastaus on ”suosittelut” ja ”en tiedä”, verkkosivut ovat todennäköisesti suurin käyttämätön mahdollisuutesi." },
+    ],
+    faq: [
+      { q: "Mitä minun pitää itse tehdä projektin aikana?", a: "Osallistut kartoitukseen, annat palautetta ja hyväksyt sivut ennen julkaisua. Tekstit, kuvat, tekniikan ja ylläpidon hoidamme me." },
+      { q: "Voitteko luvata tietyn määrän uusia asiakkaita?", a: "Emme. Tulokseen vaikuttavat myös palvelusi, hintasi, alueesi ja kilpailutilanne. Lupaamme tehdä työn, joka antaa yrityksellesi parhaat edellytykset tulla valituksi." },
+      { q: "Entä jos minulla on jo sivut?", a: "Voimme hyödyntää nykyisten sivujen tekstejä ja kuvia, ja hoidamme uudelleenohjaukset, jotta vanhat linkit ja hakunäkyvyys eivät katoa." },
+      { q: "Kuinka nopeasti uudet sivut ovat valmiit?", a: "Tyypillisesti 1–3 viikossa kartoituksesta. Laskutus alkaa vasta, kun olet hyväksynyt sivut ja ne on julkaistu." },
+      { q: "Mitä tapahtuu, jos haluan lopettaa?", a: "Verkkotunnus on sinun nimissäsi ja jää sinulle. Saat toimittamasi tekstit ja kuvat takaisin, ja autamme siirrossa." },
+    ],
+  },
+  {
     slug: "verkkosivujen-hinta",
     title: "Paljonko verkkosivut maksavat palveluyritykselle?",
     excerpt:
