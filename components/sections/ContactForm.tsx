@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { CONTACT_SESSION_KEY } from "@/components/sections/ThankYou";
 import MagneticButton from "@/components/ui/MagneticButton";
 import Link from "next/link";
-import gsap from "gsap";
 import { NO_SITE, budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
-import { prefersReducedMotion } from "@/lib/motion";
 
-type Status = "idle" | "sending" | "sent" | "not_configured" | "error";
+type Status = "idle" | "sending" | "not_configured" | "error";
 
 const empty: ContactData = { name: "", email: "", phone: "", company: "", currentSite: "", budget: "", message: "", website: "" };
 
@@ -26,7 +26,7 @@ export default function ContactForm() {
   const [touched, setTouched] = useState<Partial<Record<keyof ContactData, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
-  const doneRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   // Paketti esivalitaan, jos tultiin Palvelut-sivun painikkeesta (?paketti=peak)
   useEffect(() => {
@@ -35,13 +35,6 @@ export default function ContactForm() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- luetaan URL vain selaimessa
     if (match) setData((d) => ({ ...d, budget: match }));
   }, []);
-
-  useEffect(() => {
-    if (status === "sent" && doneRef.current) {
-      doneRef.current.focus();
-      if (!prefersReducedMotion()) gsap.from(doneRef.current.children, { opacity: 0, y: 30, stagger: 0.08, duration: 0.9, ease: "expo.out" });
-    }
-  }, [status]);
 
   const update = (k: keyof ContactData, v: string) => {
     const next = { ...data, [k]: v };
@@ -66,7 +59,14 @@ export default function ContactForm() {
     setStatus("sending");
     try {
       const r = await fetch("/api/yhteydenotto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      if (r.ok) setStatus("sent");
+      if (r.ok) {
+        // Kiitossivu puhuttelee lähettäjää nimellä; tieto säilyy vain tämän välilehden istunnossa
+        try {
+          sessionStorage.setItem(CONTACT_SESSION_KEY, JSON.stringify({ name: data.name, email: data.email }));
+        } catch {}
+        router.push("/kiitos");
+        return;
+      }
       else if (r.status === 503) setStatus("not_configured");
       else if (r.status === 400) {
         const j = await r.json().catch(() => ({}));
@@ -79,21 +79,6 @@ export default function ContactForm() {
   };
 
   const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(`Yhteydenotto: ${data.name}`)}&body=${encodeURIComponent(formatContact(data))}`;
-
-  if (status === "sent") {
-    return (
-      <div ref={doneRef} tabIndex={-1} role="status" className="rounded-[1.75rem] border border-line-strong bg-ink-2 p-10 outline-none md:p-14">
-        <p className="label">Viesti lähetetty</p>
-        <p className="display mt-6 text-[clamp(2.6rem,5vw,4.4rem)]">Kiitos, {data.name.split(" ")[0]}!</p>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-          Saimme viestisi ja palaamme asiaan yhden arkipäivän sisällä osoitteeseen {data.email}. Kiireellisissä asioissa soita: {site.contact.phone}.
-        </p>
-        <button type="button" onClick={() => { setData(empty); setTouched({}); setStatus("idle"); }} className="mt-10 border-b border-line-strong pb-1 text-sm hover:border-fg">
-          Lähetä uusi viesti
-        </button>
-      </div>
-    );
-  }
 
   const noSite = data.currentSite === NO_SITE;
 
