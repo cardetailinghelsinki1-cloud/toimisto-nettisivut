@@ -38,6 +38,7 @@ export default function Page() {
         title="Palvelut tarkemmin."
         text="Kaikki tämä kuuluu kumppanuuteemme. Valitsemasi paketti määrää, kuinka laajasti."
         detailed
+        collapseDesktop
       />
       <Pricing index="03" />
       <PriceComparison index="04" />

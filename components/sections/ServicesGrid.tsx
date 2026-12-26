@@ -27,6 +27,8 @@ type Props = {
   className?: string;
   /** Etusivu: osio nousee tunnelin päälle himmeänä logon häipyessä ja kirkastuu täyteen, kun logo on poissa */
   emerge?: boolean;
+  /** Kortit ovat tiiviitä myös tietokoneella ja avautuvat plus-painikkeesta (Palvelut-sivu) */
+  collapseDesktop?: boolean;
 };
 
 function ServiceCard({
@@ -36,6 +38,7 @@ function ServiceCard({
   show3d,
   tier,
   still,
+  all,
 }: {
   service: Service;
   i: number;
@@ -43,6 +46,7 @@ function ServiceCard({
   show3d: boolean;
   tier: "low" | "high";
   still: boolean;
+  all: boolean;
 }) {
   const hovered = useRef(false);
   // Puhelimella kortti on aluksi tiivis: vain numero, otsikko ja pieni symboli
@@ -58,6 +62,14 @@ function ServiceCard({
     if (prefersReducedMotion()) return;
     gsap.fromTo(body.current, { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: 0.7, ease: "expo.out", clearProps: "height,opacity" });
   }, [open]);
+
+  // Syvälinkki (esim. /palvelut#verkkosivut) avaa kortin valmiiksi
+  useEffect(() => {
+    if (location.hash === `#${service.slug}`) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- osoitteen ankkuri luetaan vain selaimessa
+      setOpen(true);
+    }
+  }, [service.slug]);
 
   const toggle = () => {
     if (!open) {
@@ -83,8 +95,18 @@ function ServiceCard({
         if (!(e.target as HTMLElement).closest("[data-toggle]")) hovered.current = true;
       }}
       onBlur={() => (hovered.current = false)}
-      className={`card-lift group grid scroll-mt-28 content-start overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 hover:border-line-strong hover:bg-ink-3 md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_auto_1fr] md:gap-x-0 md:p-9 ${
-        collapsed ? "max-md:grid-cols-[minmax(0,1fr)_auto_auto] max-md:items-center max-md:gap-x-3 max-md:px-5 max-md:py-4" : "grid-cols-[minmax(0,1fr)_auto] p-7"
+      // Tiiviin kortin voi avata klikkaamalla mitä tahansa kohtaa (painike hoitaa näppäimistön)
+      onClick={(e) => {
+        if (all && collapsed && !(e.target as HTMLElement).closest("[data-toggle]")) toggle();
+      }}
+      className={`card-lift group grid scroll-mt-28 content-start overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 hover:border-line-strong hover:bg-ink-3 ${
+        all
+          ? collapsed
+            ? "cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-5 py-4 md:gap-x-6 md:py-5 md:pl-9 md:pr-6"
+            : "grid-cols-[minmax(0,1fr)_auto] p-7 md:p-9"
+          : `md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_auto_1fr] md:gap-x-0 md:p-9 ${
+              collapsed ? "max-md:grid-cols-[minmax(0,1fr)_auto_auto] max-md:items-center max-md:gap-x-3 max-md:px-5 max-md:py-4" : "grid-cols-[minmax(0,1fr)_auto] p-7"
+            }`
       }`}
     >
       {/* Kiilto reunalla hoverissa */}
@@ -92,17 +114,23 @@ function ServiceCard({
         aria-hidden
         className="pointer-events-none absolute -inset-px rounded-[1.75rem] opacity-0 transition-opacity duration-700 group-hover:opacity-100 [background:radial-gradient(600px_circle_at_80%_0%,rgba(255,255,255,0.07),transparent_45%)]"
       />
-      <span className={`label relative col-start-1 row-start-1 md:self-start ${collapsed ? "max-md:self-end" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
+      <span className={`label relative col-start-1 row-start-1 ${all ? (collapsed ? "self-end" : "self-start") : `md:self-start ${collapsed ? "max-md:self-end" : ""}`}`}>{String(i + 1).padStart(2, "0")}</span>
       <div
         aria-hidden
-        className={`relative col-start-2 row-start-1 transition-[width,height,margin] duration-500 md:row-span-1 md:-mr-5 md:-mt-5 md:h-48 md:w-48 md:self-start ${
-          collapsed ? "max-md:row-span-2 max-md:h-[5.5rem] max-md:w-[5.5rem]" : "-mr-5 -mt-5 h-40 w-40"
+        className={`relative col-start-2 row-start-1 transition-[width,height,margin] duration-500 ${
+          all
+            ? collapsed
+              ? "row-span-2 h-[5.5rem] w-[5.5rem] md:h-[6.5rem] md:w-[6.5rem]"
+              : "-mr-5 -mt-5 h-40 w-40 self-start md:h-48 md:w-48"
+            : `md:row-span-1 md:-mr-5 md:-mt-5 md:h-48 md:w-48 md:self-start ${
+                collapsed ? "max-md:row-span-2 max-md:h-[5.5rem] max-md:w-[5.5rem]" : "-mr-5 -mt-5 h-40 w-40"
+              }`
         }`}
       >
         {/* Canvas pysyy aina samankokoisena; tiivis kortti pienentää sen vain mittakaavalla */}
         <div
-          className={`absolute right-0 top-0 h-40 w-40 origin-top-right transition-transform duration-500 md:h-48 md:w-48 md:scale-100 ${
-            collapsed ? "max-md:scale-[0.55]" : "scale-100"
+          className={`absolute right-0 top-0 h-40 w-40 origin-top-right transition-transform duration-500 md:h-48 md:w-48 ${
+            all ? (collapsed ? "scale-[0.55] md:scale-[0.54]" : "scale-100") : `md:scale-100 ${collapsed ? "max-md:scale-[0.55]" : "scale-100"}`
           }`}
         >
           {show3d ? (
@@ -119,8 +147,14 @@ function ServiceCard({
         </div>
       </div>
       <h3
-        className={`display relative row-start-2 md:col-span-2 md:mt-4 md:self-auto md:text-[clamp(2.1rem,3.4vw,3.1rem)] ${
-          collapsed ? "max-md:col-span-1 max-md:mt-0.5 max-md:self-start max-md:text-[1.6rem] max-md:leading-[1.05]" : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
+        className={`display relative row-start-2 ${
+          all
+            ? collapsed
+              ? "col-span-1 mt-0.5 self-start text-[1.6rem] leading-[1.05] md:mt-1 md:text-[clamp(1.8rem,2.4vw,2.3rem)]"
+              : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
+            : `md:col-span-2 md:mt-4 md:self-auto md:text-[clamp(2.1rem,3.4vw,3.1rem)] ${
+                collapsed ? "max-md:col-span-1 max-md:mt-0.5 max-md:self-start max-md:text-[1.6rem] max-md:leading-[1.05]" : "col-span-2 mt-4 text-[clamp(2.1rem,3.4vw,3.1rem)]"
+              }`
         }`}
       >
         {service.title}
@@ -132,19 +166,23 @@ function ServiceCard({
         aria-controls={bodyId}
         onClick={toggle}
         data-toggle
-        className={`relative flex items-center justify-between gap-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg md:hidden ${
-          collapsed ? "max-md:col-start-3 max-md:row-span-2 max-md:row-start-1" : "col-span-2 mt-5 border-t border-line pt-4"
+        className={`relative flex items-center justify-between gap-4 text-left text-[0.95rem] text-muted transition-colors hover:text-fg ${
+          all
+            ? collapsed
+              ? "col-start-3 row-span-2 row-start-1"
+              : "col-span-2 mt-5 border-t border-line pt-4"
+            : `md:hidden ${collapsed ? "max-md:col-start-3 max-md:row-span-2 max-md:row-start-1" : "col-span-2 mt-5 border-t border-line pt-4"}`
         }`}
       >
         {/* Tiiviissä kortissa näkyy vain plus-painike; teksti jää ruudunlukijoille */}
-        <span className={collapsed ? "max-md:sr-only" : ""}>{open ? "Näytä vähemmän" : `Lue lisää: ${service.title}`}</span>
-        <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong">
+        <span className={collapsed ? (all ? "sr-only" : "max-md:sr-only") : ""}>{open ? "Näytä vähemmän" : `Lue lisää: ${service.title}`}</span>
+        <span aria-hidden className={`relative grid shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-fg ${all ? "h-9 w-9 md:h-11 md:w-11" : "h-9 w-9"}`}>
           <span className="absolute h-px w-3 bg-fg" />
           <span className={`absolute h-px w-3 bg-fg transition-transform duration-500 ${open ? "rotate-0" : "rotate-90"}`} />
         </span>
       </button>
 
-      <div ref={body} id={bodyId} className={`relative col-span-2 flex-col overflow-hidden md:flex md:overflow-visible ${collapsed ? "max-md:hidden" : "flex"}`}>
+      <div ref={body} id={bodyId} className={`relative col-span-2 flex-col overflow-hidden ${all ? (collapsed ? "hidden" : "flex") : `md:flex md:overflow-visible ${collapsed ? "max-md:hidden" : "flex"}`}`}>
         <p className="mt-4 max-w-md leading-relaxed text-muted">{detailed ? service.description : service.short}</p>
 
         {detailed && (
@@ -184,6 +222,7 @@ export default function ServicesGrid({
   headingAs = "h2",
   className = "",
   emerge = false,
+  collapseDesktop = false,
 }: Props) {
   const root = useRef<HTMLElement>(null);
   const { tier, reduced, webgl } = useDeviceTier();
@@ -208,9 +247,9 @@ export default function ServicesGrid({
     <section ref={root} aria-labelledby="palvelut-otsikko" className={`relative section-y ${emerge ? "z-10" : ""} ${className}`}>
       <div className="container-x relative">
         <SectionHeader index={index} label="Palvelut" title={title} text={text} link={link} id="palvelut-otsikko" as={headingAs} />
-        <div className={`mt-16 grid gap-4 md:mt-20 md:grid-cols-2 ${detailed ? "" : "xl:grid-cols-3"}`}>
+        <div className={`mt-16 grid gap-4 md:mt-20 md:grid-cols-2 ${collapseDesktop ? "items-start" : ""} ${detailed ? "" : "xl:grid-cols-3"}`}>
           {services.map((s, i) => (
-            <ServiceCard key={s.slug} service={s} i={i} detailed={detailed} show3d={show3d} tier={tier ?? "low"} still={reduced} />
+            <ServiceCard key={s.slug} service={s} i={i} detailed={detailed} show3d={show3d} tier={tier ?? "low"} still={reduced} all={collapseDesktop} />
           ))}
         </div>
       </div>
