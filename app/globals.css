@@ -530,3 +530,20 @@ html:not([data-navigated]) .page-enter {
     scale: 1;
   }
 }
+
+/* Puhelimen alapalkki: valittu kuvake ponnahtaa */
+@keyframes tab-pop {
+  0% { transform: scale(0.78); }
+  55% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.tab-pop {
+  animation: tab-pop 0.55s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.tab-item:active svg {
+  transform: scale(0.86);
+  transition: transform 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-pop { animation: none; }
+}

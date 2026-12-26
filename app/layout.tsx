@@ -7,6 +7,7 @@ import BoxReveal from "@/components/providers/BoxReveal";
 import { Analytics } from "@vercel/analytics/next";
 import Grain from "@/components/ui/Grain";
 import Navbar from "@/components/layout/Navbar";
+import TabBar from "@/components/layout/TabBar";
 import ContactFooter from "@/components/sections/ContactFooter";
 import JsonLd from "@/components/ui/JsonLd";
 import { services } from "@/lib/site";
@@ -50,12 +51,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#050506",
   colorScheme: "dark",
+  // Alapalkki voi huomioida iPhonen kotipalkin alueen
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fi" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
-      <body className="min-h-dvh">
+      {/* Puhelimella alapalkille tilaa sivun loppuun */}
+      <body className="min-h-dvh max-lg:pb-[calc(4.6rem+max(0.6rem,env(safe-area-inset-bottom)))]">
         <a
           href="#sisalto"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-ink"
@@ -67,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="sisalto">{children}</main>
           <BoxReveal />
           <ContactFooter />
+          <TabBar />
         </SmoothScroll>
         {/* Evästeetön kävijäanalytiikka (Vercel Web Analytics) – ei vaadi suostumusta */}
         <Analytics />

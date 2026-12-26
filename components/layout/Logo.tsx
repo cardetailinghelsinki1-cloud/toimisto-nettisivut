@@ -23,7 +23,7 @@ export default function Logo({ onClick }: { onClick?: () => void }) {
       <LogoMark className="h-7 w-7 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:rotate-90" />
       <span className="flex items-baseline gap-2">
         <span className="font-serif text-[1.6rem] leading-none tracking-tight">Northglass</span>
-        <span className="font-mono text-[0.6rem] tracking-[0.3em] text-muted">
+        <span className="font-mono text-[0.6rem] tracking-[0.3em] text-muted max-[379px]:hidden">
           {" "}
           DIGITAL
         </span>
