@@ -43,3 +43,6 @@ next-env.d.ts
 !.env.example
 .vercel
 .screens/
+
+# Testikuvat juuressa
+/*.png
