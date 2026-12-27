@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CONTACT_SESSION_KEY } from "@/components/sections/ThankYou";
 import MagneticButton from "@/components/ui/MagneticButton";
+import SlideToSubmit from "@/components/ui/SlideToSubmit";
 import Link from "next/link";
 import { NO_SITE, budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
@@ -26,6 +27,9 @@ export default function ContactForm() {
   const [touched, setTouched] = useState<Partial<Record<keyof ContactData, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
+  // Puhelimella lomake lähtee vain liu'utuspainikkeella (ei vahingossa Enterillä tai napautuksella)
+  const slid = useRef(false);
+  const [slideReset, setSlideReset] = useState(0);
   const router = useRouter();
 
   // Paketti esivalitaan, jos tultiin Palvelut-sivun painikkeesta (?paketti=peak)
@@ -48,12 +52,16 @@ export default function ContactForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const viaSlide = slid.current;
+    slid.current = false;
+    if (window.matchMedia("(max-width: 1023px)").matches && !viaSlide) return;
     const errs = validateContact(data);
     setErrors(errs);
     setTouched({ name: true, email: true, phone: true, company: true, currentSite: true, budget: true, message: true });
     if (Object.keys(errs).length) {
       const first = Object.keys(errs)[0];
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      setSlideReset((n) => n + 1);
       return;
     }
     setStatus("sending");
@@ -67,13 +75,15 @@ export default function ContactForm() {
         router.push("/kiitos");
         return;
       }
-      else if (r.status === 503) setStatus("not_configured");
+      setSlideReset((n) => n + 1);
+      if (r.status === 503) setStatus("not_configured");
       else if (r.status === 400) {
         const j = await r.json().catch(() => ({}));
         if (j.errors) setErrors(j.errors);
         setStatus("idle");
       } else setStatus("error");
     } catch {
+      setSlideReset((n) => n + 1);
       setStatus("error");
     }
   };
@@ -222,10 +232,23 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-6">
-        <MagneticButton type="submit" disabled={status === "sending"} className="group/send px-8">
-          {status === "sending" ? "Lähetetään…" : "Lähetä viesti"}{" "}
-          <span aria-hidden className="transition-transform duration-300 group-hover/send:translate-x-1">→</span>
-        </MagneticButton>
+        {/* Koneella tavallinen painike, puhelimella liu'utettava */}
+        <div className="max-lg:hidden">
+          <MagneticButton type="submit" disabled={status === "sending"} className="group/send px-8">
+            {status === "sending" ? "Lähetetään…" : "Lähetä viesti"}{" "}
+            <span aria-hidden className="transition-transform duration-300 group-hover/send:translate-x-1">→</span>
+          </MagneticButton>
+        </div>
+        <div className="w-full lg:hidden">
+          <SlideToSubmit
+            busy={status === "sending"}
+            resetKey={slideReset}
+            onComplete={() => {
+              slid.current = true;
+              formRef.current?.requestSubmit();
+            }}
+          />
+        </div>
         <p className="max-w-sm text-sm text-dim">
           Käytämme tietojasi vain yhteydenottoosi vastaamiseen. Lue lisää{" "}
           <Link href="/tietosuoja" className="text-muted underline underline-offset-4 transition-colors hover:text-fg">
