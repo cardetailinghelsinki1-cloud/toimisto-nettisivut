@@ -80,16 +80,17 @@ export default function SlideToSubmit({ onComplete, busy = false, resetKey = 0, 
     <div
       ref={track}
       // Koko painike suurenee kimmoisasti, kun liu'utus alkaa, ja palaa joustaen
-      className={`slide-track relative flex h-[4.25rem] w-full select-none items-center overflow-hidden rounded-full border bg-white/[0.04] p-1.5 [touch-action:pan-y] transition-[transform,border-color,background-color] motion-reduce:transition-none ${
+      // Lasinen ja kiiltävä kuten alapalkki (.tabbar antaa kaarevan heijastuksen ja valojuovat)
+      className={`slide-track tabbar relative flex h-[4.25rem] w-full select-none items-center overflow-hidden rounded-full border bg-gradient-to-b from-[rgba(60,60,68,0.06)] to-[rgba(20,20,24,0.07)] p-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.34),inset_0_-1px_0_rgba(255,255,255,0.12),inset_0_0_0_0.5px_rgba(255,255,255,0.06)] backdrop-blur-[2px] backdrop-saturate-[1.9] backdrop-brightness-[1.08] [text-shadow:0_1px_8px_rgba(0,0,0,0.8)] [touch-action:pan-y] transition-[transform,border-color] motion-reduce:transition-none ${
         dragging
-          ? "scale-[1.04] border-white/30 bg-white/[0.07] duration-300 ease-[cubic-bezier(0.3,1.8,0.45,1)]"
-          : "scale-100 border-line-strong duration-[650ms] ease-[cubic-bezier(0.3,1.9,0.4,1)]"
+          ? "scale-[1.04] border-white/[0.32] duration-300 ease-[cubic-bezier(0.3,1.8,0.45,1)]"
+          : "scale-100 border-white/[0.2] duration-[650ms] ease-[cubic-bezier(0.3,1.9,0.4,1)]"
       }`}
     >
       {/* Täyttö nupin perässä */}
       <span
         aria-hidden
-        className={`absolute inset-y-1.5 left-1.5 rounded-full bg-white/[0.1] ${dragging ? "" : "transition-[width] duration-500 ease-[cubic-bezier(0.3,1.6,0.45,1)]"}`}
+        className={`absolute inset-y-1.5 left-1.5 rounded-full border border-white/[0.1] bg-gradient-to-b from-white/[0.1] to-white/[0.02] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] ${dragging ? "" : "transition-[width] duration-500 ease-[cubic-bezier(0.3,1.6,0.45,1)]"}`}
         style={{ width: `calc(${x}px + 3.25rem)` }}
       />
       <span
@@ -112,15 +113,16 @@ export default function SlideToSubmit({ onComplete, busy = false, resetKey = 0, 
           // Näppäimistöllä (Enter/välilyönti) lähetys onnistuu suoraan; kosketus vaatii liu'utuksen
           if (e.detail === 0 && !locked) finish();
         }}
-        className={`relative z-[1] grid !opacity-100 h-[3.25rem] w-[3.25rem] shrink-0 cursor-grab place-items-center rounded-full bg-fg text-ink shadow-[0_6px_20px_-6px_rgba(255,255,255,0.45)] active:cursor-grabbing [touch-action:none] ${
+        // Nuppi on lasinen helmi kuten alapalkin valintapilleri, vain kirkkaampi
+        className={`tab-pill relative z-[1] grid !opacity-100 h-[3.25rem] w-[3.25rem] shrink-0 cursor-grab place-items-center rounded-full border border-white/[0.35] bg-gradient-to-b from-white/[0.34] to-white/[0.08] text-fg shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7),0_0_22px_-6px_rgba(255,255,255,0.35),inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-1px_0_rgba(255,255,255,0.15)] backdrop-blur-[3px] active:cursor-grabbing [touch-action:none] ${
           dragging ? "scale-[1.06]" : "transition-[transform] duration-[600ms] ease-[cubic-bezier(0.3,1.6,0.45,1)]"
         }`}
         style={{ transform: `translateX(${x}px)${dragging ? " scale(1.06)" : ""}` }}
       >
         {busy ? (
-          <span aria-hidden className="h-5 w-5 animate-spin rounded-full border-2 border-ink/25 border-t-ink" />
+          <span aria-hidden className="h-5 w-5 animate-spin rounded-full border-2 border-white/25 border-t-white" />
         ) : (
-          <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden viewBox="0 0 24 24" className="relative h-5 w-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             {done ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
           </svg>
         )}
