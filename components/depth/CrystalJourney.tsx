@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
+import { loadGate } from "@/lib/loadGate";
 import type { JourneyState } from "@/components/three/CrystalWorld";
 
 const CrystalWorld = dynamic(() => import("@/components/three/CrystalWorld"), { ssr: false });
@@ -40,6 +41,7 @@ export default function CrystalJourney({
   const [desktop, setDesktop] = useState(false);
   const [active, setActive] = useState(false);
   const [shown, setShown] = useState(false);
+  const warmed = useRef(false);
   const [sections, setSections] = useState(0);
 
   useEffect(() => {
@@ -51,6 +53,14 @@ export default function CrystalJourney({
   }, []);
 
   const enabled = desktop && !reduced && webgl && !!tier;
+  // Latausruutu odottaa, että kristallin varjostimet on käännetty, ettei heron timantti nyi sen jälkeen
+  const gateDone = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!enabled || gateDone.current) return;
+    gateDone.current = loadGate.expect();
+    const safety = setTimeout(() => gateDone.current?.(), 6000);
+    return () => clearTimeout(safety);
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled || !ready) return;
@@ -112,7 +122,21 @@ export default function CrystalJourney({
       const y = window.scrollY, vh = window.innerHeight;
       const fin = smooth((y + vh - wrapTop - vh * 0.15) / (vh * 0.7));
       const out = 1 - smooth((y - (wrapBottom - vh * 0.7)) / (vh * 0.45));
-      l.style.opacity = String(Math.min(fin, out) * dim);
+      const op = Math.min(fin, out) * dim;
+      l.style.opacity = String(op);
+      seen = op > 0.003;
+      sync();
+    };
+    // Piirretään vain, kun kenttä on oikeasti näkyvissä (läpinäkymättömyys > 0). Muuten näkymätön
+    // kristalli veisi näytönohjaimelta tehoa heron 3D-timantilta. Ensimmäiset ruudut piirretään
+    // kuitenkin heti, jotta varjostimet kääntyvät jo latausruudun aikana.
+    let seen = false, inView = false, last: boolean | null = null;
+    const sync = () => {
+      const on = !warmed.current || (seen && inView);
+      if (on !== last) {
+        last = on;
+        setActive(on);
+      }
     };
 
     const tick = () => {
@@ -135,7 +159,13 @@ export default function CrystalJourney({
     window.addEventListener("pointermove", move, { passive: true });
 
     // Piirretään vain, kun osuus on näkyvissä
-    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "20% 0px" });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        inView = e.isIntersecting;
+        sync();
+      },
+      { rootMargin: "20% 0px" },
+    );
     io.observe(w);
 
     return () => {
@@ -157,7 +187,7 @@ export default function CrystalJourney({
           style={{ opacity: 0 }}
         >
           <div className={`absolute inset-0 transition-opacity duration-1000 ${shown ? "opacity-100" : "opacity-0"}`}>
-            {sections > 0 && <CrystalWorld state={state} tier={tier} active={active} onReady={() => setShown(true)} sections={sections} home={home} />}
+            {sections > 0 && <CrystalWorld state={state} tier={tier} active={active} onReady={() => { warmed.current = true; gateDone.current?.(); setShown(true); }} sections={sections} home={home} />}
           </div>
           {/* Reunojen tummennus pitää tekstin luettavana kristallin päällä */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,6,0.12)_20%,rgba(5,5,6,0.6)_100%)]" />

@@ -50,9 +50,9 @@ export default function HeroArt() {
   return (
     <>
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute right-[-10vw] top-[-12vh] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),transparent_62%)] blur-2xl motion-safe:animate-[hero-drift_22s_ease-in-out_infinite]" />
-        <div className="absolute bottom-[-20vh] right-[18vw] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(200,210,225,0.06),transparent_60%)] blur-3xl motion-safe:animate-[hero-drift_28s_ease-in-out_-9s_infinite_reverse]" />
-        <div className="hero-dots absolute inset-0 motion-safe:animate-[hero-grid-pulse_7s_ease-in-out_infinite]" />
+        <div className="absolute right-[-10vw] top-[-12vh] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),transparent_62%)] blur-2xl md:motion-safe:animate-[hero-drift_22s_ease-in-out_infinite]" />
+        <div className="absolute bottom-[-20vh] right-[18vw] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(200,210,225,0.06),transparent_60%)] blur-3xl md:motion-safe:animate-[hero-drift_28s_ease-in-out_-9s_infinite_reverse]" />
+        <div className="hero-dots absolute inset-0 md:motion-safe:animate-[hero-grid-pulse_7s_ease-in-out_infinite]" />
         <div className="absolute inset-y-0 left-0 w-[40%] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.06)_45%,rgba(255,255,255,0.1)_50%,rgba(255,255,255,0.06)_55%,transparent)] opacity-0 motion-safe:animate-[hero-sweep_2.6s_cubic-bezier(0.22,1,0.36,1)_0.5s_1_both]" />
       </div>
       <div

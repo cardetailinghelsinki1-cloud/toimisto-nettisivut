@@ -73,6 +73,12 @@ function Scene({ state, onReady }: { state: React.RefObject<LoadState>; onReady:
 
   useEffect(() => {
     gl.localClippingEnabled = true;
+    // Latausruudun poistuessa WebGL-konteksti vapautetaan heti, ettei se vie puhelimen
+    // näytönohjaimelta tehoa heron 3D-timantilta
+    return () => {
+      gl.dispose();
+      gl.forceContextLoss();
+    };
   }, [gl]);
 
   const gem = useMemo(() => {

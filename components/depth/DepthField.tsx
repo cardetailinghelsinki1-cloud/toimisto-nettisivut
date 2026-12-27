@@ -75,7 +75,8 @@ export default function DepthField({
     // Vain puhelin -tilassa koneella ei piirretä mitään
     if (!drawStars || ((mobileOnly || !desktopCanvas) && window.matchMedia("(min-width: 1024px)").matches)) return () => mm.revert();
     const small = window.matchMedia("(max-width: 767px)").matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+    // Puhelimella 1x: pienet tähdet näyttävät samalta, ja näytönohjain jää heron 3D-timantille
+    const dpr = small ? 1 : Math.min(window.devicePixelRatio || 1, 1.75);
     const count = small ? 120 : Math.round(320 * density);
 
     const rnd = (a: number, b: number) => a + Math.random() * (b - a);

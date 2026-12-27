@@ -163,7 +163,13 @@ export default function CrystalWorld({
       camera={{ position: stops[0].pos, fov: 40, near: 0.05, far: 200 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
-      onCreated={() => requestAnimationFrame(onReady)}
+      onCreated={({ gl, scene, camera }) =>
+        requestAnimationFrame(() => {
+          // Varjostimet käännetään heti (latausruudun aikana), ei vasta kun kristalli tulee näkyviin
+          gl.compile(scene, camera);
+          setTimeout(onReady, 300);
+        })
+      }
       aria-hidden
     >
       <Lights />
