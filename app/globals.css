@@ -541,21 +541,10 @@ html:not([data-navigated]) .page-enter {
 .tab-pop {
   animation: tab-pop 0.65s cubic-bezier(0.3, 1.5, 0.45, 1);
 }
-/* Koko palkki joustaa kuin yksi painike */
-.tabbar {
-  transform-origin: 50% 100%;
-  transition: transform 0.7s cubic-bezier(0.25, 2.2, 0.4, 1);
-  will-change: transform;
-}
-.tabbar.is-pressed {
-  transform: scale(1.06);
-  transition: transform 0.35s cubic-bezier(0.25, 1.9, 0.45, 1);
-}
 .tab-item:active svg {
   transform: scale(0.86);
   transition: transform 0.15s;
 }
 @media (prefers-reduced-motion: reduce) {
   .tab-pop { animation: none; }
-  .tabbar, .tabbar.is-pressed { transition: none; transform: none; }
 }

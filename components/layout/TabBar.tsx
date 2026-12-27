@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { navLinks } from "@/lib/site";
 
 /** Alapalkin sivut: Yhteystiedot jää pois, koska yläpalkin Aloita projekti -painike vie sinne. */
@@ -52,21 +52,6 @@ export default function TabBar() {
     setPending(null);
   }
 
-  // Koko palkki on kuin yksi iso painike: painettaessa se kasvaa kimmoisasti ja palaa pomppien
-  const [pressed, setPressed] = useState(false);
-  const pressStart = useRef(0);
-  const releaseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const press = () => {
-    if (releaseTimer.current) clearTimeout(releaseTimer.current);
-    pressStart.current = performance.now();
-    setPressed(true);
-  };
-  const release = () => {
-    // Nopeassakin napautuksessa palkki ehtii kasvaa ennen kuin se pomppaa takaisin
-    const wait = Math.max(0, 200 - (performance.now() - pressStart.current));
-    releaseTimer.current = setTimeout(() => setPressed(false), wait);
-  };
-
   const current = tabs.findIndex((l) => (l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)));
   const pendingIndex = pending ? tabs.findIndex((l) => l.href === pending) : -1;
   const active = pendingIndex >= 0 ? pendingIndex : current;
@@ -77,11 +62,7 @@ export default function TabBar() {
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] lg:hidden"
     >
       <div
-        onPointerDown={press}
-        onPointerUp={release}
-        onPointerCancel={release}
-        onPointerLeave={() => pressed && release()}
-        className={`tabbar pointer-events-auto relative ${pressed ? "is-pressed" : ""} mx-auto flex max-w-[30rem] rounded-full border border-white/[0.2] bg-gradient-to-b from-[rgba(60,60,68,0.06)] to-[rgba(20,20,24,0.07)] p-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-[2px] backdrop-saturate-[1.9] backdrop-brightness-[1.08] [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]`}
+        className={`tabbar pointer-events-auto relative mx-auto flex max-w-[30rem] rounded-full border border-white/[0.2] bg-gradient-to-b from-[rgba(60,60,68,0.06)] to-[rgba(20,20,24,0.07)] p-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-[2px] backdrop-saturate-[1.9] backdrop-brightness-[1.08] [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]`}
       >
         {/* Liukuva lasinen valinta */}
         <span
