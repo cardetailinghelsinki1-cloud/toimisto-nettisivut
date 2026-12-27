@@ -112,9 +112,11 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                     mode === value ? "bg-ink text-fg" : "border border-line-strong text-fg"
                   }`}
                 >
-                  <span className="hidden sm:inline">Säästä jopa </span>
-                  <span className="sm:hidden">jopa −</span>
-                  {maxSaving} %
+                  {/* Puhelimella lyhyempi muoto; tekstissä (hakukoneet, ruudunlukijat) vain yksi versio */}
+                  <span className="sr-only">Säästä jopa {maxSaving} %</span>
+                  <span aria-hidden data-ch="Säästä jopa " className="ch-css hidden whitespace-pre sm:inline" />
+                  <span aria-hidden data-ch="jopa −" className="ch-css sm:hidden" />
+                  <span aria-hidden data-ch={`${maxSaving} %`} className="ch-css" />
                 </span>
               )}
             </button>

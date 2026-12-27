@@ -635,3 +635,15 @@ html:not([data-navigated]) .page-enter {
   52% { opacity: 0.9; }
   100% { opacity: 0; }
 }
+
+/* Rullaavan laskurin numerosarake: 20 riviä (0–9 kahdesti), vain CSS-sisältöä */
+.digit-reel::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block;
+  white-space: pre;
+  line-height: 1em;
+  text-align: center;
+}
+.ch-css::before {
+  content: attr(data-ch);
+}

@@ -182,28 +182,24 @@ export default function AnimatedText({
           {display ?? value}
           {suffix}
         </span>
+        {/* Näkyvä versio piirretään kokonaan CSS:llä: sivun tekstiin jää vain yllä oleva oikea luku */}
         <span aria-hidden className="inline-flex overflow-hidden leading-none">
-          {prefix && <span>{prefix}</span>}
+          {prefix && <span data-ch={prefix} className="ch-css whitespace-pre" />}
           {digits.map((ch, i) =>
             /\d/.test(ch) ? (
               <span
                 key={i}
                 className="relative inline-block h-[1em] overflow-hidden"
               >
-                <span data-digit={ch} className="flex flex-col">
-                  {/* Kaksi kierrosta numeroita, jotta rulla pyörähtää kunnolla */}
-                  {Array.from({ length: 20 }, (_, n) => (
-                    <span key={n} className="block h-[1em] leading-none">
-                      {n % 10}
-                    </span>
-                  ))}
-                </span>
+                {/* Rullan numerot (kaksi kierrosta 0–9) piirretään CSS:llä, jotta sivun tekstissä
+                    (hakukoneet, tekoälyt) näkyy vain oikea luku eikä rullan numerosarjaa */}
+                <span data-digit={ch} className="digit-reel block" />
               </span>
             ) : (
-              <span key={i}>{ch}</span>
+              <span key={i} data-ch={ch} className="ch-css whitespace-pre" />
             ),
           )}
-          {suffix && <span className="ml-[0.05em] whitespace-pre">{suffix}</span>}
+          {suffix && <span data-ch={suffix} className="ch-css ml-[0.05em] whitespace-pre" />}
         </span>
       </Tag>
     );
