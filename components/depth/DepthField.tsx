@@ -121,6 +121,215 @@ export default function DepthField({
       onLeaveBack: () => (fade.v = 0),
     });
 
+    // ---------- Avaruuden kulkijat: tähdenlennot, leijuvat timantit, satelliitit ja sukkulat ----------
+    type Flyer = { kind: "meteor" | "gem" | "sat" | "shuttle"; x: number; y: number; vx: number; vy: number; s: number; rot: number; vr: number; life: number; depth: number };
+    const flyers: Flyer[] = [];
+    const timers = { meteor: rnd(1.5, 4), gem: 0, sat: rnd(6, 14), shuttle: rnd(2, 5) };
+    const maxGems = small ? 2 : 5;
+
+    const spawn = (kind: Flyer["kind"]) => {
+      const fromLeft = Math.random() < 0.5;
+      if (kind === "meteor") {
+        // Nopea viiru ylhäältä vinosti alas
+        const sp = rnd(700, 1200), ang = rnd(0.35, 0.7) * (fromLeft ? 1 : -1);
+        flyers.push({ kind, x: rnd(w * 0.1, w * 0.9), y: rnd(-40, h * 0.35), vx: Math.sin(ang) * sp, vy: Math.cos(ang) * sp * 0.55, s: rnd(0.7, 1.3), rot: 0, vr: 0, life: 0, depth: 1 });
+      } else {
+        const depth = kind === "gem" ? rnd(0.3, 1) : rnd(0.45, 1);
+        const sp = kind === "gem" ? rnd(12, 40) : kind === "sat" ? rnd(18, 34) : rnd(55, 95);
+        flyers.push({
+          kind,
+          x: fromLeft ? -80 : w + 80,
+          y: rnd(h * 0.08, h * 0.92),
+          vx: (fromLeft ? 1 : -1) * sp * depth,
+          vy: rnd(-12, 12) * depth,
+          s: (kind === "gem" ? rnd(5, 13) : kind === "sat" ? rnd(0.7, 1.1)   : rnd(1, 1.5)) * depth * (small ? 0.75 : 1),
+          rot: rnd(0, Math.PI * 2),
+          vr: kind === "gem" ? rnd(-0.6, 0.6) : kind === "sat" ? rnd(-0.25, 0.25) : 0,
+          life: 0,
+          depth,
+        });
+      }
+    };
+    // Muutama timantti on avaruudessa heti alussa
+    for (let i = 0; i < maxGems; i++) {
+      spawn("gem");
+      const g = flyers[flyers.length - 1];
+      g.x = rnd(0, w || window.innerWidth);
+    }
+
+    const drawGem = (f: Flyer, a: number) => {
+      const r = f.s;
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      const flash = 0.5 + 0.5 * Math.sin(f.life * 2 + f.depth * 9);
+      const g = ctx.createLinearGradient(-r, -r * 1.4, r, r * 1.4);
+      g.addColorStop(0, `rgba(255,255,255,${0.55 * a})`);
+      g.addColorStop(0.5, `rgba(255,255,255,${(0.08 + flash * 0.25) * a})`);
+      g.addColorStop(1, `rgba(255,255,255,${0.15 * a})`);
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.4);
+      ctx.lineTo(r, 0);
+      ctx.lineTo(0, r * 1.4);
+      ctx.lineTo(-r, 0);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(255,255,255,${0.7 * a})`;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-r, 0);
+      ctx.lineTo(r, 0);
+      ctx.moveTo(0, -r * 1.4);
+      ctx.lineTo(0, r * 1.4);
+      ctx.strokeStyle = `rgba(255,255,255,${0.25 * a})`;
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const drawSat = (f: Flyer, a: number) => {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      ctx.scale(f.s, f.s);
+      ctx.fillStyle = `rgba(230,232,240,${0.85 * a})`;
+      ctx.fillRect(-4, -4, 8, 8);
+      ctx.strokeStyle = `rgba(255,255,255,${0.55 * a})`;
+      ctx.lineWidth = 0.7;
+      for (const sx of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(sx * 4, 0);
+        ctx.lineTo(sx * 7, 0);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(150,165,200,${0.55 * a})`;
+        ctx.fillRect(sx > 0 ? 7 : -23, -4.5, 16, 9);
+        ctx.strokeRect(sx > 0 ? 7 : -23, -4.5, 16, 9);
+        for (let i = 1; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo((sx > 0 ? 7 : -23) + i * 4, -4.5);
+          ctx.lineTo((sx > 0 ? 7 : -23) + i * 4, 4.5);
+          ctx.stroke();
+        }
+      }
+      // Vilkkuva merkkivalo
+      if (Math.sin(f.life * 4) > 0.7) {
+        ctx.fillStyle = `rgba(255,255,255,${a})`;
+        ctx.beginPath();
+        ctx.arc(0, -6, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    const drawShuttle = (f: Flyer, a: number) => {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      const dir = f.vx >= 0 ? 1 : -1;
+      ctx.scale(f.s * dir, f.s);
+      ctx.rotate(Math.atan2(f.vy, Math.abs(f.vx)) * dir);
+      // Moottorin hehku
+      const flick = 0.75 + Math.random() * 0.25;
+      const g = ctx.createRadialGradient(-22, 0, 0, -22, 0, 16 * flick);
+      g.addColorStop(0, `rgba(255,255,255,${0.9 * a})`);
+      g.addColorStop(0.35, `rgba(190,210,255,${0.45 * a})`);
+      g.addColorStop(1, "rgba(190,210,255,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(-40, -16, 30, 32);
+      // Runko, siipi ja pyrstö
+      ctx.fillStyle = `rgba(236,238,244,${0.92 * a})`;
+      ctx.strokeStyle = `rgba(255,255,255,${0.6 * a})`;
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(28, 1);
+      ctx.quadraticCurveTo(24, -4.5, 14, -4.5);
+      ctx.lineTo(-15, -4.5);
+      ctx.lineTo(-19, -2.5);
+      ctx.lineTo(-19, 2.5);
+      ctx.lineTo(-15, 4.5);
+      ctx.lineTo(14, 4.5);
+      ctx.quadraticCurveTo(24, 4.5, 28, 1);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(8, 4);
+      ctx.lineTo(-11, 13);
+      ctx.lineTo(-16, 13);
+      ctx.lineTo(-14, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-9, -4.5);
+      ctx.lineTo(-15, -14);
+      ctx.lineTo(-18.5, -14);
+      ctx.lineTo(-17, -4.5);
+      ctx.closePath();
+      ctx.fill();
+      // Ohjaamon ikkunat
+      ctx.fillStyle = `rgba(20,22,30,${0.9 * a})`;
+      ctx.fillRect(17, -3, 2.4, 1.6);
+      ctx.fillRect(20.5, -2.6, 2, 1.4);
+      ctx.restore();
+    };
+
+    const drawMeteor = (f: Flyer, a: number) => {
+      const len = 160 * f.s;
+      const n = Math.hypot(f.vx, f.vy) || 1;
+      const tx = f.x - (f.vx / n) * len, ty = f.y - (f.vy / n) * len;
+      const g = ctx.createLinearGradient(f.x, f.y, tx, ty);
+      g.addColorStop(0, `rgba(255,255,255,${0.95 * a})`);
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.4 * f.s;
+      ctx.beginPath();
+      ctx.moveTo(f.x, f.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, 1.4 * f.s, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    /** Liikuttaa ja piirtää kulkijat. Vieritys siirtää niitä pystysuunnassa syvyyden mukaan (parallaksi). */
+    const drawFlyers = (dt: number, scrollD: number) => {
+      timers.meteor -= dt;
+      timers.sat -= dt;
+      timers.shuttle -= dt;
+      if (timers.meteor <= 0) {
+        spawn("meteor");
+        timers.meteor = rnd(2.5, 6.5);
+      }
+      if (timers.sat <= 0) {
+        if (!flyers.some((f) => f.kind === "sat")) spawn("sat");
+        timers.sat = rnd(14, 26);
+      }
+      if (timers.shuttle <= 0) {
+        if (!flyers.some((f) => f.kind === "shuttle")) spawn("shuttle");
+        timers.shuttle = rnd(16, 32);
+      }
+      if (flyers.filter((f) => f.kind === "gem").length < maxGems) spawn("gem");
+
+      for (let i = flyers.length - 1; i >= 0; i--) {
+        const f = flyers[i];
+        f.life += dt;
+        // Vieritys: kaukaiset liikkuvat vähän, lähellä olevat enemmän; nopea vieritys kiihdyttää sukkulaa
+        const boost = f.kind === "shuttle" ? 1 + Math.min(3, Math.abs(scrollD) / 12) : 1;
+        f.x += f.vx * dt * boost;
+        f.y += f.vy * dt - (f.kind === "meteor" ? 0 : scrollD * 0.35 * f.depth);
+        f.rot += f.vr * dt;
+        const off = f.x < -160 || f.x > w + 160 || f.y < -200 || f.y > h + 200;
+        if (off || (f.kind === "meteor" && f.life > 1.6)) {
+          flyers.splice(i, 1);
+          continue;
+        }
+        const a = f.kind === "meteor" ? Math.min(1, f.life * 6) * Math.max(0, 1 - f.life / 1.6) : Math.min(1, f.life / 1.2) * (0.35 + 0.65 * f.depth);
+        if (f.kind === "meteor") drawMeteor(f, a);
+        else if (f.kind === "gem") drawGem(f, a);
+        else if (f.kind === "sat") drawSat(f, a);
+        else drawShuttle(f, a);
+      }
+    };
+
     let camZ = 0;
     let lastScroll = window.scrollY;
     let vel = 0;
@@ -138,7 +347,7 @@ export default function DepthField({
       vel += (d - vel) * 0.18;
 
       // Vieritys = liike syvyydessä; pieni vakioajelehdinta pitää avaruuden elävänä
-      camZ += d * 0.9 + (reduced ? 0 : 14 * dt) + depthCam.boost * 900 * dt;
+      camZ += d * 0.6 + (reduced ? 0 : 14 * dt) + depthCam.boost * 900 * dt;
       shownOpacity += (fade.v - shownOpacity) * 0.08;
       cv.style.opacity = shownOpacity.toFixed(3);
 
@@ -178,7 +387,9 @@ export default function DepthField({
             s.px = undefined;
             continue;
           }
-          if (speed > 0.08 && s.px !== undefined && s.py !== undefined && Math.hypot(x - s.px, y - s.py) < 300) {
+          // Viiruksi vasta todella nopeassa vierityksessä; muuten tähti liikkuu pisteenä
+          const moved = s.px !== undefined && s.py !== undefined ? Math.hypot(x - s.px, y - s.py) : 0;
+          if (speed > 0.55 && moved > 9 && moved < 300 && s.px !== undefined && s.py !== undefined) {
             ctx.strokeStyle = `rgba(244,244,242,${a * 0.75})`;
             ctx.lineWidth = size;
             ctx.beginPath();
@@ -194,6 +405,8 @@ export default function DepthField({
           s.px = x;
           s.py = y;
         }
+
+        if (!reduced) drawFlyers(dt, d);
       }
       raf = requestAnimationFrame(frame);
     };

@@ -115,7 +115,7 @@ export function Glint({ start, still, position = [0, 1.12 * 1.22, 0.2] }: { star
 }
 
 /** Ohut kiertorata ja sitä pitkin kulkeva valopiste häntineen. */
-export function Orbit({ radius, tilt, speed, phase }: { radius: number; tilt: [number, number, number]; speed: number; phase: number }) {
+export function Orbit({ radius, tilt, speed, phase, ring = true }: { radius: number; tilt: [number, number, number]; speed: number; phase: number; ring?: boolean }) {
   const dots = useRef<(Mesh | null)[]>([]);
   const TAIL = 14;
   useFrame(({ clock }) => {
@@ -128,7 +128,7 @@ export function Orbit({ radius, tilt, speed, phase }: { radius: number; tilt: [n
   });
   return (
     <group rotation={tilt}>
-      <mesh>
+      <mesh visible={ring}>
         <torusGeometry args={[radius, 0.0035, 6, 220]} />
         <meshBasicMaterial color="#ffffff" transparent opacity={0.16} depthWrite={false} />
       </mesh>

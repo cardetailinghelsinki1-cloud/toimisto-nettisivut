@@ -8,7 +8,6 @@ import type { JourneyState } from "@/components/three/CrystalWorld";
 
 const CrystalWorld = dynamic(() => import("@/components/three/CrystalWorld"), { ssr: false });
 
-const STOPS = 7; // pysäkit CrystalWorldissa: osiot + kristallin sisus
 
 const smooth = (x: number) => {
   const t = Math.min(1, Math.max(0, x));
@@ -21,7 +20,17 @@ const smooth = (x: number) => {
  * viipyy (kiertää vain vähän), osioiden välissä se lentää uuteen kulmaan, ja lopuksi se sukeltaa
  * kristallin sisään ennen yhteydenottoa. Puhelimella ja vähennetyllä liikkeellä ei piirretä mitään.
  */
-export default function CrystalJourney({ children }: { children: ReactNode }) {
+export default function CrystalJourney({
+  children,
+  home = false,
+  dim = 1,
+}: {
+  children: ReactNode;
+  /** Etusivun käsin sommiteltu kamerapolku */
+  home?: boolean;
+  /** Timantin näkyvyys 0–1 (tekstipainotteisilla sivuilla himmeämpi) */
+  dim?: number;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
@@ -31,6 +40,7 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
   const [desktop, setDesktop] = useState(false);
   const [active, setActive] = useState(false);
   const [shown, setShown] = useState(false);
+  const [sections, setSections] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -52,7 +62,8 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
     let wrapTop = 0, wrapBottom = 0;
     const measure = () => {
       const vh = window.innerHeight, y = window.scrollY;
-      const kids = Array.from(c.children) as HTMLElement[];
+      const kids = (Array.from(c.children) as HTMLElement[]).filter((el) => el.offsetHeight > 0);
+      setSections(kids.length);
       marks = kids.map((el) => {
         const r = el.getBoundingClientRect();
         const a = r.top + y - vh * 0.3;
@@ -67,9 +78,8 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
     window.addEventListener("resize", measure);
 
     let target = 0, cur = 0, drift = 0, raf = 0;
-    const last = STOPS - 1;
     const compute = () => {
-      const y = window.scrollY, vh = window.innerHeight, n = Math.min(marks.length, last);
+      const y = window.scrollY, vh = window.innerHeight, n = marks.length, last = n;
       let k = 0, dr = 0;
       if (n === 0) return { k, dr };
       if (y < marks[0].a) k = 0;
@@ -102,7 +112,7 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
       const y = window.scrollY, vh = window.innerHeight;
       const fin = smooth((y + vh - wrapTop - vh * 0.15) / (vh * 0.7));
       const out = 1 - smooth((y - (wrapBottom - vh * 0.7)) / (vh * 0.45));
-      l.style.opacity = String(Math.min(fin, out));
+      l.style.opacity = String(Math.min(fin, out) * dim);
     };
 
     const tick = () => {
@@ -135,7 +145,7 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", move);
     };
-  }, [enabled, ready]);
+  }, [enabled, ready, dim]);
 
   return (
     <div ref={wrap} className="relative">
@@ -147,7 +157,7 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
           style={{ opacity: 0 }}
         >
           <div className={`absolute inset-0 transition-opacity duration-1000 ${shown ? "opacity-100" : "opacity-0"}`}>
-            <CrystalWorld state={state} tier={tier} active={active} onReady={() => setShown(true)} />
+            {sections > 0 && <CrystalWorld state={state} tier={tier} active={active} onReady={() => setShown(true)} sections={sections} home={home} />}
           </div>
           {/* Reunojen tummennus pitää tekstin luettavana kristallin päällä */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,6,0.12)_20%,rgba(5,5,6,0.6)_100%)]" />

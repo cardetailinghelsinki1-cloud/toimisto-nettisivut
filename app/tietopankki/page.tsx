@@ -4,6 +4,7 @@ import { articles } from "@/lib/articles";
 import { glossary } from "@/lib/glossary";
 import { site } from "@/lib/site";
 import DepthField from "@/components/depth/DepthField";
+import CrystalJourney from "@/components/depth/CrystalJourney";
 import PageHero from "@/components/sections/PageHero";
 import ArticleList from "@/components/article/ArticleList";
 import Dictionary from "@/components/article/Dictionary";
@@ -31,13 +32,15 @@ export default function Page() {
         title="Tietoa ennen päätöstä."
         intro="Oppaita ja vastauksia palveluyrittäjälle: mitä verkkosivut maksavat, miten asiakas löytää sinut ja mikä saa kävijän ottamaan yhteyttä. Selkokielellä, ilman teknisiä termejä."
       />
-      <DepthField mobileOnly extras>
+      <DepthField extras density={2.4}>
+      <CrystalJourney dim={0.6}>
       <ArticleList articles={articles} index="02" />
       <Dictionary index="03" />
       <div id="tyonaytteet" className="scroll-mt-20 border-t border-line">
         <ProjectsGrid projects={projects} index="04" />
       </div>
       <IncludedAll />
+      </CrystalJourney>
       </DepthField>
 
       <JsonLd

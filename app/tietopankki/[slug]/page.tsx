@@ -11,6 +11,7 @@ import MagneticButton from "@/components/ui/MagneticButton";
 import JsonLd from "@/components/ui/JsonLd";
 import RowReveal from "@/components/ui/RowReveal";
 import DepthField from "@/components/depth/DepthField";
+import CrystalJourney from "@/components/depth/CrystalJourney";
 
 /** Sisällysluettelo: väliotsikot numeroituina ankkurilinkkeinä. */
 function Toc({ toc, className = "" }: { toc: string[]; className?: string }) {
@@ -59,8 +60,9 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
 
   return (
     <>
-      {/* Puhelimella syvyys kuten etusivulla; koneella sivu ennallaan */}
-      <DepthField mobileOnly extras>
+      {/* Avaruusseikkailu kuten etusivulla: tähtipöly, kulkijat ja timanttimatka (koneella) */}
+      <DepthField extras density={2.4}>
+      <CrystalJourney dim={0.45}>
       <article>
         {/* Otsikko ja tiedot */}
         <header className="relative overflow-hidden">
@@ -205,6 +207,7 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
         </div>
       </section>
 
+      </CrystalJourney>
       </DepthField>
       <JsonLd
         data={{

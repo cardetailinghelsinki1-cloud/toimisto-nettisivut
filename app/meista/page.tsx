@@ -48,7 +48,7 @@ export default function Page() {
       />
       {/* Koneella tarina, arvot ja syyt yhtenä avaruusmatkana; puhelimella tavallinen asettelu etusivun syvyysefekteillä.
           Tiimiosio piilotettu toistaiseksi – palauta: <Team team={team} index="03" /> (lib/team.ts) */}
-      <DepthField extras>
+      <DepthField extras density={2.4}>
         <SpaceJourney
           story={story}
           values={values}

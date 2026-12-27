@@ -17,18 +17,39 @@ export type JourneyState = {
   my: number;
 };
 
-/** Kamerapolku: jokaisella pysäkillä kameran paikka ja katsepiste. Timantti on origossa. */
-const STOPS: { pos: [number, number, number]; look: [number, number, number] }[] = [
+/** Etusivun kamerapolku: jokaisella pysäkillä kameran paikka ja katsepiste. Timantti on origossa. */
+const HOME_STOPS: Stop[] = [
   { pos: [6, 1.4, 12], look: [-3.4, 0.4, 0] }, // Palvelut: timantti oikealla
   { pos: [-11, -0.6, 5.5], look: [3, 0, 0] }, // Prosessi: kierto vasemmalle, timantti vasemmalla
   { pos: [1.2, 11, 7.5], look: [0, -0.8, -1.6] }, // Hinnat: yläviistosta
   { pos: [-5, 2.4, -12], look: [3.4, 0.4, 0] }, // Työt: takaa
   { pos: [11, -2.6, 10], look: [-2.6, -0.3, 0] }, // Luvut: sivulta, timantti oikealla
   { pos: [0.4, 10, 3.2], look: [0, 0.6, 0] }, // UKK: kärjen yllä
-  { pos: [0, 0.4, 0.05], look: [0, 0.3, -6] }, // Timantin sisällä
 ];
+const INSIDE: Stop = { pos: [0, 0.4, 0.05], look: [0, 0.3, -6] };
 
-function Scene({ state, tier }: { state: React.RefObject<JourneyState>; tier: "high" | "low" }) {
+type Stop = { pos: [number, number, number]; look: [number, number, number] };
+
+/**
+ * Pysäkit osioiden määrän mukaan: etusivulla käsin sommiteltu polku, muilla sivuilla
+ * kamera kiertää timanttia tasaisesti eri korkeuksilta, timantti vuorotellen oikealla ja vasemmalla.
+ * Viimeisenä aina timantin sisus.
+ */
+export function makeStops(n: number, home: boolean): Stop[] {
+  if (home && n === HOME_STOPS.length) return [...HOME_STOPS, INSIDE];
+  const heights = [1.6, -1.2, 5.5, 0.4, -2.4, 3.2];
+  const out: Stop[] = [];
+  for (let i = 0; i < Math.max(1, n); i++) {
+    const a = 0.75 + i * 1.25, r = 13;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    // Katsepiste sivuun kameran oikealle tai vasemmalle puolelle -> timantti ruudun reunalla
+    const side = i % 2 ? 1 : -1, px = -Math.sin(a) * 3.2 * side, pz = Math.cos(a) * 3.2 * side;
+    out.push({ pos: [x, heights[i % heights.length], z], look: [px, heights[i % heights.length] * 0.15, pz] });
+  }
+  return [...out, INSIDE];
+}
+
+function Scene({ state, tier, STOPS }: { state: React.RefObject<JourneyState>; tier: "high" | "low"; STOPS: Stop[] }) {
   const camera = useThree((s) => s.camera);
   const tilt = useRef<Group>(null);
   const spin = useRef<Group>(null);
@@ -52,7 +73,7 @@ function Scene({ state, tier }: { state: React.RefObject<JourneyState>; tier: "h
       out.push({ r, a, y: s.pos[1] });
     });
     return out;
-  }, []);
+  }, [STOPS]);
 
   // Sama logon timantti kuin alasivujen heroissa (kahdeksan fasettia, litteä varjostus)
   const gem = useMemo(() => {
@@ -93,7 +114,7 @@ function Scene({ state, tier }: { state: React.RefObject<JourneyState>; tier: "h
   });
 
   return (
-    <group scale={2.4}>
+    <group scale={1.25}>
       <Billboard>
         <Glow size={5.2} z={-0.6} base={0.2} pulse={0.05} />
       </Billboard>
@@ -109,9 +130,9 @@ function Scene({ state, tier }: { state: React.RefObject<JourneyState>; tier: "h
           <Glint start={start} still={false} position={[0, 0, 0.05]} />
         </Billboard>
       </group>
-      <Orbit radius={1.85} tilt={[1.25, 0.2, 0.35]} speed={0.55} phase={0} />
-      <Orbit radius={2.1} tilt={[1.4, -0.35, -0.5]} speed={-0.38} phase={2.4} />
-      {tier === "high" && <Orbit radius={1.6} tilt={[0.9, 0.6, 1.2]} speed={0.7} phase={4.1} />}
+      <Orbit radius={1.85} tilt={[1.25, 0.2, 0.35]} speed={0.55} phase={0} ring={false} />
+      <Orbit radius={2.1} tilt={[1.4, -0.35, -0.5]} speed={-0.38} phase={2.4} ring={false} />
+      {tier === "high" && <Orbit radius={1.6} tilt={[0.9, 0.6, 1.2]} speed={0.7} phase={4.1} ring={false} />}
       <Shards count={tier === "high" ? 12 : 7} gem={gem} />
       <Sparkles count={tier === "high" ? 90 : 40} scale={[4.4, 4.4, 2.5]} size={2.2} speed={0.25} opacity={0.55} noise={0.6} color="#ffffff" />
     </group>
@@ -119,19 +140,34 @@ function Scene({ state, tier }: { state: React.RefObject<JourneyState>; tier: "h
 }
 
 /** Etusivun timanttimatkan 3D-kohtaus (vain tietokoneella). */
-export default function CrystalWorld({ state, tier, active, onReady }: { state: React.RefObject<JourneyState>; tier: "high" | "low"; active: boolean; onReady: () => void }) {
+export default function CrystalWorld({
+  state,
+  tier,
+  active,
+  onReady,
+  sections,
+  home,
+}: {
+  state: React.RefObject<JourneyState>;
+  tier: "high" | "low";
+  active: boolean;
+  onReady: () => void;
+  sections: number;
+  home: boolean;
+}) {
+  const stops = useMemo(() => makeStops(sections, home), [sections, home]);
   return (
     <Canvas
       dpr={tier === "high" ? [1, 1.6] : [1, 1.2]}
       frameloop={active ? "always" : "never"}
-      camera={{ position: STOPS[0].pos, fov: 40, near: 0.05, far: 200 }}
+      camera={{ position: stops[0].pos, fov: 40, near: 0.05, far: 200 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
       onCreated={() => requestAnimationFrame(onReady)}
       aria-hidden
     >
       <Lights />
-      <Scene state={state} tier={tier} />
+      <Scene state={state} tier={tier} STOPS={stops} />
     </Canvas>
   );
 }

@@ -73,7 +73,7 @@ export default function Home() {
       {/* Tunnelin jälkeen sisältö leijuu avaruudessa: vieritys liikuttaa kameraa syvemmälle */}
       <DepthField density={2.4}>
       {/* Koneella osioiden takana lasitimantti kiertoratoineen; vieritys lennättää kameraa sen ympäri */}
-      <CrystalJourney>
+      <CrystalJourney home>
       <ServicesGrid
         emerge
         className="!pt-10 md:!pt-14"
