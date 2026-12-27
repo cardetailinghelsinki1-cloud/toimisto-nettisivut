@@ -35,10 +35,11 @@ export function validateContact(d: Partial<ContactData>): ContactErrors {
   const phone = d.phone?.trim() ?? "";
   const message = d.message?.trim() ?? "";
   if (name.length < 2) e.name = "Kirjoita nimesi (vähintään 2 merkkiä).";
+  else if (name.length > 100) e.name = "Nimi on liian pitkä.";
   if (!email) e.email = "Sähköpostiosoite puuttuu.";
-  else if (!EMAIL.test(email)) e.email = "Tarkista sähköpostiosoite – esimerkiksi nimi@yritys.fi.";
+  else if (email.length > 200 || !EMAIL.test(email)) e.email = "Tarkista sähköpostiosoite – esimerkiksi nimi@yritys.fi.";
   if (!phone) e.phone = "Puhelinnumero puuttuu.";
-  else if (!PHONE.test(phone)) e.phone = "Tarkista puhelinnumero – esimerkiksi +358 40 123 4567.";
+  else if (phone.length > 40 || !PHONE.test(phone)) e.phone = "Tarkista puhelinnumero – esimerkiksi +358 40 123 4567.";
   const currentSite = d.currentSite?.trim() ?? "";
   if (!currentSite) e.currentSite = "Kirjoita nykyisten sivujen osoite tai valitse, ettei sivuja ole.";
   else if (currentSite !== NO_SITE && (currentSite.length > 200 || !URL_LIKE.test(currentSite)))

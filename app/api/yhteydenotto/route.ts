@@ -7,10 +7,23 @@ import { formatContact, validateContact, type ContactData } from "@/lib/contact"
  *  - RESEND_API_KEY + CONTACT_TO_EMAIL (+ valinnainen CONTACT_FROM_EMAIL)
  * Ilman niitä reitti vastaa 503, eikä lomake väitä viestin lähteneen.
  */
+/** Lomakkeen viestit ovat pieniä; isompi pyyntö on väärinkäyttöä */
+const MAX_BYTES = 16_000;
+
 export async function POST(req: Request) {
+  // Hyväksytään vain oman sivuston lähettämät pyynnöt (selain lisää Origin-otsakkeen aina)
+  const origin = req.headers.get("origin");
+  if (origin && new URL(origin).host !== new URL(req.url).host) return Response.json({ error: "forbidden" }, { status: 403 });
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES) return Response.json({ error: "too_large" }, { status: 413 });
+
   let data: Partial<ContactData>;
   try {
-    data = await req.json();
+    const raw = await req.text();
+    if (raw.length > MAX_BYTES) return Response.json({ error: "too_large" }, { status: 413 });
+    data = JSON.parse(raw);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("not an object");
+    // Vain merkkijonoja: estää esimerkiksi taulukoilla tai olioilla huijaamisen
+    for (const v of Object.values(data)) if (typeof v !== "string") throw new Error("bad field");
   } catch {
     return Response.json({ error: "invalid_json" }, { status: 400 });
   }
