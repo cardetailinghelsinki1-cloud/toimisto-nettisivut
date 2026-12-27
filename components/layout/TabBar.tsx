@@ -62,12 +62,12 @@ export default function TabBar() {
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] lg:hidden"
     >
       <div
-        className={`tabbar pointer-events-auto relative mx-auto flex max-w-[30rem] rounded-full border border-white/[0.2] bg-gradient-to-b from-[rgba(60,60,68,0.06)] to-[rgba(20,20,24,0.07)] p-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-[2px] backdrop-saturate-[1.9] backdrop-brightness-[1.08] [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]`}
+        className={`tabbar pointer-events-auto relative mx-auto flex max-w-[30rem] rounded-full border border-white/[0.2] bg-gradient-to-b from-[rgba(60,60,68,0.06)] to-[rgba(20,20,24,0.07)] p-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.34),inset_0_-1px_0_rgba(255,255,255,0.12),inset_0_0_0_0.5px_rgba(255,255,255,0.06)] backdrop-blur-[2px] backdrop-saturate-[1.9] backdrop-brightness-[1.08] [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]`}
       >
         {/* Liukuva lasinen valinta */}
         <span
           aria-hidden
-          className={`tab-pill absolute inset-y-1.5 left-1.5 rounded-full border border-white/[0.12] bg-gradient-to-b from-white/[0.08] to-white/[0.02] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-[transform,opacity] duration-[750ms] ease-[cubic-bezier(0.3,1.75,0.45,1)] motion-reduce:transition-none ${
+          className={`tab-pill absolute inset-y-1.5 left-1.5 rounded-full border border-white/[0.12] bg-gradient-to-b from-white/[0.14] to-white/[0.02] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1px_0_rgba(255,255,255,0.08)] transition-[transform,opacity] duration-[750ms] ease-[cubic-bezier(0.3,1.75,0.45,1)] motion-reduce:transition-none ${
             active < 0 ? "opacity-0" : "opacity-100"
           }`}
           style={{ width: `calc((100% - 0.75rem) / ${tabs.length})`, transform: `translateX(${Math.max(active, 0) * 100}%)` }}
