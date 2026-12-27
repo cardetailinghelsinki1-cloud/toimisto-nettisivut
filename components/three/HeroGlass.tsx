@@ -51,7 +51,7 @@ const rayShader = {
       float a = pow(x, 6.) * pow(y, 1.6); gl_FragColor = vec4(vec3(1.), a * uOpacity); }`,
 };
 
-function Glow({ size, z, base, pulse }: { size: number; z: number; base: number; pulse: number }) {
+export function Glow({ size, z, base, pulse }: { size: number; z: number; base: number; pulse: number }) {
   const mat = useRef<ShaderMaterial>(null);
   const uniforms = useMemo(() => ({ uOpacity: { value: 0 } }), []);
   useFrame(({ clock }) => {
@@ -66,7 +66,7 @@ function Glow({ size, z, base, pulse }: { size: number; z: number; base: number;
 }
 
 /** Tähtimäinen välähdys timantin kärjessä muutaman sekunnin välein. */
-function Glint({ start, still }: { start: React.RefObject<number>; still: boolean }) {
+export function Glint({ start, still, position = [0, 1.12 * 1.22, 0.2] }: { start: React.RefObject<number>; still: boolean; position?: [number, number, number] }) {
   const g = useRef<Group>(null);
   const mats = useRef<(ShaderMaterial | null)[]>([]);
   const uniforms = useMemo(() => [0, 1, 2].map(() => ({ uOpacity: { value: 0 } })), []);
@@ -83,7 +83,7 @@ function Glint({ start, still }: { start: React.RefObject<number>; still: boolea
     mats.current.forEach((m, i) => m && (m.uniforms.uOpacity.value = a * (i === 2 ? 0.9 : 0.75)));
   });
   return (
-    <group ref={g} position={[0, 1.12 * 1.22, 0.2]}>
+    <group ref={g} position={position}>
       {[0, Math.PI / 2].map((r, i) => (
         <mesh key={i} rotation-z={r}>
           <planeGeometry args={[0.07, 2.6]} />
@@ -115,7 +115,7 @@ function Glint({ start, still }: { start: React.RefObject<number>; still: boolea
 }
 
 /** Ohut kiertorata ja sitä pitkin kulkeva valopiste häntineen. */
-function Orbit({ radius, tilt, speed, phase }: { radius: number; tilt: [number, number, number]; speed: number; phase: number }) {
+export function Orbit({ radius, tilt, speed, phase }: { radius: number; tilt: [number, number, number]; speed: number; phase: number }) {
   const dots = useRef<(Mesh | null)[]>([]);
   const TAIL = 14;
   useFrame(({ clock }) => {
@@ -149,7 +149,7 @@ function Orbit({ radius, tilt, speed, phase }: { radius: number; tilt: [number, 
 }
 
 /** Pienet lasisirpaleet, jotka kiertävät timanttia eri etäisyyksillä ja nopeuksilla. */
-function Shards({ count, gem }: { count: number; gem: BufferGeometry }) {
+export function Shards({ count, gem }: { count: number; gem: BufferGeometry }) {
   const items = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => {
@@ -255,7 +255,7 @@ function Scene({ tier, still }: Props) {
 }
 
 /** Studiovalot heijastuksiin: kehä kapeita valojuovia mustaa taustaa vasten, jotta pyörivät pinnat välähtelevät. */
-function Lights() {
+export function Lights() {
   const strips = Array.from({ length: 8 }, (_, i) => (i / 8) * Math.PI * 2);
   return (
     <Environment resolution={256} frames={1}>

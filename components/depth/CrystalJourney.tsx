@@ -89,7 +89,7 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
           }
           if (i === n - 1) {
             // Viimeisen osion jälkeen sukellus kristallin sisään
-            k = n - 1 + smooth((y - m.b) / (vh * 0.65)) * (last - (n - 1));
+            k = n - 1 + smooth((y - m.b) / (vh * 0.45)) * (last - (n - 1));
             dr = 0.5;
           }
         }
@@ -101,7 +101,7 @@ export default function CrystalJourney({ children }: { children: ReactNode }) {
     const fade = () => {
       const y = window.scrollY, vh = window.innerHeight;
       const fin = smooth((y + vh - wrapTop - vh * 0.15) / (vh * 0.7));
-      const out = 1 - smooth((y - (wrapBottom - vh * 0.45)) / (vh * 0.5));
+      const out = 1 - smooth((y - (wrapBottom - vh * 0.7)) / (vh * 0.45));
       l.style.opacity = String(Math.min(fin, out));
     };
 

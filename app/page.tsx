@@ -71,8 +71,8 @@ export default function Home() {
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       {/* Tunnelin jälkeen sisältö leijuu avaruudessa: vieritys liikuttaa kameraa syvemmälle */}
-      <DepthField desktopCanvas={false}>
-      {/* Koneella osioiden takana lasikristalli, jonka ympäri vieritys lennättää kameraa */}
+      <DepthField density={2.4}>
+      {/* Koneella osioiden takana lasitimantti kiertoratoineen; vieritys lennättää kameraa sen ympäri */}
       <CrystalJourney>
       <ServicesGrid
         emerge
