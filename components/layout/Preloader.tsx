@@ -3,16 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "@/components/providers/SmoothScroll";
 
-/** Istunnon merkintä: latausanimaatio näytetään vain ensikäynnillä. Luetaan myös layoutin inline-skriptissä. */
-export const PRELOADER_KEY = "ng-ladattu";
-
 const MIN_MS = 1200;
 const MAX_MS = 6000;
 
 /**
- * Latausanimaatio ensikäynnillä: logon timantti täyttyy lasilla alhaalta ylös todellisen
+ * Latausanimaatio jokaisella sivun täydellä latauksella (saapuminen ja päivitys): logon timantti täyttyy lasilla alhaalta ylös todellisen
  * latauksen tahdissa (fontit, kuvat ja 3D). Valmiina kärki välähtää ja kamera sukeltaa timantin
- * läpi sivulle. Saman istunnon muilla sivuilla ei näytetä (inline-skripti piilottaa ennen piirtoa).
+ * läpi sivulle. Sivustolla liikuttaessa (sivulta toiselle) ei näytetä, koska layout ei lataudu uudelleen.
  */
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
@@ -24,16 +21,6 @@ export default function Preloader() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    // Jo nähty tässä istunnossa: inline-skripti on piilottanut, poistetaan heti
-    if (document.documentElement.classList.contains("ng-ohita-lataus")) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- päätetään vain selaimessa
-      setPhase("gone");
-      return;
-    }
-    try {
-      sessionStorage.setItem(PRELOADER_KEY, "1");
-    } catch {}
-
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.style.overflow = "hidden";
 

@@ -67,12 +67,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Siirry sisältöön
         </a>
-        {/* Latausruutu vain ensikäynnillä: tämä ajetaan ennen piirtoa, jotta se ei välähdä muilla sivuilla */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("ng-ladattu"))document.documentElement.classList.add("ng-ohita-lataus")}catch(e){}`,
-          }}
-        />
         <noscript>
           <style>{`#lataus{display:none}`}</style>
         </noscript>

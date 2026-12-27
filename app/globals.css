@@ -614,10 +614,6 @@ html:not([data-navigated]) .page-enter {
 .is-flash .lataus-valahdys {
   opacity: 1;
 }
-/* Saman istunnon muilla sivuilla ja ilman JavaScriptiä ei latausruutua */
-.ng-ohita-lataus #lataus {
-  display: none;
-}
 /* Varmistus: jos jokin pettää, latausruutu poistuu viimeistään 9 sekunnissa */
 #lataus {
   animation: lataus-varmistus 0.4s 9s forwards;
