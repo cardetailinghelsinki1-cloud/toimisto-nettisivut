@@ -37,7 +37,7 @@ export default function Page() {
       <ArticleList articles={articles} index="02" />
       <Dictionary index="03" />
       <div id="tyonaytteet" className="scroll-mt-20 border-t border-line">
-        <ProjectsGrid projects={projects} index="04" />
+        <ProjectsGrid projects={projects} index="04" hideOnDesktop={["rakennus-vahva"]} />
       </div>
       <IncludedAll />
       </CrystalJourney>

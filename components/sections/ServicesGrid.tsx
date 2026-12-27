@@ -102,7 +102,7 @@ function ServiceCard({
       className={`card-lift group grid scroll-mt-28 content-start overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 hover:border-line-strong hover:bg-ink-3 ${
         all
           ? collapsed
-            ? "cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-5 py-4 md:items-start md:gap-x-6 md:py-8 md:pl-9 md:pr-7"
+            ? "cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-5 py-4 md:h-[19.5rem] md:items-start md:gap-x-6 md:py-8 md:pl-9 md:pr-7"
             : "grid-cols-[minmax(0,1fr)_auto] p-7 md:p-9"
           : `md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_auto_1fr] md:gap-x-0 md:p-9 ${
               collapsed ? "max-md:grid-cols-[minmax(0,1fr)_auto_auto] max-md:items-center max-md:gap-x-3 max-md:px-5 max-md:py-4" : "grid-cols-[minmax(0,1fr)_auto] p-7"

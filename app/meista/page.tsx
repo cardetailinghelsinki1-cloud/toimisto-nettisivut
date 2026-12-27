@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/sections/PageHero";
 import DepthField from "@/components/depth/DepthField";
-import SpaceJourney from "@/components/depth/SpaceJourney";
+import CrystalJourney from "@/components/depth/CrystalJourney";
 import StoryValues from "@/components/sections/StoryValues";
 import WhyUs from "@/components/sections/WhyUs";
 
@@ -46,20 +46,13 @@ export default function Page() {
           ["Tiimisi", "2–3 henkeä"],
         ]}
       />
-      {/* Koneella tarina, arvot ja syyt yhtenä avaruusmatkana; puhelimella tavallinen asettelu etusivun syvyysefekteillä.
+      {/* Avaruusmatka kuten muilla sivuilla: tähtipöly, kulkijat ja koneella timanttimatka osioiden takana.
           Tiimiosio piilotettu toistaiseksi – palauta: <Team team={team} index="03" /> (lib/team.ts) */}
       <DepthField extras density={2.4}>
-        <SpaceJourney
-          story={story}
-          values={values}
-          reasons={reasons}
-          fallback={
-            <>
-              <StoryValues paragraphs={story} values={values} index="02" />
-              <WhyUs reasons={reasons} index="03" />
-            </>
-          }
-        />
+        <CrystalJourney>
+          <StoryValues paragraphs={story} values={values} index="02" />
+          <WhyUs reasons={reasons} index="03" />
+        </CrystalJourney>
       </DepthField>
     </>
   );

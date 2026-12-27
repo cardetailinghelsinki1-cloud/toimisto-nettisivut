@@ -235,8 +235,7 @@ export default function ContactForm() {
         {/* Koneella tavallinen painike, puhelimella liu'utettava */}
         <div className="max-lg:hidden">
           <MagneticButton type="submit" disabled={status === "sending"} className="group/send px-8">
-            {status === "sending" ? "Lähetetään…" : "Lähetä viesti"}{" "}
-            <span aria-hidden className="transition-transform duration-300 group-hover/send:translate-x-1">→</span>
+            {status === "sending" ? "Lähetetään…" : "Lähetä viesti"}
           </MagneticButton>
         </div>
         <div className="w-full lg:hidden">

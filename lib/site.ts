@@ -111,7 +111,7 @@ export const services: Service[] = [
   },
   {
     slug: "kuvaukset",
-    title: "Tilakuvaukset",
+    title: "Tila- ja palvelukuvaukset",
     short: "Oikeat kuvat ja videot sinun tiloistasi ja palveluistasi, ei kuvapankista.",
     description:
       "Tulemme paikan päälle ja kuvaamme tilasi, palvelusi ja tunnelman, joka erottaa sinut muista. Kuvaamme projektin alussa ja aina, kun haluat päivittää kuvia. Kuvaukset sisältyvät Peak- ja Maximum-paketteihin ilman lisämaksua.",

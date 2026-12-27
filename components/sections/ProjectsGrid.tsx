@@ -11,10 +11,10 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-type Props = { projects: Project[]; index?: string };
+type Props = { projects: Project[]; index?: string; /** Näitä ei näytetä tietokoneella (slugit) */ hideOnDesktop?: string[] };
 
 /** Referenssiprojektit ruudukkona: kuva zoomaa ja kallistuu hoverissa, tiedot liukuvat esiin. */
-export default function ProjectsGrid({ projects, index = "02" }: Props) {
+export default function ProjectsGrid({ projects, index = "02", hideOnDesktop = [] }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -60,7 +60,7 @@ export default function ProjectsGrid({ projects, index = "02" }: Props) {
         />
         <ul className="mt-16 grid gap-x-4 gap-y-14 md:grid-cols-2">
           {projects.map((p, i) => (
-            <li key={p.slug} id={p.slug} data-project className={`group scroll-mt-28 ${i % 2 === 1 ? "md:mt-24" : ""}`}>
+            <li key={p.slug} id={p.slug} data-project className={`group scroll-mt-28 ${i % 2 === 1 ? "md:mt-24" : ""} ${hideOnDesktop.includes(p.slug) ? "lg:hidden" : ""}`}>
               <div className="[perspective:1400px]">
                 <div
                   data-media
