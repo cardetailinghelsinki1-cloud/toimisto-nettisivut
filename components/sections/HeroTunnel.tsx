@@ -12,7 +12,6 @@ import { motion } from "@/lib/motion";
 import { scrollGate, useLenis, type ScrollGateData } from "@/components/providers/SmoothScroll";
 import { TUNNEL, smooth } from "@/lib/tunnel";
 import { loadGate } from "@/lib/loadGate";
-import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -32,8 +31,8 @@ type Props = {
   images: { high: string[]; low: string[] };
   /** Pienoisnumerot heron alalaidassa (luottamusluvut) */
   stats?: { value: string; label: string }[];
-  /** Puhelimen pelkistetty, keskitetty johdanto: lyhyt yläteksti, lyhyt johdanto ja luvut yhdellä rivillä */
-  mobile?: { eyebrow: string; intro: string; line: string; cta: { label: string; href: string } };
+  /** Puhelimella keskitetty johdanto; luvut yhdellä rivillä alhaalla */
+  mobile?: { line: string };
 };
 
 /**
@@ -390,22 +389,11 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
                 : "-inset-x-10 -bottom-16 -top-24 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.86)_0%,rgba(5,5,6,0.6)_50%,transparent_76%)]"
             }`}
           />
-          <div className={mobile ? "max-md:hidden" : ""}>
-            <Eyebrow text={eyebrow} />
-          </div>
-          {mobile && <p className="label !text-[0.7rem] !tracking-[0.26em] md:hidden">{mobile.eyebrow}</p>}
+          <Eyebrow text={eyebrow} />
           <h1 className={`display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)] ${mobile ? "max-md:mt-4 max-md:max-w-none max-md:text-[clamp(2.9rem,14.5vw,3.8rem)] max-md:leading-[0.94]" : ""}`}>
             {title}
           </h1>
-          <p className={`mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg ${mobile ? "max-md:hidden" : ""}`}>{intro}</p>
-          {mobile && (
-            <>
-              <p className="mt-5 max-w-[30ch] text-[1rem] leading-relaxed text-muted md:hidden">{mobile.intro}</p>
-              <MagneticButton href={mobile.cta.href} variant="solid" className="mt-8 !px-8 md:hidden">
-                {mobile.cta.label}
-              </MagneticButton>
-            </>
-          )}
+          <p className={`mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg ${mobile ? "max-md:mt-5 max-md:text-[1rem]" : ""}`}>{intro}</p>
           {stats && (
             <div className={mobile ? "max-md:hidden" : ""}>
               <HeroStats stats={stats} />
