@@ -624,3 +624,14 @@ html:not([data-navigated]) .page-enter {
 @media (prefers-reduced-motion: reduce) {
   .lataus-timantti, .lataus-timantti .lataus-viivat path { transition: none; animation: none; stroke-dashoffset: 0; }
 }
+
+/* Latauksen sukelluksen välähdys: nopeasti kirkkaaksi, hitaasti pois */
+.lataus-salama {
+  animation: lataus-salama 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes lataus-salama {
+  0% { opacity: 0; }
+  38% { opacity: 0; }
+  52% { opacity: 0.9; }
+  100% { opacity: 0; }
+}

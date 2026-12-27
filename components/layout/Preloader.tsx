@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useLenis } from "@/components/providers/SmoothScroll";
+import type { LoadState } from "@/components/three/PreloaderGem";
 
-const MIN_MS = 1200;
+// 3D-timantti ladataan erikseen; siihen asti näkyy kevyt SVG-timantti samassa kohdassa
+const PreloaderGem = dynamic(() => import("@/components/three/PreloaderGem"), { ssr: false });
+
+const MIN_MS = 1800;
 const MAX_MS = 6000;
 
 /**
@@ -16,6 +21,9 @@ export default function Preloader() {
   const fill = useRef<SVGRectElement>(null);
   const pct = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<"load" | "flash" | "exit" | "gone">("load");
+  const [use3d, setUse3d] = useState(false);
+  const [ready3d, setReady3d] = useState(false);
+  const load = useRef<LoadState>({ p: 0, phase: "load", at: 0 });
   const lenis = useLenis();
 
   useEffect(() => {
@@ -23,6 +31,13 @@ export default function Preloader() {
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.style.overflow = "hidden";
+    // 3D vain, jos laite tukee WebGL:ää eikä liikettä ole rajoitettu
+    let webgl = false;
+    try {
+      webgl = !!document.createElement("canvas").getContext("webgl2");
+    } catch {}
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- päätetään vain selaimessa
+    if (webgl && !reduced) setUse3d(true);
 
     // Todellinen eteneminen: fontit 30 %, sivun kuvat ja skriptit (load) 60 %, loput aika
     let target = 0.08;
@@ -48,15 +63,22 @@ export default function Preloader() {
       fill.current?.setAttribute("y", String(75 - 150 * shown));
       fill.current?.setAttribute("height", String(150 * shown + 5));
       if (pct.current) pct.current.textContent = String(Math.round(shown * 100));
+      load.current.p = shown;
       if (shown >= 1 && !finished) {
         finished = true;
         setPhase("flash");
-        setTimeout(() => setPhase("exit"), reduced ? 0 : 420);
+        load.current.phase = "flash";
+        load.current.at = performance.now();
+        setTimeout(() => {
+          setPhase("exit");
+          load.current.phase = "exit";
+          load.current.at = performance.now();
+        }, reduced ? 0 : 520);
         setTimeout(() => {
           setPhase("gone");
           document.documentElement.style.overflow = "";
           window.dispatchEvent(new Event("ng-lataus-valmis"));
-        }, reduced ? 300 : 1300);
+        }, reduced ? 300 : 1750);
         return;
       }
       raf = requestAnimationFrame(tick);
@@ -84,14 +106,21 @@ export default function Preloader() {
       id="lataus"
       role="status"
       aria-label="Sivua ladataan"
-      className={`fixed inset-0 z-[200] grid place-items-center bg-ink transition-opacity duration-[900ms] ease-out ${
-        phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"
+      className={`fixed inset-0 z-[200] grid place-items-center bg-ink transition-opacity duration-[700ms] ease-out ${
+        phase === "exit" ? "pointer-events-none opacity-0 delay-[550ms]" : "opacity-100"
       }`}
     >
+      {use3d && (
+        <div aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${ready3d ? "opacity-100" : "opacity-0"}`}>
+          <PreloaderGem state={load} onReady={() => setReady3d(true)} small={typeof window !== "undefined" && window.innerWidth < 768} />
+        </div>
+      )}
+      {/* Valkoinen välähdys sukelluksen alussa */}
+      <div aria-hidden className={`pointer-events-none absolute inset-0 bg-white opacity-0 ${phase === "exit" ? "lataus-salama" : ""}`} />
       <svg
         viewBox="-60 -80 120 160"
         aria-hidden
-        className={`lataus-timantti w-[min(38vw,11rem)] overflow-visible ${phase === "exit" ? "is-exit" : ""} ${phase === "flash" || phase === "exit" ? "is-flash" : ""}`}
+        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible transition-opacity duration-500 ${ready3d ? "!opacity-0" : ""} ${phase === "exit" ? "is-exit" : ""} ${phase === "flash" || phase === "exit" ? "is-flash" : ""}`}
       >
         <defs>
           <clipPath id="lataus-tayttö">
@@ -119,7 +148,7 @@ export default function Preloader() {
           <circle r="5" fill="#fff" />
         </g>
       </svg>
-      <p className="absolute inset-x-0 bottom-[14%] text-center font-mono text-xs tracking-[0.3em] text-muted">
+      <p className={`absolute inset-x-0 bottom-[14%] text-center font-mono text-xs tracking-[0.3em] text-muted transition-opacity duration-300 ${phase === "load" ? "" : "opacity-0"}`}>
         LADATAAN <span ref={pct} className="text-fg">0</span> %
       </p>
     </div>
