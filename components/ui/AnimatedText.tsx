@@ -27,6 +27,8 @@ type Props = {
   /** "scroll" (oletus) käynnistää näkyviin tultaessa, "load" heti, "manual" ei lainkaan (ohjataan ulkoa) */
   trigger?: "scroll" | "load" | "manual";
   id?: string;
+  /** counter: näytettävä muoto, esim. "1 619" (oletus: value sellaisenaan) */
+  display?: string;
 };
 
 /**
@@ -44,6 +46,7 @@ export default function AnimatedText({
   delay = 0,
   trigger = "scroll",
   id,
+  display,
 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
@@ -163,11 +166,11 @@ export default function AnimatedText({
       io.observe(el);
       return () => io.disconnect();
     },
-    { scope: ref, dependencies: [variant, value, trigger, delay] },
+    { scope: ref, dependencies: [variant, value, trigger, delay, display] },
   );
 
   if (variant === "counter") {
-    const digits = String(value).split("");
+    const digits = (display ?? String(value)).split("");
     return (
       <Tag
         ref={ref}
@@ -176,7 +179,7 @@ export default function AnimatedText({
       >
         <span className="sr-only">
           {prefix}
-          {value}
+          {display ?? value}
           {suffix}
         </span>
         <span aria-hidden className="inline-flex overflow-hidden leading-none">

@@ -9,6 +9,7 @@ import { packages, yearlySaving } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
+import AnimatedText from "@/components/ui/AnimatedText";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -30,7 +31,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
   const root = useRef<HTMLElement>(null);
   const id = useId();
 
-  // Hinnat vaihtuvat pienellä rullauksella
+  // Hintojen lisätiedot vaihtuvat pienellä nousulla (itse hinta rullaa numeroina)
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
@@ -125,7 +126,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
             : "Vuosimaksu veloitetaan kerran vuodessa ja on aina kuukausimaksua edullisempi. Säästö on laskettu verrattuna 12 kuukausimaksuun. Uusiutuu automaattisesti – voit perua ennen seuraavaa vuotta. Hinnat alv 0 %."}
         </p>
 
-        <div data-pkg-grid className={`mt-12 grid gap-4 lg:grid-cols-3 ${depth === true ? "[perspective:1600px] [transform-style:preserve-3d]" : depth ? "max-lg:[perspective:1600px]" : ""}`}>
+        <div data-pkg-grid className={`mt-12 grid gap-4 lg:mt-8 lg:grid-cols-3 ${depth === true ? "[perspective:1600px] [transform-style:preserve-3d]" : depth ? "max-lg:[perspective:1600px]" : ""}`}>
           {packages.map((pkg) => {
             const hl = "highlighted" in pkg && pkg.highlighted;
             const saving = yearlySaving(pkg);
@@ -136,7 +137,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                 data-box={depth === true ? undefined : true}
                 data-box-phone-off={depth === "mobile" ? true : undefined}
                 data-pkg
-                className={`card-lift flex flex-col rounded-[1.75rem] border p-8 md:p-10 ${
+                className={`card-lift flex flex-col rounded-[1.75rem] border p-8 md:p-10 lg:rounded-[1.5rem] lg:p-7 ${
                   hl ? "border-fg/40 bg-ink-3 shadow-[0_0_80px_-30px_rgba(255,255,255,0.35)]" : "border-line bg-ink-2"
                 }`}
               >
@@ -145,13 +146,22 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                     Suosituin
                   </span>
                 )}
-                <h3 id={`${id}-${pkg.name}`} className="display text-5xl">
+                <h3 id={`${id}-${pkg.name}`} className="display text-5xl lg:text-4xl">
                   {pkg.name}
                 </h3>
-                <p className="mt-3 min-h-[3em] text-muted">{pkg.summary}</p>
-                <div className="mt-8 overflow-hidden border-y border-line py-6" aria-live="polite">
-                  <p data-price className="flex items-baseline gap-2">
-                    <span className="font-serif text-6xl tabular-nums">{eur(mode === "monthly" ? pkg.monthly : pkg.yearly)} €</span>
+                <p className="mt-3 min-h-[3em] text-muted lg:mt-2 lg:text-sm">{pkg.summary}</p>
+                <div className="mt-8 overflow-hidden border-y border-line py-6 lg:mt-5 lg:py-4" aria-live="polite">
+                  <p className="flex items-baseline gap-2">
+                    {/* Rullaavat numerot kuten Numeroina-osiossa; pyörähtää aina maksutavan vaihtuessa */}
+                    <AnimatedText
+                      key={mode}
+                      as="span"
+                      variant="counter"
+                      value={mode === "monthly" ? pkg.monthly : pkg.yearly}
+                      display={eur(mode === "monthly" ? pkg.monthly : pkg.yearly)}
+                      suffix=" €"
+                      className="font-serif text-6xl lg:text-5xl"
+                    />
                     <span className="text-sm text-muted">{mode === "monthly" ? "/ kk" : "/ vuosi"}</span>
                   </p>
                   {mode === "yearly" ? (
@@ -173,7 +183,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                     )
                   )}
                 </div>
-                <ul className="mt-8 grid gap-3" aria-label={`${pkg.name} sisältää`}>
+                <ul className="mt-8 grid gap-3 lg:mt-5 lg:gap-2 lg:text-[0.9rem] lg:leading-snug" aria-label={`${pkg.name} sisältää`}>
                   {pkg.features.map((f) => (
                     <li key={f} className="flex gap-3">
                       <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-fg" aria-hidden>
@@ -183,7 +193,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto pt-10">
+                <div className="mt-auto pt-10 lg:pt-6">
                   <MagneticButton href={`/yhteystiedot?paketti=${pkg.name.toLowerCase()}`} variant={hl ? "solid" : "outline"} className="w-full">
                     Valitse {pkg.name} <span aria-hidden>→</span>
                   </MagneticButton>
