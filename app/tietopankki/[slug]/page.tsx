@@ -59,8 +59,8 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
 
   return (
     <>
-      {/* Artikkeleissa tähtipöly ja kulkijat, ei timanttimatkaa – lukeminen edellä */}
-      <DepthField extras density={2.4}>
+      {/* Artikkeleissa ei tähtipölyä, kulkijoita eikä timanttimatkaa – lukeminen edellä. Puhelimella laatikot nousevat kevyesti. */}
+      <DepthField mobileOnly extras stars={false}>
       <article>
         {/* Otsikko ja tiedot */}
         <header className="relative overflow-hidden">
