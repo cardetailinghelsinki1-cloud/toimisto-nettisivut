@@ -32,7 +32,7 @@ const phrases = [
   },
   {
     title: "Design, joka myy.",
-    text: "Meille kaunis ei riitä. Jokainen osio ohjaa kävijää kohti varausta tai yhteydenottoa, ja sinut löydetään hakukoneiden lisäksi myös tekoälyhauista.",
+    text: "Meille kaunis ei kuitenkaan riitä. Jokainen osio ohjaa kävijää kohti varausta tai yhteydenottoa, ja sinut löydetään hakukoneiden lisäksi myös tekoälyhauista.",
   },
   {
     title: "Lasinkirkasta suunnittelua pohjoisesta.",
@@ -62,12 +62,19 @@ export default function Home() {
         eyebrow="Verkkokumppani palveluyrityksille — ilman aloitusmaksua"
         title={
           <>
-            Sivut, jotka <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
+            Sivut, jotka <br className="md:hidden" />
+            <em className="text-shine [background-position:0%_50%]">jäävät mieleen.</em>
           </>
         }
         intro="Suunnittelemme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kumppani, yksi kiinteä hinta. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan."
         phrases={phrases}
         stats={heroStats}
+        mobile={{
+          eyebrow: "Ilman aloitusmaksua",
+          intro: "Verkkosivut palveluyrityksille – suunnittelusta ylläpitoon yhdellä kiinteällä hinnalla.",
+          line: "0 € aloitus · valmis 1–3 vk · vastaus 24 h",
+          cta: { label: "Pyydä tarjous", href: "/yhteystiedot" },
+        }}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       {/* Tunnelin jälkeen sisältö leijuu avaruudessa: vieritys liikuttaa kameraa syvemmälle */}

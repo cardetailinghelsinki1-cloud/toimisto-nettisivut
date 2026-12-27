@@ -12,6 +12,7 @@ import { motion } from "@/lib/motion";
 import { scrollGate, useLenis, type ScrollGateData } from "@/components/providers/SmoothScroll";
 import { TUNNEL, smooth } from "@/lib/tunnel";
 import { loadGate } from "@/lib/loadGate";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -31,6 +32,8 @@ type Props = {
   images: { high: string[]; low: string[] };
   /** Pienoisnumerot heron alalaidassa (luottamusluvut) */
   stats?: { value: string; label: string }[];
+  /** Puhelimen pelkistetty, keskitetty johdanto: lyhyt yläteksti, lyhyt johdanto ja luvut yhdellä rivillä */
+  mobile?: { eyebrow: string; intro: string; line: string; cta: { label: string; href: string } };
 };
 
 /**
@@ -73,7 +76,7 @@ function Eyebrow({ text }: { text: string }) {
   );
 }
 
-export default function HeroTunnel({ eyebrow, title, intro, phrases, images, stats }: Props) {
+export default function HeroTunnel({ eyebrow, title, intro, phrases, images, stats, mobile }: Props) {
   const section = useRef<HTMLElement>(null);
   const state = useRef<TunnelState>({ progress: 0, px: 0, py: 0 });
   const { tier, reduced, webgl, small } = useDeviceTier();
@@ -372,16 +375,54 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/90 to-transparent" />
 
         {/* Johdanto (h1) */}
-        <div data-intro className="container-x isolate absolute inset-x-0 bottom-[12vh] z-10 md:bottom-[9vh]">
+        {/* Puhelimella keskitetty ja pelkistetty: otsikko keskellä, yksi painike, luvut yhdellä rivillä alhaalla */}
+        <div
+          data-intro
+          className={`container-x isolate absolute inset-x-0 z-10 md:bottom-[9vh] ${
+            mobile ? "max-md:inset-y-0 max-md:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:pb-14 max-md:text-center [@media(max-height:700px)]:max-md:pb-24" : "bottom-[12vh]"
+          }`}
+        >
           <div
             aria-hidden
-            className="pointer-events-none absolute -inset-x-10 -bottom-16 -top-24 -z-10 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.86)_0%,rgba(5,5,6,0.6)_50%,transparent_76%)] md:-left-24 md:right-[18%] md:bg-[radial-gradient(ellipse_at_38%_50%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.66)_52%,transparent_78%)]"
+            className={`pointer-events-none absolute -z-10 md:-inset-x-10 md:-bottom-16 md:-top-24 md:-left-24 md:right-[18%] md:bg-[radial-gradient(ellipse_at_38%_50%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.66)_52%,transparent_78%)] ${
+              mobile
+                ? "max-md:inset-0 max-md:bg-[radial-gradient(ellipse_90%_55%_at_50%_47%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.62)_55%,rgba(5,5,6,0.35)_100%)]"
+                : "-inset-x-10 -bottom-16 -top-24 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.86)_0%,rgba(5,5,6,0.6)_50%,transparent_76%)]"
+            }`}
           />
-          <Eyebrow text={eyebrow} />
-          <h1 className="display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)]">{title}</h1>
-          <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg">{intro}</p>
-          {stats && <HeroStats stats={stats} />}
+          <div className={mobile ? "max-md:hidden" : ""}>
+            <Eyebrow text={eyebrow} />
+          </div>
+          {mobile && <p className="label !text-[0.7rem] !tracking-[0.26em] md:hidden">{mobile.eyebrow}</p>}
+          <h1 className={`display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)] ${mobile ? "max-md:mt-4 max-md:max-w-none max-md:text-[clamp(2.9rem,14.5vw,3.8rem)] max-md:leading-[0.94]" : ""}`}>
+            {title}
+          </h1>
+          <p className={`mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg ${mobile ? "max-md:hidden" : ""}`}>{intro}</p>
+          {mobile && (
+            <>
+              <p className="mt-5 max-w-[30ch] text-[1rem] leading-relaxed text-muted md:hidden">{mobile.intro}</p>
+              <MagneticButton href={mobile.cta.href} variant="solid" className="mt-8 !px-8 md:hidden">
+                {mobile.cta.label}
+              </MagneticButton>
+            </>
+          )}
+          {stats && (
+            <div className={mobile ? "max-md:hidden" : ""}>
+              <HeroStats stats={stats} />
+            </div>
+          )}
         </div>
+        {mobile && (
+          <div
+            data-scrollhint
+            className="absolute inset-x-0 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] [@media(max-height:700px)]:bottom-[calc(5.2rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 md:hidden"
+          >
+            <p className="label whitespace-nowrap !text-[0.6rem] !tracking-[0.2em] max-[380px]:!text-[0.56rem] max-[380px]:!tracking-[0.1em]">{mobile.line}</p>
+            <span aria-hidden className="relative h-8 w-px [@media(max-height:700px)]:hidden overflow-hidden bg-line">
+              <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-fg" />
+            </span>
+          </div>
+        )}
 
         {/* Numeroidut lauseet */}
         {phrases.map((ph, i) => (
