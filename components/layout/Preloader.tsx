@@ -1,33 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { useLenis } from "@/components/providers/SmoothScroll";
-import type { LoadState } from "@/components/three/PreloaderGem";
 import { loadGate } from "@/lib/loadGate";
 
-// 3D-timantti ladataan erikseen; siihen asti näkyy kevyt SVG-timantti samassa kohdassa
-const PreloaderGem = dynamic(() => import("@/components/three/PreloaderGem"), { ssr: false });
-
-const MIN_MS = 2400; // timantin täyttö kestää vähintään tämän
+const MIN_MS = 3000; // timantin täyttö kestää vähintään tämän
 const MAX_MS = 9000; // hitaallakin yhteydellä sivu aukeaa viimeistään tässä
-const GEM_WAIT_MS = 2500; // jos 3D-timantti ei ehdi tässä ajassa, näytetään SVG-varaversio
 
 /**
  * Latausanimaatio jokaisella sivun täydellä latauksella (saapuminen ja päivitys): logon timantti täyttyy lasilla alhaalta ylös todellisen
- * latauksen tahdissa (fontit, kuvat ja 3D). Valmiina kärki välähtää ja kamera sukeltaa timantin
- * läpi sivulle. Sivustolla liikuttaessa (sivulta toiselle) ei näytetä, koska layout ei lataudu uudelleen.
+ * latauksen tahdissa (fontit, kuvat ja 3D). Valmiina kärki välähtää ja timantti sukeltaa kohti katsojaa.
+ * Tarkoituksella kevyt SVG (ei WebGL:ää): näytönohjain on koko latauksen ajan vapaana valmistelemaan oikeaa sivua,
+ * eli 3D-näkymien varjostimet käännetään ja tekstuurit ladataan ennen kuin latausruutu poistuu. Sivustolla liikuttaessa (sivulta toiselle) ei näytetä, koska layout ei lataudu uudelleen.
  */
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
   const fill = useRef<SVGRectElement>(null);
+  const level = useRef<SVGGElement>(null);
   const pct = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<"load" | "flash" | "exit" | "gone">("load");
-  const [use3d, setUse3d] = useState(false);
-  const [ready3d, setReady3d] = useState(false);
-  const [fallback, setFallback] = useState(false);
-  const gemReady = useRef(false);
-  const load = useRef<LoadState>({ p: 0, phase: "load", at: 0 });
   const lenis = useLenis();
 
   useEffect(() => {
@@ -35,18 +26,6 @@ export default function Preloader() {
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.style.overflow = "hidden";
-    // 3D vain, jos laite tukee WebGL:ää eikä liikettä ole rajoitettu
-    let webgl = false;
-    try {
-      webgl = !!document.createElement("canvas").getContext("webgl2");
-    } catch {}
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- päätetään vain selaimessa
-    if (webgl && !reduced) setUse3d(true);
-    else {
-      gemReady.current = true;
-      setFallback(true);
-    }
-
     // Todellinen eteneminen: fontit 30 %, sivun kuvat ja skriptit (load) 60 %, loput aika
     let target = 0.08;
     let fontsDone = false;
@@ -55,27 +34,11 @@ export default function Preloader() {
     const onLoad = () => (loadDone = true);
     window.addEventListener("load", onLoad);
 
-    const start = performance.now();
-    let t0 = start;
-    let gemSeen = gemReady.current;
+    const t0 = performance.now();
     let shown = 0;
     let raf = 0;
     let finished = false;
     const tick = (now: number) => {
-      // Täyttö alkaa vasta, kun 3D-timantti on ruudulla (tai varaversio on otettu käyttöön)
-      if (!gemSeen) {
-        if (gemReady.current) {
-          gemSeen = true;
-          t0 = now;
-        } else if (now - start > GEM_WAIT_MS) {
-          gemSeen = true;
-          t0 = now;
-          setFallback(true);
-        } else {
-          raf = requestAnimationFrame(tick);
-          return;
-        }
-      }
       const el = now - t0;
       // Hidas hiipiminen eteenpäin, jottei palkki seiso paikallaan
       // Täyttö etenee tasaisesti vähimmäisajassa, mutta pysähtyy välitasoille, kunnes
@@ -90,18 +53,13 @@ export default function Preloader() {
       if (target === 1 && shown > 0.995) shown = 1;
       fill.current?.setAttribute("y", String(75 - 150 * shown));
       fill.current?.setAttribute("height", String(150 * shown + 5));
+      // Hehkuva pinta kulkee täytön yläreunassa (vain siirto, ei uudelleenpiirtoa)
+      level.current?.setAttribute("transform", `translate(0 ${75 - 150 * shown})`);
       if (pct.current) pct.current.textContent = String(Math.round(shown * 100));
-      load.current.p = shown;
       if (shown >= 1 && !finished) {
         finished = true;
         setPhase("flash");
-        load.current.phase = "flash";
-        load.current.at = performance.now();
-        setTimeout(() => {
-          setPhase("exit");
-          load.current.phase = "exit";
-          load.current.at = performance.now();
-        }, reduced ? 0 : 520);
+        setTimeout(() => setPhase("exit"), reduced ? 0 : 520);
         setTimeout(() => {
           setPhase("gone");
           document.documentElement.style.overflow = "";
@@ -138,22 +96,27 @@ export default function Preloader() {
         phase === "exit" ? "pointer-events-none opacity-0 delay-[550ms]" : "opacity-100"
       }`}
     >
-      {use3d && (
-        <div aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${ready3d ? "opacity-100" : "opacity-0"}`}>
-          <PreloaderGem state={load} onReady={() => { gemReady.current = true; setReady3d(true); }} small={typeof window !== "undefined" && window.innerWidth < 768} />
-        </div>
-      )}
+      {/* Pehmeä hehku timantin takana: staattinen liukuväri, ei animaatiota */}
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[min(90vw,34rem)] w-[min(90vw,34rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.08),transparent_62%)]" />
       {/* Valkoinen välähdys sukelluksen alussa */}
       <div aria-hidden className={`pointer-events-none absolute inset-0 bg-white opacity-0 ${phase === "exit" ? "lataus-salama" : ""}`} />
       <svg
         viewBox="-60 -80 120 160"
         aria-hidden
-        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible transition-opacity duration-500 ${fallback ? "" : "!opacity-0"} ${phase === "exit" ? "is-exit" : ""} ${phase === "flash" || phase === "exit" ? "is-flash" : ""}`}
+        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible ${phase === "exit" ? "is-exit" : ""} ${phase === "flash" || phase === "exit" ? "is-flash" : ""}`}
       >
         <defs>
           <clipPath id="lataus-tayttö">
             <rect ref={fill} x="-70" y="80" width="140" height="0" />
           </clipPath>
+          <clipPath id="lataus-muoto">
+            <path d="M0-75 50 0 0 75-50 0Z" />
+          </clipPath>
+          <linearGradient id="lataus-pinta" x1="0" x2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset=".5" stopColor="#fff" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
           <linearGradient id="lataus-lasi" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#fff" />
             <stop offset=".55" stopColor="#9aa0aa" />
@@ -169,6 +132,12 @@ export default function Preloader() {
           <g fill="none" stroke="rgba(255,255,255,.8)" strokeWidth="1">
             <path d="M0-75 50 0 0 75-50 0Z" />
             <path d="M-50 0H50M0-75-20 0 0 75M0-75 20 0 0 75" />
+          </g>
+        </g>
+        {/* Täytön pinta: ohut valoviiva, joka nousee täytön mukana */}
+        <g clipPath="url(#lataus-muoto)" className={phase === "load" ? "" : "opacity-0"}>
+          <g ref={level} transform="translate(0 75)">
+            <rect x="-50" y="-0.8" width="100" height="1.6" fill="url(#lataus-pinta)" />
           </g>
         </g>
         <g className="lataus-valahdys" transform="translate(0 -75)">
