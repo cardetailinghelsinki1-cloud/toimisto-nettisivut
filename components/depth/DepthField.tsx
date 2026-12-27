@@ -125,10 +125,17 @@ export default function DepthField({
       onLeaveBack: () => (fade.v = 0),
     });
 
-    // ---------- Avaruuden kulkijat: tähdenlennot, leijuvat timantit, satelliitit ja sukkulat ----------
-    type Flyer = { kind: "meteor" | "gem" | "sat" | "shuttle"; x: number; y: number; vx: number; vy: number; s: number; rot: number; vr: number; life: number; depth: number };
+    // ---------- Avaruuden kulkijat: tähdenlennot, leijuvat timantit ja satelliitit ----------
+    type Flyer = {
+      kind: "meteor" | "gem" | "sat";
+      x: number; y: number; vx: number; vy: number; s: number; rot: number; vr: number; life: number; depth: number;
+      /** Kaartuva rata: suunta kääntyy (rad/s), ja kääntyminen aaltoilee ajan mukaan */
+      turn: number; ph: number; wob: number; wf: number;
+      /** Tähdenlennon pyrstö kulkee radan omia jälkiä pitkin */
+      tr?: { x: number; y: number }[];
+    };
     const flyers: Flyer[] = [];
-    const timers = { meteor: rnd(0.6, 1.8), gem: 0, sat: rnd(2, 5), shuttle: rnd(0.8, 2.5) };
+    const timers = { meteor: rnd(0.6, 1.8), gem: 0, sat: rnd(2, 5) };
     const maxGems = small ? 2 : 5;
 
     const spawn = (kind: Flyer["kind"]) => {
@@ -136,21 +143,31 @@ export default function DepthField({
       if (kind === "meteor") {
         // Nopea viiru ylhäältä vinosti alas
         const sp = rnd(700, 1200), ang = rnd(0.35, 0.7) * (fromLeft ? 1 : -1);
-        flyers.push({ kind, x: rnd(w * 0.1, w * 0.9), y: rnd(-40, h * 0.35), vx: Math.sin(ang) * sp, vy: Math.cos(ang) * sp * 0.55, s: rnd(0.7, 1.3), rot: 0, vr: 0, life: 0, depth: 1 });
+        flyers.push({
+          kind, x: rnd(w * 0.1, w * 0.9), y: rnd(-40, h * 0.35), vx: Math.sin(ang) * sp, vy: Math.cos(ang) * sp * 0.55,
+          s: rnd(0.7, 1.3), rot: 0, vr: 0, life: 0, depth: 1,
+          // Tähdenlento kaartuu kevyesti kuin painovoiman vetämänä
+          turn: rnd(0.25, 0.6) * (Math.random() < 0.5 ? 1 : -1), ph: 0, wob: 0, wf: 0, tr: [],
+        });
       } else {
         const depth = kind === "gem" ? rnd(0.3, 1) : rnd(0.45, 1);
-        const sp = kind === "gem" ? rnd(12, 40) : kind === "sat" ? rnd(18, 34) : rnd(55, 95);
+        const sp = kind === "gem" ? rnd(12, 40) : rnd(18, 34);
         flyers.push({
           kind,
           x: fromLeft ? -80 : w + 80,
           y: rnd(h * 0.08, h * 0.92),
           vx: (fromLeft ? 1 : -1) * sp * depth,
           vy: rnd(-12, 12) * depth,
-          s: (kind === "gem" ? rnd(5, 13) : kind === "sat" ? rnd(0.7, 1.1)   : rnd(1, 1.5)) * depth * (small ? 0.75 : 1),
+          s: (kind === "gem" ? rnd(5, 13) : rnd(0.7, 1.1)) * depth * (small ? 0.75 : 1),
           rot: rnd(0, Math.PI * 2),
-          vr: kind === "gem" ? rnd(-0.6, 0.6) : kind === "sat" ? rnd(-0.25, 0.25) : 0,
+          vr: kind === "gem" ? rnd(-0.6, 0.6) : rnd(-0.25, 0.25),
           life: 0,
           depth,
+          // Loivat S-kaaret ja aaltoilu: timantit ajelehtivat, satelliitti kaartaa laajemmin
+          turn: kind === "gem" ? rnd(0.08, 0.22) : rnd(0.05, 0.12),
+          ph: rnd(0, Math.PI * 2),
+          wob: kind === "gem" ? rnd(6, 16) : rnd(3, 8),
+          wf: rnd(0.4, 1.1),
         });
       }
     };
@@ -226,68 +243,19 @@ export default function DepthField({
       ctx.restore();
     };
 
-    const drawShuttle = (f: Flyer, a: number) => {
-      ctx.save();
-      ctx.translate(f.x, f.y);
-      const dir = f.vx >= 0 ? 1 : -1;
-      ctx.scale(f.s * dir, f.s);
-      ctx.rotate(Math.atan2(f.vy, Math.abs(f.vx)) * dir);
-      // Moottorin hehku
-      const flick = 0.75 + Math.random() * 0.25;
-      const g = ctx.createRadialGradient(-22, 0, 0, -22, 0, 16 * flick);
-      g.addColorStop(0, `rgba(255,255,255,${0.9 * a})`);
-      g.addColorStop(0.35, `rgba(190,210,255,${0.45 * a})`);
-      g.addColorStop(1, "rgba(190,210,255,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(-40, -16, 30, 32);
-      // Runko, siipi ja pyrstö
-      ctx.fillStyle = `rgba(236,238,244,${0.92 * a})`;
-      ctx.strokeStyle = `rgba(255,255,255,${0.6 * a})`;
-      ctx.lineWidth = 0.6;
-      ctx.beginPath();
-      ctx.moveTo(28, 1);
-      ctx.quadraticCurveTo(24, -4.5, 14, -4.5);
-      ctx.lineTo(-15, -4.5);
-      ctx.lineTo(-19, -2.5);
-      ctx.lineTo(-19, 2.5);
-      ctx.lineTo(-15, 4.5);
-      ctx.lineTo(14, 4.5);
-      ctx.quadraticCurveTo(24, 4.5, 28, 1);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(8, 4);
-      ctx.lineTo(-11, 13);
-      ctx.lineTo(-16, 13);
-      ctx.lineTo(-14, 4);
-      ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(-9, -4.5);
-      ctx.lineTo(-15, -14);
-      ctx.lineTo(-18.5, -14);
-      ctx.lineTo(-17, -4.5);
-      ctx.closePath();
-      ctx.fill();
-      // Ohjaamon ikkunat
-      ctx.fillStyle = `rgba(20,22,30,${0.9 * a})`;
-      ctx.fillRect(17, -3, 2.4, 1.6);
-      ctx.fillRect(20.5, -2.6, 2, 1.4);
-      ctx.restore();
-    };
-
     const drawMeteor = (f: Flyer, a: number) => {
-      const len = 160 * f.s;
-      const n = Math.hypot(f.vx, f.vy) || 1;
-      const tx = f.x - (f.vx / n) * len, ty = f.y - (f.vy / n) * len;
-      const g = ctx.createLinearGradient(f.x, f.y, tx, ty);
-      g.addColorStop(0, `rgba(255,255,255,${0.95 * a})`);
-      g.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 1.4 * f.s;
-      ctx.beginPath();
-      ctx.moveTo(f.x, f.y);
-      ctx.lineTo(tx, ty);
-      ctx.stroke();
+      // Pyrstö piirretään radan omia jälkiä pitkin, joten se kaartuu radan mukana
+      const pts = f.tr ?? [];
+      ctx.lineCap = "round";
+      for (let k = pts.length - 1; k > 0; k--) {
+        const t = k / pts.length; // 1 = pää
+        ctx.strokeStyle = `rgba(255,255,255,${0.9 * a * t * t})`;
+        ctx.lineWidth = 1.5 * f.s * t;
+        ctx.beginPath();
+        ctx.moveTo(pts[k].x, pts[k].y);
+        ctx.lineTo(pts[k - 1].x, pts[k - 1].y);
+        ctx.stroke();
+      }
       ctx.fillStyle = `rgba(255,255,255,${a})`;
       ctx.beginPath();
       ctx.arc(f.x, f.y, 1.4 * f.s, 0, Math.PI * 2);
@@ -298,7 +266,6 @@ export default function DepthField({
     const drawFlyers = (dt: number, scrollD: number) => {
       timers.meteor -= dt;
       timers.sat -= dt;
-      timers.shuttle -= dt;
       if (timers.meteor <= 0) {
         spawn("meteor");
         timers.meteor = rnd(1.2, 3);
@@ -307,21 +274,26 @@ export default function DepthField({
         if (!flyers.some((f) => f.kind === "sat")) spawn("sat");
         timers.sat = rnd(6, 11);
       }
-      if (timers.shuttle <= 0) {
-        if (!flyers.some((f) => f.kind === "shuttle")) spawn("shuttle");
-        timers.shuttle = rnd(7, 13);
-      }
       if (flyers.filter((f) => f.kind === "gem").length < maxGems) spawn("gem");
 
       for (let i = flyers.length - 1; i >= 0; i--) {
         const f = flyers[i];
         f.life += dt;
-        // Vieritys: kaukaiset liikkuvat vähän, lähellä olevat enemmän; nopea vieritys kiihdyttää sukkulaa
-        const boost = f.kind === "shuttle" ? 1 + Math.min(3, Math.abs(scrollD) / 12) : 1;
-        f.x += f.vx * dt * boost;
-        f.y += f.vy * dt - (f.kind === "meteor" ? 0 : scrollD * 0.35 * f.depth);
+        // Kaartuva rata: nopeusvektori kääntyy, ja ajelehtijoilla kääntösuunta vaihtelee (S-kaari)
+        const tr = f.kind === "meteor" ? f.turn : f.turn * Math.sin(f.life * 0.35 + f.ph);
+        const c = Math.cos(tr * dt), sn = Math.sin(tr * dt);
+        const nvx = f.vx * c - f.vy * sn;
+        f.vy = f.vx * sn + f.vy * c;
+        f.vx = nvx;
+        // Vieritys: kaukaiset liikkuvat vähän, lähellä olevat enemmän (parallaksi)
+        f.x += f.vx * dt;
+        f.y += f.vy * dt + Math.cos(f.life * f.wf + f.ph) * f.wob * dt - (f.kind === "meteor" ? 0 : scrollD * 0.35 * f.depth);
+        if (f.tr) {
+          f.tr.push({ x: f.x, y: f.y });
+          if (f.tr.length > 16) f.tr.shift();
+        }
         f.rot += f.vr * dt;
-        const off = f.x < -160 || f.x > w + 160 || f.y < -200 || f.y > h + 200;
+        const off = f.x < -160 || f.x > w + 160 || f.y < -200 || f.y > h + 200 || f.life > 90;
         if (off || (f.kind === "meteor" && f.life > 1.6)) {
           flyers.splice(i, 1);
           continue;
@@ -329,8 +301,7 @@ export default function DepthField({
         const a = f.kind === "meteor" ? Math.min(1, f.life * 6) * Math.max(0, 1 - f.life / 1.6) : Math.min(1, f.life / 1.2) * (0.35 + 0.65 * f.depth);
         if (f.kind === "meteor") drawMeteor(f, a);
         else if (f.kind === "gem") drawGem(f, a);
-        else if (f.kind === "sat") drawSat(f, a);
-        else drawShuttle(f, a);
+        else drawSat(f, a);
       }
     };
 
