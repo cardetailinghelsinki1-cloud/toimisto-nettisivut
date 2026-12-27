@@ -5,6 +5,7 @@ import Pricing from "@/components/sections/Pricing";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import SelectedWorks from "@/components/sections/SelectedWorks";
 import Stats from "@/components/sections/Stats";
+import CrystalJourney from "@/components/depth/CrystalJourney";
 import DepthField from "@/components/depth/DepthField";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/site";
@@ -70,7 +71,9 @@ export default function Home() {
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       {/* Tunnelin jälkeen sisältö leijuu avaruudessa: vieritys liikuttaa kameraa syvemmälle */}
-      <DepthField>
+      <DepthField desktopCanvas={false}>
+      {/* Koneella osioiden takana lasikristalli, jonka ympäri vieritys lennättää kameraa */}
+      <CrystalJourney>
       <ServicesGrid
         emerge
         className="!pt-10 md:!pt-14"
@@ -89,6 +92,7 @@ export default function Home() {
       <Stats stats={stats} depth />
       {/* Asiakaskertomukset piilotettu, kunnes oikeita on – palauta: <TestimonialsPreview testimonials={testimonials} index="06" /> */}
       <Faq items={faqs} index="06" />
+      </CrystalJourney>
       </DepthField>
     </>
   );

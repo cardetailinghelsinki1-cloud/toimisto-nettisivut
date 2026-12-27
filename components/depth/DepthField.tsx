@@ -26,11 +26,14 @@ export default function DepthField({
   children,
   mobileOnly = false,
   extras = false,
+  desktopCanvas = true,
 }: {
   children: ReactNode;
   mobileOnly?: boolean;
   /** Puhelimella myös otsikot (h2), kortit ([data-box]) ja korostetut laatikot ([data-depth]) nousevat syvyydestä */
   extras?: boolean;
+  /** false: koneella ei piirretä tähtikenttää (esim. etusivun kristallimatka piirtää oman) */
+  desktopCanvas?: boolean;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -64,7 +67,7 @@ export default function DepthField({
       });
     }
     // Vain puhelin -tilassa koneella ei piirretä mitään
-    if (mobileOnly && window.matchMedia("(min-width: 1024px)").matches) return () => mm.revert();
+    if ((mobileOnly || !desktopCanvas) && window.matchMedia("(min-width: 1024px)").matches) return () => mm.revert();
     const small = window.matchMedia("(max-width: 767px)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
     const count = small ? 120 : 320;
@@ -218,7 +221,7 @@ export default function DepthField({
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [mobileOnly, extras]);
+  }, [mobileOnly, extras, desktopCanvas]);
 
   return (
     <div ref={wrap} data-depth-boxes={extras ? "" : undefined} className="relative [overflow-x:clip]">
