@@ -37,7 +37,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Mitä kiinteään hintaan sisältyy?",
-    a: "Jokaisessa paketissa on räätälöity suunnittelu ilman valmispohjia, räätälöidyt animaatiot ja 3D-elementit, sivujen rakentaminen, tekninen hakukoneoptimointi, verkkotunnus, hosting, ylläpito, tietoturva ja varmuuskopiointi. Myös kaikki muutokset teemme puolestasi. Peak lisää ajanvarauksen ja arvostelut, kuvaukset paikan päällä, logon viimeistelyn, tekoälyhakunäkyvyyden, kävijäraportoinnin ja evästeasetukset. Maximum lisää rajattoman sivumäärän, suomen- ja englanninkielisen version, täyden brändi-ilmeen, kattavan raportoinnin, konversio-optimoinnin, laajemman videotuotannon ja prioriteettituen, jolloin muutokset tehdään saman arkipäivän aikana.",
+    a: "Jokaisessa paketissa on räätälöity suunnittelu ilman valmispohjia, sivujen rakentaminen, tekninen hakukoneoptimointi, verkkotunnus, hosting, ylläpito, tietoturva ja varmuuskopiointi. Myös kaikki muutokset teemme puolestasi. Peak lisää räätälöidyt animaatiot ja 3D-elementit, ajanvarauksen ja arvostelut, kuvaukset paikan päällä, tekoälyhakunäkyvyyden, kävijäraportoinnin ja evästeasetukset. Maximum lisää rajattoman sivumäärän, suomen- ja englanninkielisen version, täyden brändi-ilmeen, kattavan raportoinnin, konversio-optimoinnin, laajemman videotuotannon ja prioriteettituen, jolloin muutokset tehdään saman arkipäivän aikana.",
   },
   {
     q: "Paljonko verkkosivut maksavat?",

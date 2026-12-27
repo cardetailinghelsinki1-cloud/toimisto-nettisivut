@@ -11,13 +11,15 @@ type Props = {
   hovered: React.RefObject<boolean>;
   still?: boolean;
   dpr: [number, number];
+  /** Kutsutaan, kun varjostimet on käännetty ja ensimmäinen kuva piirretty */
+  onReady?: () => void;
 };
 
 /**
  * Palvelukortin oma pieni WebGL-canvas. Ikoni on kortin sisällä, joten se liikkuu
  * kortin mukana skrollatessa ja hoverissa. Piirretään vain, kun kortti on näkyvissä.
  */
-export default function IconCanvas({ icon, count, hovered, still, dpr }: Props) {
+export default function IconCanvas({ icon, count, hovered, still, dpr, onReady }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -39,6 +41,14 @@ export default function IconCanvas({ icon, count, hovered, still, dpr }: Props) 
         camera={{ position: [0, 0, 3.7], fov: 35 }}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
+        // Valmistellaan heti, vaikka kortti olisi vielä näkymän ulkopuolella: ei nykäystä myöhemmin vierittäessä
+        onCreated={({ gl, scene, camera }) =>
+          requestAnimationFrame(() => {
+            gl.compile(scene, camera);
+            gl.render(scene, camera);
+            onReady?.();
+          })
+        }
         aria-hidden
       >
         <ParticleIcon icon={icon} count={count} hovered={hovered} still={still} />

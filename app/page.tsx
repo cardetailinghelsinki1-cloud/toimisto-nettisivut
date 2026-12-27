@@ -28,7 +28,7 @@ const phrases = [
   },
   {
     title: "Ensivaikutelma ratkaisee.",
-    text: "Kävijä muodostaa mielikuvansa sekunneissa. Siksi jokainen sivusto suunnitellaan visuaalisesti alusta loppuun, animaatioineen ja 3D-elementteineen, ilman valmispohjia.",
+    text: "Kävijä muodostaa mielikuvansa sekunneissa. Siksi jokainen sivusto suunnitellaan visuaalisesti alusta loppuun ilman valmispohjia. Peak- ja Maximum-paketeissa mukana ovat myös räätälöidyt animaatiot ja 3D-elementit.",
   },
   {
     title: "Design, joka myy.",

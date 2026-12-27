@@ -38,7 +38,7 @@ const blocks: LegalBlock[] = [
         </p>
         <p>Kaikkiin paketteihin sisältyvät:</p>
         <ul>
-          <li>asiakkaan tarpeisiin räätälöity suunnittelu ja toteutus, mukaan lukien räätälöidyt animaatiot ja 3D-elementit</li>
+          <li>asiakkaan tarpeisiin räätälöity suunnittelu ja toteutus</li>
           <li>verkkosivuston ylläpito, hosting, tietoturva- ja ohjelmistopäivitykset sekä varmuuskopiointi</li>
           <li>verkkotunnus ja sen uusiminen sopimuksen voimassaoloaikana</li>
           <li>tekninen hakukoneoptimointi</li>
@@ -47,7 +47,7 @@ const blocks: LegalBlock[] = [
         </ul>
         <p>
           Base-paketissa sivustolla käytetään asiakkaan olemassa olevaa kuva- ja videomateriaalia. Peak-paketti sisältää lisäksi
-          muun muassa ajanvaraus- ja arvostelupalvelun käyttöönoton, kuvaukset paikan päällä (kohta 5), logon viimeistelyn, tekoälyhakunäkyvyyden, kävijätietojen raportoinnin ja
+          muun muassa räätälöidyt animaatiot ja 3D-elementit, ajanvaraus- ja arvostelupalvelun käyttöönoton, kuvaukset paikan päällä (kohta 5), tekoälyhakunäkyvyyden, kävijätietojen raportoinnin ja
           evästeasetukset. Maximum-paketti sisältää Peakin sisällön lisäksi muun muassa suomen- ja englanninkielisen version, täyden
           brändi-ilmeen, kattavan raportoinnin, konversio-optimoinnin, laajemman videotuotannon (esittelyvideo palvelusta tai
           tiloista) ja prioriteettituen. Sivujen enimmäismäärä on Base-paketissa 5 ja Peak-paketissa 10; Maximum-paketissa

@@ -69,11 +69,10 @@ export const services: Service[] = [
     title: "Brändi ja ilme",
     short: "Yhtenäinen ilme, josta asiakas tunnistaa sinut ja muistaa sinut.",
     description:
-      "Rakennamme yrityksellesi ilmeen, joka erottuu kilpailijoista ja näkyy samanlaisena kaikkialla, sivuilta somekuviin. Peak-paketissa viimeistelemme logosi, ja Maximum-paketissa suunnittelemme koko brändi-ilmeen logosta väreihin ja fontteihin.",
+      "Rakennamme yrityksellesi ilmeen, joka erottuu kilpailijoista ja näkyy samanlaisena kaikkialla, sivuilta somekuviin. Maximum-paketissa suunnittelemme koko brändi-ilmeen logosta väreihin ja fontteihin.",
     tags: ["Logo", "Värit", "Tunnistettavuus"],
     deliverables: [
       "Ilmeen soveltaminen koko sivustolle",
-      "Logon viimeistely (Peak)",
       "Täysi brändi-ilme: logo, värit ja typografia (Maximum)",
       "Kevyt brändiohjeistus (Maximum)",
     ],
@@ -153,7 +152,7 @@ export const packages = [
       "Enintään 5 sivua",
       "Räätälöity suunnittelu ilman valmispohjia",
       "Optimoitu puhelimelle, tabletille ja tietokoneelle",
-      "Räätälöidyt animaatiot ja 3D-elementit",
+      "Tietoturva – suojattu yhteys ja tietoturvapäivitykset",
       "Konvertoiva rakenne",
       "Muutokset puolestasi",
       "Verkkotunnus, hosting, ylläpito ja varmuuskopiointi",
@@ -170,9 +169,9 @@ export const packages = [
     features: [
       "Kaikki Basen sisältö",
       "Enintään 10 sivua",
+      "Räätälöidyt animaatiot ja 3D-elementit",
       "Ajanvaraus ja arvostelut",
       "Kuvaukset paikan päällä – valokuvat ja videot",
-      "Logon viimeistely",
       "Tekoälyhakunäkyvyys (AI search)",
       "Kävijätiedot ja raportointi",
       "Evästeasetukset – evästeilmoitus ja tietosuojaselosteen päivitys",
@@ -210,10 +209,10 @@ export function yearlySaving(pkg: { monthly: number; yearly: number }) {
 export const included = [
   { title: "Räätälöity suunnittelu", text: "Ei valmispohjia – jokainen sivusto suunnitellaan juuri sinun yrityksellesi." },
   { title: "Toimii kaikilla laitteilla", text: "Sivusto suunnitellaan ja testataan puhelimelle, tabletille ja tietokoneelle – mobiili ensin." },
-  { title: "Animaatiot ja 3D-elementit", text: "Räätälöidyt animaatiot ja 3D-elementit, jotka tekevät sivustosta mieleenpainuvan." },
+  { title: "Tietoturva", text: "Suojattu yhteys, tietoturvapäivitykset ja varmuuskopiot pitävät sivustosi ja kävijäsi turvassa." },
   { title: "Konvertoiva rakenne", text: "Jokainen sivu ohjaa kävijää kohti varausta, soittoa tai tarjouspyyntöä." },
   { title: "Muutokset puolestasi", text: "Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa. Laita viesti – me teemme muutoksen, jopa minuuteissa." },
-  { title: "Verkkotunnus ja ylläpito", text: "Verkkotunnus rekisteröidään sinun nimiisi, ja hoidamme hostingin, päivitykset, tietoturvan ja varmuuskopioinnin." },
+  { title: "Verkkotunnus ja ylläpito", text: "Verkkotunnus rekisteröidään sinun nimiisi, ja hoidamme hostingin, päivitykset ja varmuuskopioinnin." },
   { title: "Tekninen hakukoneoptimointi", text: "Nopea, saavutettava ja hakukoneille selkeä sivusto heti julkaisusta lähtien." },
   { title: "Yhteydenotot suoraan sinulle", text: "Lomakkeet ja muut yhteydenotot ohjataan haluamaasi sähköpostiosoitteeseen." },
 ] as const;

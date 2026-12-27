@@ -9,6 +9,7 @@ import type { Service } from "@/lib/site";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { prefersReducedMotion } from "@/lib/motion";
+import { loadGate } from "@/lib/loadGate";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -39,6 +40,7 @@ function ServiceCard({
   tier,
   still,
   all,
+  onReady,
 }: {
   service: Service;
   i: number;
@@ -47,6 +49,7 @@ function ServiceCard({
   tier: "low" | "high";
   still: boolean;
   all: boolean;
+  onReady: () => void;
 }) {
   const hovered = useRef(false);
   // Puhelimella kortti on aluksi tiivis: vain numero, otsikko ja pieni symboli
@@ -140,6 +143,7 @@ function ServiceCard({
               hovered={hovered}
               still={still}
               dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}
+              onReady={onReady}
             />
           ) : (
             <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12),transparent_65%)]" />
@@ -235,8 +239,31 @@ export default function ServicesGrid({
 }: Props) {
   const root = useRef<HTMLElement>(null);
   const { tier, reduced, webgl } = useDeviceTier();
-  const idle = useIdleMount(200, tier !== "high");
+  // 3D-ikonit luodaan jo latausruudun aikana (ei vasta ensimmäisestä kosketuksesta), jotta niiden
+  // valmistelu ei nyi heroa, kun kävijä alkaa vierittää
+  const idle = useIdleMount(200);
   const show3d = Boolean(webgl && tier && idle);
+
+  // Latausruutu odottaa, että kaikki ikonit on valmisteltu
+  const readyCount = useRef(0);
+  const gateDone = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    const done = loadGate.expect();
+    gateDone.current = done;
+    const safety = window.setTimeout(done, 7000);
+    return () => {
+      clearTimeout(safety);
+      done();
+    };
+  }, []);
+  useEffect(() => {
+    // Ei 3D:tä tällä laitteella: ei odotettavaa
+    if (tier && (!webgl || reduced)) gateDone.current?.();
+  }, [tier, webgl, reduced]);
+  const iconReady = () => {
+    readyCount.current += 1;
+    if (readyCount.current >= services.length) gateDone.current?.();
+  };
 
   useGSAP(
     () => {
@@ -258,7 +285,7 @@ export default function ServicesGrid({
         <SectionHeader index={index} label="Palvelut" title={title} text={text} link={link} id="palvelut-otsikko" as={headingAs} />
         <div className={`mt-16 grid gap-4 md:mt-20 md:grid-cols-2 ${collapseDesktop ? "items-start" : ""} ${detailed ? "" : "xl:grid-cols-3"}`}>
           {services.map((s, i) => (
-            <ServiceCard key={s.slug} service={s} i={i} detailed={detailed} show3d={show3d} tier={tier ?? "low"} still={reduced} all={collapseDesktop} />
+            <ServiceCard key={s.slug} service={s} i={i} detailed={detailed} show3d={show3d} tier={tier ?? "low"} still={reduced} all={collapseDesktop} onReady={iconReady} />
           ))}
         </div>
       </div>

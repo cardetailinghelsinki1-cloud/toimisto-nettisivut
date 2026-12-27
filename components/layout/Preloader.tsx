@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { loadGate } from "@/lib/loadGate";
 
-const MIN_MS = 4200; // timantin täyttö kestää vähintään tämän (sama kokonaiskesto kuin aiemmalla välähdyksellä ja sukelluksella)
+const DRAW_MS = 1500; // ensin timantin ääriviivat piirtyvät kokonaan, vasta sitten täyttö alkaa
+const MIN_MS = 3000; // täyttö kestää vähintään tämän
 const MAX_MS = 10000;
 /** Ennen poistumista ruutujen keskimääräinen kesto pitää olla tasainen: näytönohjain on saanut taustan työt tehtyä */
 const SMOOTH_MS = 22;
@@ -38,14 +39,14 @@ export default function Preloader() {
     const onLoad = () => (loadDone = true);
     window.addEventListener("load", onLoad);
 
-    const t0 = performance.now();
-    let prev = t0;
+    const t0 = performance.now() + (reduced ? 0 : DRAW_MS);
+    let prev = performance.now();
     let avg = 50; // ruudun keskimääräinen kesto (ms), alkaa varovaisesta arvosta
     let shown = 0;
     let raf = 0;
     let finished = false;
     const tick = (now: number) => {
-      const el = now - t0;
+      const el = Math.max(0, now - t0);
       // Ruudun kesto kertoo, onko näytönohjain vielä kiireinen taustalla (3D:n valmistelu, avaruustausta)
       avg += (Math.min(100, now - prev) - avg) * 0.08;
       prev = now;
