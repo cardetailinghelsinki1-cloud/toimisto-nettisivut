@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { depthCam } from "@/lib/depth";
 import { prefersReducedMotion } from "@/lib/motion";
 import { DepthMode } from "@/components/depth/DepthTitle";
+import { loadGate } from "@/lib/loadGate";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -312,6 +313,10 @@ export default function DepthField({
     let raf = 0;
     let running = false;
     let t0 = performance.now();
+    // Latausruutu odottaa, että avaruustausta on piirtänyt ensimmäiset ruutunsa (kulkijat, sumut ja tähdet valmiina)
+    const gateDone = loadGate.expect();
+    const gateSafety = window.setTimeout(gateDone, 5000);
+    let warmFrames = 0;
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - t0) / 1000);
@@ -327,7 +332,8 @@ export default function DepthField({
       cv.style.opacity = shownOpacity.toFixed(3);
 
       ctx.clearRect(0, 0, w, h);
-      if (shownOpacity > 0.01) {
+      // Ensimmäiset ruudut piirretään aina, jotta kaikki on valmiina jo latausruudun aikana
+      if (shownOpacity > 0.01 || warmFrames < 30) {
         const cx = w / 2 - depthCam.x * w * 0.35;
         const cy = h / 2 - depthCam.y * h * 0.35;
         const f = Math.max(w, h) * 0.55;
@@ -383,6 +389,7 @@ export default function DepthField({
 
         if (!reduced) drawFlyers(dt, d);
       }
+      if (++warmFrames === 30) gateDone();
       raf = requestAnimationFrame(frame);
     };
 
@@ -399,7 +406,16 @@ export default function DepthField({
     };
 
     // Piirretään vain, kun osio on näkyvissä ja välilehti aktiivinen
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop()), { rootMargin: "50% 0px" });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !document.hidden) start();
+        else {
+          stop();
+          gateDone(); // ei näkyvissä latauksen aikana, ei tarvitse odottaa
+        }
+      },
+      { rootMargin: "50% 0px" },
+    );
     io.observe(el);
     const onVis = () => (document.hidden ? stop() : el.getBoundingClientRect().bottom > 0 && start());
     document.addEventListener("visibilitychange", onVis);
@@ -407,6 +423,8 @@ export default function DepthField({
     return () => {
       mm.revert();
       stop();
+      gateDone();
+      clearTimeout(gateSafety);
       io.disconnect();
       st.kill();
       window.removeEventListener("resize", resize);

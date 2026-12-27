@@ -4,12 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { loadGate } from "@/lib/loadGate";
 
-const MIN_MS = 3000; // timantin täyttö kestää vähintään tämän
-const MAX_MS = 9000; // hitaallakin yhteydellä sivu aukeaa viimeistään tässä
+const MIN_MS = 4200; // timantin täyttö kestää vähintään tämän (sama kokonaiskesto kuin aiemmalla välähdyksellä ja sukelluksella)
+const MAX_MS = 10000;
+/** Ennen poistumista ruutujen keskimääräinen kesto pitää olla tasainen: näytönohjain on saanut taustan työt tehtyä */
+const SMOOTH_MS = 22;
+/** Hitaalla laitteella tasaisuutta ei odoteta tämän pidempään vähimmäisajan jälkeen */
+const SMOOTH_WAIT_MS = 2500; // hitaallakin yhteydellä sivu aukeaa viimeistään tässä
 
 /**
  * Latausanimaatio jokaisella sivun täydellä latauksella (saapuminen ja päivitys): logon timantti täyttyy lasilla alhaalta ylös todellisen
- * latauksen tahdissa (fontit, kuvat ja 3D). Valmiina kärki välähtää ja timantti sukeltaa kohti katsojaa.
+ * latauksen tahdissa (fontit, kuvat ja 3D). Valmiina latausruutu häivytetään pehmeästi pois.
  * Tarkoituksella kevyt SVG (ei WebGL:ää): näytönohjain on koko latauksen ajan vapaana valmistelemaan oikeaa sivua,
  * eli 3D-näkymien varjostimet käännetään ja tekstuurit ladataan ennen kuin latausruutu poistuu. Sivustolla liikuttaessa (sivulta toiselle) ei näytetä, koska layout ei lataudu uudelleen.
  */
@@ -18,7 +22,7 @@ export default function Preloader() {
   const fill = useRef<SVGRectElement>(null);
   const level = useRef<SVGGElement>(null);
   const pct = useRef<HTMLSpanElement>(null);
-  const [phase, setPhase] = useState<"load" | "flash" | "exit" | "gone">("load");
+  const [phase, setPhase] = useState<"load" | "exit" | "gone">("load");
   const lenis = useLenis();
 
   useEffect(() => {
@@ -35,11 +39,16 @@ export default function Preloader() {
     window.addEventListener("load", onLoad);
 
     const t0 = performance.now();
+    let prev = t0;
+    let avg = 50; // ruudun keskimääräinen kesto (ms), alkaa varovaisesta arvosta
     let shown = 0;
     let raf = 0;
     let finished = false;
     const tick = (now: number) => {
       const el = now - t0;
+      // Ruudun kesto kertoo, onko näytönohjain vielä kiireinen taustalla (3D:n valmistelu, avaruustausta)
+      avg += (Math.min(100, now - prev) - avg) * 0.08;
+      prev = now;
       // Hidas hiipiminen eteenpäin, jottei palkki seiso paikallaan
       // Täyttö etenee tasaisesti vähimmäisajassa, mutta pysähtyy välitasoille, kunnes
       // fontit, sivun tiedostot ja 3D-näkymät (latausportti) ovat oikeasti valmiita
@@ -47,7 +56,7 @@ export default function Preloader() {
       const cap = 0.3 + (fontsDone ? 0.2 : 0) + (loadDone ? 0.25 : 0) + (gate ? 0.25 : 0);
       const creep = 0.04 * (1 - Math.exp(-el / 3000)); // ettei palkki seiso täysin paikallaan
       target = Math.min(0.99, Math.min(el / MIN_MS, cap) + (cap < 1 ? creep : 0));
-      const ready = (fontsDone && loadDone && gate && el > MIN_MS) || el > MAX_MS;
+      const ready = (fontsDone && loadDone && gate && el > MIN_MS && (avg < SMOOTH_MS || el > MIN_MS + SMOOTH_WAIT_MS)) || el > MAX_MS;
       if (ready) target = 1;
       shown += (target - shown) * (target === 1 ? 0.12 : 0.06);
       if (target === 1 && shown > 0.995) shown = 1;
@@ -58,13 +67,12 @@ export default function Preloader() {
       if (pct.current) pct.current.textContent = String(Math.round(shown * 100));
       if (shown >= 1 && !finished) {
         finished = true;
-        setPhase("flash");
-        setTimeout(() => setPhase("exit"), reduced ? 0 : 520);
+        setPhase("exit");
         setTimeout(() => {
           setPhase("gone");
           document.documentElement.style.overflow = "";
           window.dispatchEvent(new Event("ng-lataus-valmis"));
-        }, reduced ? 300 : 1750);
+        }, reduced ? 300 : 800);
         return;
       }
       raf = requestAnimationFrame(tick);
@@ -93,17 +101,15 @@ export default function Preloader() {
       role="status"
       aria-label="Sivua ladataan"
       className={`fixed inset-0 z-[200] grid place-items-center bg-ink transition-opacity duration-[700ms] ease-out ${
-        phase === "exit" ? "pointer-events-none opacity-0 delay-[550ms]" : "opacity-100"
+        phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
       {/* Pehmeä hehku timantin takana: staattinen liukuväri, ei animaatiota */}
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[min(90vw,34rem)] w-[min(90vw,34rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.08),transparent_62%)]" />
-      {/* Valkoinen välähdys sukelluksen alussa */}
-      <div aria-hidden className={`pointer-events-none absolute inset-0 bg-white opacity-0 ${phase === "exit" ? "lataus-salama" : ""}`} />
       <svg
         viewBox="-60 -80 120 160"
         aria-hidden
-        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible ${phase === "exit" ? "is-exit" : ""} ${phase === "flash" || phase === "exit" ? "is-flash" : ""}`}
+        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible`}
       >
         <defs>
           <clipPath id="lataus-tayttö">
@@ -139,10 +145,6 @@ export default function Preloader() {
           <g ref={level} transform="translate(0 75)">
             <rect x="-50" y="-0.8" width="100" height="1.6" fill="url(#lataus-pinta)" />
           </g>
-        </g>
-        <g className="lataus-valahdys" transform="translate(0 -75)">
-          <path d="M0-26V26M-26 0H26" stroke="#fff" strokeWidth="1.2" />
-          <circle r="5" fill="#fff" />
         </g>
       </svg>
       <p className={`absolute inset-x-0 bottom-[14%] text-center font-mono text-xs tracking-[0.3em] text-muted transition-opacity duration-300 ${phase === "load" ? "" : "opacity-0"}`}>
