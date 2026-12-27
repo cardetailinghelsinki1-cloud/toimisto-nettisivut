@@ -124,7 +124,7 @@ export default function DepthField({
     // ---------- Avaruuden kulkijat: tähdenlennot, leijuvat timantit, satelliitit ja sukkulat ----------
     type Flyer = { kind: "meteor" | "gem" | "sat" | "shuttle"; x: number; y: number; vx: number; vy: number; s: number; rot: number; vr: number; life: number; depth: number };
     const flyers: Flyer[] = [];
-    const timers = { meteor: rnd(1.5, 4), gem: 0, sat: rnd(6, 14), shuttle: rnd(2, 5) };
+    const timers = { meteor: rnd(0.6, 1.8), gem: 0, sat: rnd(2, 5), shuttle: rnd(0.8, 2.5) };
     const maxGems = small ? 2 : 5;
 
     const spawn = (kind: Flyer["kind"]) => {
@@ -297,15 +297,15 @@ export default function DepthField({
       timers.shuttle -= dt;
       if (timers.meteor <= 0) {
         spawn("meteor");
-        timers.meteor = rnd(2.5, 6.5);
+        timers.meteor = rnd(1.2, 3);
       }
       if (timers.sat <= 0) {
         if (!flyers.some((f) => f.kind === "sat")) spawn("sat");
-        timers.sat = rnd(14, 26);
+        timers.sat = rnd(6, 11);
       }
       if (timers.shuttle <= 0) {
         if (!flyers.some((f) => f.kind === "shuttle")) spawn("shuttle");
-        timers.shuttle = rnd(16, 32);
+        timers.shuttle = rnd(7, 13);
       }
       if (flyers.filter((f) => f.kind === "gem").length < maxGems) spawn("gem");
 
