@@ -11,6 +11,7 @@ import { useDeviceTier } from "@/hooks/useDeviceTier";
 import { motion } from "@/lib/motion";
 import { scrollGate, useLenis, type ScrollGateData } from "@/components/providers/SmoothScroll";
 import { TUNNEL, smooth } from "@/lib/tunnel";
+import { loadGate } from "@/lib/loadGate";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -291,6 +292,12 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
 
   // Tunneli käynnistyy heti hydraation jälkeen kaikilla laitteilla (kevyillä laitteilla kevyempänä versiona)
   const showCanvas = webgl && tier;
+  // Latausruutu odottaa, kunnes tunneli on käännetty ja sen kuvat siirretty näytönohjaimelle
+  const gateDone = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!showCanvas || gateDone.current) return;
+    gateDone.current = loadGate.expect();
+  }, [showCanvas]);
   // Kuvien tarkkuus näytön leveyden mukaan (sama jako kuin esilatauksessa alla)
   const imgs = small ? images.low : images.high;
   const preload = (
@@ -310,7 +317,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
       <section ref={section} aria-label="Esittely" className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10 opacity-60">
           <div className="hero-poster absolute inset-0" />
-          {showCanvas && <TunnelScene state={state} tier={tier!} images={imgs} still onReady={() => setReady(true)} />}
+          {showCanvas && <TunnelScene state={state} tier={tier!} images={imgs} still onReady={() => { gateDone.current?.(); setReady(true); }} />}
           <div className="absolute inset-0 bg-ink/50" />
         </div>
         <div className="container-x flex min-h-dvh flex-col justify-center gap-6 pt-[var(--nav-h)]">
@@ -352,6 +359,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
               images={imgs}
               active={active}
               onReady={() => {
+                gateDone.current?.();
                 state.current.revealedAt = performance.now();
                 setReady(true);
               }}

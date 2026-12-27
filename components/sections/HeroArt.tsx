@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
+import { loadGate } from "@/lib/loadGate";
 
 const HeroGlass = dynamic(() => import("@/components/three/HeroGlass"), { ssr: false });
 
@@ -15,6 +16,14 @@ export default function HeroArt() {
   const { tier, reduced, webgl } = useDeviceTier();
   const ready = useIdleMount(150);
   const spot = useRef<HTMLDivElement>(null);
+  const gateDone = useRef<(() => void) | null>(null);
+  // Latausruutu odottaa 3D-timantin ensimmäisiä ruutuja
+  useEffect(() => {
+    if (!tier || !webgl || gateDone.current) return;
+    gateDone.current = loadGate.expect();
+    const safety = setTimeout(() => gateDone.current?.(), 7000);
+    return () => clearTimeout(safety);
+  }, [tier, webgl]);
 
   // Hiirtä seuraava valokeila: päivitetään CSS-muuttujia suoraan ilman uudelleenpiirtoa
   useEffect(() => {
@@ -57,7 +66,7 @@ export default function HeroArt() {
           aria-hidden
           className="pointer-events-none absolute right-[-22vw] top-[calc(var(--nav-h)-6vh)] h-[92vw] w-[92vw] opacity-70 md:right-[-6vw] md:top-[calc(var(--nav-h)-10vh)] md:h-[min(64vw,58rem)] md:w-[min(64vw,58rem)] md:opacity-100"
         >
-          <HeroGlass tier={tier} still={reduced} />
+          <HeroGlass tier={tier} still={reduced} onReady={() => gateDone.current?.()} />
         </div>
       )}
       {/* Pehmeä häivytys heron alareunaan, jottei valo ja 3D katkea terävästi seuraavaan osioon */}

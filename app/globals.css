@@ -614,9 +614,9 @@ html:not([data-navigated]) .page-enter {
 .is-flash .lataus-valahdys {
   opacity: 1;
 }
-/* Varmistus: jos jokin pettää, latausruutu poistuu viimeistään 9 sekunnissa */
+/* Varmistus: jos jokin pettää, latausruutu poistuu viimeistään 13 sekunnissa */
 #lataus {
-  animation: lataus-varmistus 0.4s 9s forwards;
+  animation: lataus-varmistus 0.4s 13s forwards;
 }
 @keyframes lataus-varmistus {
   to { opacity: 0; visibility: hidden; }

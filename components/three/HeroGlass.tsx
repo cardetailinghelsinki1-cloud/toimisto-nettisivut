@@ -277,7 +277,7 @@ export function Lights() {
 }
 
 /** Alasivujen heron 3D-lasitimantti kiertoratoineen. Piirretään vain, kun hero on näkyvissä. */
-export default function HeroGlass({ tier, still }: Props) {
+export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [shown, setShown] = useState(false);
@@ -298,7 +298,14 @@ export default function HeroGlass({ tier, still }: Props) {
         camera={{ position: [0, 0, 7.6], fov: 35 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
-        onCreated={() => requestAnimationFrame(() => setShown(true))}
+        onCreated={({ gl, scene, camera }) =>
+          requestAnimationFrame(() => {
+            setShown(true);
+            // Varjostimet käännetään heti, ja valmius ilmoitetaan muutaman ruudun päästä
+            gl.compile(scene, camera);
+            setTimeout(() => onReady?.(), 350);
+          })
+        }
         aria-hidden
       >
         <Lights />

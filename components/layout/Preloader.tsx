@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import type { LoadState } from "@/components/three/PreloaderGem";
+import { loadGate } from "@/lib/loadGate";
 
 // 3D-timantti ladataan erikseen; siihen asti näkyy kevyt SVG-timantti samassa kohdassa
 const PreloaderGem = dynamic(() => import("@/components/three/PreloaderGem"), { ssr: false });
 
-const MIN_MS = 1800;
-const MAX_MS = 6000;
+const MIN_MS = 2400; // timantin täyttö kestää vähintään tämän
+const MAX_MS = 9000; // hitaallakin yhteydellä sivu aukeaa viimeistään tässä
+const GEM_WAIT_MS = 2500; // jos 3D-timantti ei ehdi tässä ajassa, näytetään SVG-varaversio
 
 /**
  * Latausanimaatio jokaisella sivun täydellä latauksella (saapuminen ja päivitys): logon timantti täyttyy lasilla alhaalta ylös todellisen
@@ -23,6 +25,8 @@ export default function Preloader() {
   const [phase, setPhase] = useState<"load" | "flash" | "exit" | "gone">("load");
   const [use3d, setUse3d] = useState(false);
   const [ready3d, setReady3d] = useState(false);
+  const [fallback, setFallback] = useState(false);
+  const gemReady = useRef(false);
   const load = useRef<LoadState>({ p: 0, phase: "load", at: 0 });
   const lenis = useLenis();
 
@@ -38,6 +42,10 @@ export default function Preloader() {
     } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- päätetään vain selaimessa
     if (webgl && !reduced) setUse3d(true);
+    else {
+      gemReady.current = true;
+      setFallback(true);
+    }
 
     // Todellinen eteneminen: fontit 30 %, sivun kuvat ja skriptit (load) 60 %, loput aika
     let target = 0.08;
@@ -47,16 +55,36 @@ export default function Preloader() {
     const onLoad = () => (loadDone = true);
     window.addEventListener("load", onLoad);
 
-    const t0 = performance.now();
+    const start = performance.now();
+    let t0 = start;
+    let gemSeen = gemReady.current;
     let shown = 0;
     let raf = 0;
     let finished = false;
     const tick = (now: number) => {
+      // Täyttö alkaa vasta, kun 3D-timantti on ruudulla (tai varaversio on otettu käyttöön)
+      if (!gemSeen) {
+        if (gemReady.current) {
+          gemSeen = true;
+          t0 = now;
+        } else if (now - start > GEM_WAIT_MS) {
+          gemSeen = true;
+          t0 = now;
+          setFallback(true);
+        } else {
+          raf = requestAnimationFrame(tick);
+          return;
+        }
+      }
       const el = now - t0;
       // Hidas hiipiminen eteenpäin, jottei palkki seiso paikallaan
-      const creep = 0.25 * (1 - Math.exp(-el / 1500));
-      target = Math.min(0.95, 0.08 + creep + (fontsDone ? 0.3 : 0) + (loadDone ? 0.35 : 0));
-      const ready = (fontsDone && loadDone && el > MIN_MS) || el > MAX_MS;
+      // Täyttö etenee tasaisesti vähimmäisajassa, mutta pysähtyy välitasoille, kunnes
+      // fontit, sivun tiedostot ja 3D-näkymät (latausportti) ovat oikeasti valmiita
+      const gate = loadGate.settled(now);
+      const cap = 0.3 + (fontsDone ? 0.2 : 0) + (loadDone ? 0.25 : 0) + (gate ? 0.25 : 0);
+      const creep = 0.04 * (1 - Math.exp(-el / 3000)); // ettei palkki seiso täysin paikallaan
+      target = Math.min(0.99, Math.min(el / MIN_MS, cap) + (cap < 1 ? creep : 0));
+      const ready = (fontsDone && loadDone && gate && el > MIN_MS) || el > MAX_MS;
       if (ready) target = 1;
       shown += (target - shown) * (target === 1 ? 0.12 : 0.06);
       if (target === 1 && shown > 0.995) shown = 1;
@@ -112,7 +140,7 @@ export default function Preloader() {
     >
       {use3d && (
         <div aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${ready3d ? "opacity-100" : "opacity-0"}`}>
-          <PreloaderGem state={load} onReady={() => setReady3d(true)} small={typeof window !== "undefined" && window.innerWidth < 768} />
+          <PreloaderGem state={load} onReady={() => { gemReady.current = true; setReady3d(true); }} small={typeof window !== "undefined" && window.innerWidth < 768} />
         </div>
       )}
       {/* Valkoinen välähdys sukelluksen alussa */}
@@ -120,7 +148,7 @@ export default function Preloader() {
       <svg
         viewBox="-60 -80 120 160"
         aria-hidden
-        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible transition-opacity duration-500 ${ready3d ? "!opacity-0" : ""} ${phase === "exit" ? "is-exit" : ""} ${phase === "flash" || phase === "exit" ? "is-flash" : ""}`}
+        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible transition-opacity duration-500 ${fallback ? "" : "!opacity-0"} ${phase === "exit" ? "is-exit" : ""} ${phase === "flash" || phase === "exit" ? "is-flash" : ""}`}
       >
         <defs>
           <clipPath id="lataus-tayttö">
