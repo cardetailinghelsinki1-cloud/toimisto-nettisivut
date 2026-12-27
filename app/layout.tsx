@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Grain from "@/components/ui/Grain";
 import Navbar from "@/components/layout/Navbar";
 import TabBar from "@/components/layout/TabBar";
+import Preloader from "@/components/layout/Preloader";
 import ContactFooter from "@/components/sections/ContactFooter";
 import JsonLd from "@/components/ui/JsonLd";
 import { services } from "@/lib/site";
@@ -57,7 +58,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fi" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="fi" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       {/* Puhelimella alapalkille tilaa sivun loppuun */}
       <body className="min-h-dvh max-lg:pb-[calc(4.6rem+max(0.6rem,env(safe-area-inset-bottom)))]">
         <a
@@ -66,7 +67,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Siirry sisältöön
         </a>
+        {/* Latausruutu vain ensikäynnillä: tämä ajetaan ennen piirtoa, jotta se ei välähdä muilla sivuilla */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("ng-ladattu"))document.documentElement.classList.add("ng-ohita-lataus")}catch(e){}`,
+          }}
+        />
+        <noscript>
+          <style>{`#lataus{display:none}`}</style>
+        </noscript>
         <SmoothScroll>
+          <Preloader />
           <Navbar />
           <main id="sisalto">{children}</main>
           <BoxReveal />
