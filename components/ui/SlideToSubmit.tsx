@@ -79,7 +79,12 @@ export default function SlideToSubmit({ onComplete, busy = false, resetKey = 0, 
   return (
     <div
       ref={track}
-      className="slide-track relative flex h-[4.25rem] w-full select-none items-center overflow-hidden rounded-full border border-line-strong bg-white/[0.04] p-1.5 [touch-action:pan-y]"
+      // Koko painike suurenee kimmoisasti, kun liu'utus alkaa, ja palaa joustaen
+      className={`slide-track relative flex h-[4.25rem] w-full select-none items-center overflow-hidden rounded-full border bg-white/[0.04] p-1.5 [touch-action:pan-y] transition-[transform,border-color,background-color] motion-reduce:transition-none ${
+        dragging
+          ? "scale-[1.04] border-white/30 bg-white/[0.07] duration-300 ease-[cubic-bezier(0.3,1.8,0.45,1)]"
+          : "scale-100 border-line-strong duration-[650ms] ease-[cubic-bezier(0.3,1.9,0.4,1)]"
+      }`}
     >
       {/* Täyttö nupin perässä */}
       <span
