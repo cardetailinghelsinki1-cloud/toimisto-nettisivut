@@ -13,12 +13,6 @@ type Props = { tier: Tier; still: boolean };
 const T0 = typeof performance !== "undefined" ? performance.now() : 0;
 const now = () => (performance.now() - T0) / 1000;
 
-const ease = (x: number) => 1 - Math.pow(1 - MathUtils.clamp(x, 0, 1), 3);
-const easeBack = (x: number) => {
-  const t = MathUtils.clamp(x, 0, 1) - 1;
-  return 1 + 2.2 * t * t * t + 1.2 * t * t;
-};
-
 /** Hiiren sijainti -1…1 ja sivun vieritys suhteessa näytön korkeuteen. */
 function useInput() {
   const p = useRef({ x: 0, y: 0, scroll: 0 });
@@ -206,7 +200,6 @@ function Scene({ tier, still, go }: Props & { go: React.RefObject<boolean> }) {
   const spin = useRef<Group>(null);
   const age = useRef(0);
   const input = useInput();
-  const phone = useMemo(() => window.matchMedia("(max-width: 767px)").matches, []);
 
   // Logon timantti 3D:nä: kahdeksan fasettia kruunussa ja paviljongissa (litteä varjostus)
   const gem = useMemo(() => {
@@ -229,13 +222,12 @@ function Scene({ tier, still, go }: Props & { go: React.RefObject<boolean> }) {
       return;
     }
     const life = age.current;
-    const intro = life / 2.2;
     const { x, y, scroll } = input.current;
 
-    // Intro: timantti kasvaa esiin ja pyörähtää vauhdikkaasti, kunnes asettuu hitaaseen pyörintään
-    r.scale.setScalar(MathUtils.lerp(0.2, 1, easeBack(intro)));
-    // Puhelimella alkupyörähdys on maltillisempi: nopea pyöriminen näyttää pienellä näytöllä nykimiseltä
-    s.rotation.y += d * (0.32 + (phone ? 3.5 : 7) * Math.pow(1 - ease(intro), 2) + scroll * 1.4);
+    // Timantti on aina täysikokoinen ja pyörii tasaista, rauhallista vauhtia (ei kasvavaa eikä
+    // nopeaa alkupyörähdystä). Esiin tulo hoidetaan pelkällä häivytyksellä kääreessä.
+    r.scale.setScalar(1);
+    s.rotation.y += d * (0.32 + scroll * 1.4);
 
     // Vieritys nostaa timanttia ja kallistaa sitä; hiiri kallistaa kevyesti
     r.position.y = MathUtils.damp(r.position.y, scroll * 1.1 + Math.sin(life * 0.8) * 0.06, 4, d);
