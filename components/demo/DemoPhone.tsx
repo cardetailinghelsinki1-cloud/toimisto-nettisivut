@@ -102,13 +102,14 @@ function Hero({ on, lang = "fi" }: { on: boolean; lang?: "fi" | "en" }) {
         <p className="font-mono text-[2.4cqw] uppercase tracking-[0.16em]" style={{ color: C.muted }}>{t.tag}</p>
         <h3 className="mt-[2.4cqw] font-serif text-[9.6cqw] leading-[1.02]" style={{ color: C.ink }}>{t.h}</h3>
         <p className="mt-[2.6cqw] text-[3.6cqw] leading-snug" style={{ color: C.muted }}>{t.p}</p>
-        <div className="mt-[5cqw] flex gap-[2.4cqw]">
-          <span className="relative">
-            <Btn solid>{t.a}</Btn>
+        {/* Painikkeet samankokoisina vierekkäin */}
+        <div className="mt-[5cqw] grid grid-cols-2 gap-[2.4cqw]">
+          <span className="relative flex">
+            <Btn solid className="w-full whitespace-nowrap">{t.a}</Btn>
             {/* Sama painalluksen ympyrä kuin ajanvarauksessa, toistuvana */}
             {on && lang === "fi" && <span aria-hidden className="demo-tap demo-tap-loop pointer-events-none absolute left-1/2 top-1/2 z-20" />}
           </span>
-          <Btn>{t.b}</Btn>
+          <Btn className="w-full whitespace-nowrap !px-[3cqw]">{t.b}</Btn>
         </div>
         <p className="mt-[7cqw] font-mono text-[2.4cqw] uppercase tracking-[0.16em]" style={{ color: C.muted }}>{lang === "fi" ? "Suosituimmat" : "Most popular"}</p>
         <div className="mt-[2.6cqw] grid grid-cols-2 gap-[3cqw]">
