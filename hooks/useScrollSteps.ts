@@ -30,7 +30,23 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
     if (!el) return;
     const fr = key.split(",").map(Number);
     const QUIET = 180; // ms ilman rullatapahtumia = uusi ele
-    const s = { animating: false, needQuiet: false, lastWheel: 0, touchAcc: 0, touchFired: false, cur: -1 };
+    const s = { animating: false, needQuiet: false, lastWheel: 0, touchAcc: 0, touchFired: false, cur: -1, enteredAt: 0 };
+    // Kosketusnäytöllä heittoliikkeen liuku katkaistaan siirtymän ajaksi (muuten liuku vie ohi pysähdyskohdan)
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const root = document.documentElement;
+    let prevOverflow = "";
+    const lockMomentum = (on: boolean) => {
+      if (!touch) return;
+      if (on) {
+        if (root.dataset.stepLock) return;
+        root.dataset.stepLock = "1";
+        prevOverflow = root.style.overflow;
+        root.style.overflow = "hidden";
+      } else if (root.dataset.stepLock) {
+        delete root.dataset.stepLock;
+        root.style.overflow = prevOverflow;
+      }
+    };
     const stopsPx = () => {
       const top = el.getBoundingClientRect().top + window.scrollY;
       const range = el.offsetHeight - window.innerHeight;
@@ -46,12 +62,15 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
       s.cur = idx;
       if (dist < 2) return;
       s.animating = true;
+      lockMomentum(true);
       lenis.scrollTo(target, {
         duration: Math.min(1.5, 0.7 + dist / 1800),
         easing: easeInOut,
         lock: true,
         force: true,
         onComplete: () => {
+          // Pieni viive: liu'un viimeiset tapahtumat ehtivät loppua ennen kuin vieritys vapautuu
+          window.setTimeout(() => lockMomentum(false), touch ? 120 : 0);
           s.animating = false;
           s.needQuiet = true;
         },
@@ -70,6 +89,7 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
         if (y < first - 2) {
           // Osioon saavutaan ylhäältä: pysähdytään ensimmäiseen kohtaan
           if (guardFree && predicted > first) {
+            s.enteredAt = performance.now();
             goTo(0);
             return "handled";
           }
@@ -136,13 +156,19 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
         return;
       }
       if (s.cur < 0) {
-        // Saavuttiin osioon: pysähdytään lähimpään kohtaan liikkeen suunnassa
+        // Saavuttiin osioon: pysähdytään lähimpään kohtaan liikkeen suunnassa, vaikka liike olisi kuinka suuri
         const dir = Math.sign(lenis.velocity || 1);
+        s.enteredAt = performance.now();
         goTo(dir > 0 ? 0 : px.length - 1);
         return;
       }
-      const gapPx = (px[px.length - 1] - px[0]) / Math.max(1, px.length - 1);
       const off = y - px[s.cur];
+      // Heti saapumisen jälkeen jatkuva liuku palautetaan samaan kohtaan (ei hypätä eteenpäin)
+      if (performance.now() - s.enteredAt < 1200) {
+        if (Math.abs(off) > 2) goTo(s.cur);
+        return;
+      }
+      const gapPx = (px[px.length - 1] - px[0]) / Math.max(1, px.length - 1);
       if (Math.abs(off) > gapPx * 0.35) goTo(s.cur + Math.sign(off));
     };
     lenis.on("scroll", onScroll);
@@ -162,6 +188,7 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      lockMomentum(false);
       scrollGates.delete(gate);
       lenis.off("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
