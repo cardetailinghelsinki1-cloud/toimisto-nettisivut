@@ -12,6 +12,7 @@ import { motion } from "@/lib/motion";
 import { scrollGate, useLenis, type ScrollGateData } from "@/components/providers/SmoothScroll";
 import { TUNNEL, smooth } from "@/lib/tunnel";
 import { loadGate } from "@/lib/loadGate";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -394,6 +395,12 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
             {title}
           </h1>
           <p className={`mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg ${mobile ? "max-md:mt-5 max-md:text-[1rem]" : ""}`}>{intro}</p>
+          {/* Puhelimella Aloita projekti on heron keskellä (yläpalkissa sitä ei etusivulla näytetä) */}
+          {mobile && (
+            <MagneticButton href="/yhteystiedot" variant="solid" className="mt-8 !px-8 md:hidden">
+              Aloita projekti
+            </MagneticButton>
+          )}
           {stats && (
             <div className={mobile ? "max-md:hidden" : ""}>
               <HeroStats stats={stats} />
