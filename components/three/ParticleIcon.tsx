@@ -6,6 +6,9 @@ import * as THREE from "three";
 import type { ServiceIcon } from "@/lib/site";
 import { iconPoints } from "./iconShapes";
 
+/** Tasainen aika (3D-näkymän kello nollautuu, kun näkymä pysähtyy ja jatkuu) */
+const T0 = typeof performance !== "undefined" ? performance.now() : 0;
+
 const vertex = /* glsl */ `
   uniform float uTime;
   uniform float uSpread;
@@ -85,16 +88,17 @@ export default function ParticleIcon({ icon, count, hovered, still }: Props) {
     [gl],
   );
 
-  useFrame(({ clock }, dt) => {
+  useFrame((_, dt) => {
+    const t = (performance.now() - T0) / 1000;
     const g = group.current;
     if (!g) return;
     const h = hovered.current ? 1 : 0;
     spread.current += (h * 0.35 - spread.current) * Math.min(1, dt * 5);
-    material.uniforms.uTime.value = still ? 0 : clock.elapsedTime;
+    material.uniforms.uTime.value = still ? 0 : t;
     material.uniforms.uSpread.value = spread.current;
     if (!still) {
       g.rotation.y += dt * (0.35 + h * 1.6);
-      g.rotation.x = Math.sin(clock.elapsedTime * 0.4) * 0.18;
+      g.rotation.x = Math.sin(t * 0.4) * 0.18;
     } else {
       g.rotation.set(0.25, -0.5, 0);
     }

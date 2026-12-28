@@ -3,11 +3,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Edges, Environment, Lightformer, Sparkles } from "@react-three/drei";
-import { preloaderState } from "@/lib/preloaderState";
+import { preloaderBusy } from "@/lib/preloaderState";
 import { AdditiveBlending, LatheGeometry, type BufferGeometry, MathUtils, Vector2, type Group, type Mesh, type ShaderMaterial } from "three";
 
 type Tier = "high" | "low";
 type Props = { tier: Tier; still: boolean };
+
+/** Tasainen aika sekunteina: ei nollaudu, kun 3D-näkymä pysähtyy ja jatkuu (toisin kuin näkymän kello) */
+const T0 = typeof performance !== "undefined" ? performance.now() : 0;
+const now = () => (performance.now() - T0) / 1000;
 
 const ease = (x: number) => 1 - Math.pow(1 - MathUtils.clamp(x, 0, 1), 3);
 const easeBack = (x: number) => {
@@ -55,8 +59,8 @@ const rayShader = {
 export function Glow({ size, z, base, pulse }: { size: number; z: number; base: number; pulse: number }) {
   const mat = useRef<ShaderMaterial>(null);
   const uniforms = useMemo(() => ({ uOpacity: { value: 0 } }), []);
-  useFrame(({ clock }) => {
-    if (mat.current) mat.current.uniforms.uOpacity.value = base + Math.sin(clock.elapsedTime * 0.9) * pulse;
+  useFrame(() => {
+    if (mat.current) mat.current.uniforms.uOpacity.value = base + Math.sin(now() * 0.9) * pulse;
   });
   return (
     <mesh position={[0, 0, z]}>
@@ -67,12 +71,13 @@ export function Glow({ size, z, base, pulse }: { size: number; z: number; base: 
 }
 
 /** Tähtimäinen välähdys timantin kärjessä muutaman sekunnin välein. */
-export function Glint({ start, still, position = [0, 1.12 * 1.22, 0.2] }: { start: React.RefObject<number>; still: boolean; position?: [number, number, number] }) {
+/** age = sekunteja intron alusta (oma ajanlasku: 3D-näkymän kello nollautuu, kun näkymä pysähtyy ja jatkuu) */
+export function Glint({ age, still, position = [0, 1.12 * 1.22, 0.2] }: { age: React.RefObject<number>; still: boolean; position?: [number, number, number] }) {
   const g = useRef<Group>(null);
   const mats = useRef<(ShaderMaterial | null)[]>([]);
   const uniforms = useMemo(() => [0, 1, 2].map(() => ({ uOpacity: { value: 0 } })), []);
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime - (start.current ?? 0);
+  useFrame(() => {
+    const t = age.current ?? 0;
     // Ensimmäinen välähdys heti intron jälkeen, sitten 5,5 s välein
     const cycle = t < 2.2 ? -1 : (t - 2.2) % 5.5;
     const k = still ? 0 : cycle < 0 ? 0 : cycle < 0.25 ? cycle / 0.25 : Math.max(0, 1 - (cycle - 0.25) / 0.9);
@@ -119,8 +124,8 @@ export function Glint({ start, still, position = [0, 1.12 * 1.22, 0.2] }: { star
 export function Orbit({ radius, tilt, speed, phase, ring = false }: { radius: number; tilt: [number, number, number]; speed: number; phase: number; ring?: boolean }) {
   const dots = useRef<(Mesh | null)[]>([]);
   const TAIL = 14;
-  useFrame(({ clock }) => {
-    const a0 = clock.elapsedTime * speed + phase;
+  useFrame(() => {
+    const a0 = now() * speed + phase;
     dots.current.forEach((m, i) => {
       if (!m) return;
       const a = a0 - i * 0.045;
@@ -167,8 +172,8 @@ export function Shards({ count, gem }: { count: number; gem: BufferGeometry }) {
     [count],
   );
   const refs = useRef<(Mesh | null)[]>([]);
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
+  useFrame(() => {
+    const t = now();
     items.forEach((it, i) => {
       const m = refs.current[i];
       if (!m) return;
@@ -199,7 +204,7 @@ function Scene({ tier, still }: Props) {
   const root = useRef<Group>(null);
   const tilt = useRef<Group>(null);
   const spin = useRef<Group>(null);
-  const start = useRef(0);
+  const age = useRef(0);
   const input = useInput();
   const phone = useMemo(() => window.matchMedia("(max-width: 767px)").matches, []);
 
@@ -210,19 +215,20 @@ function Scene({ tier, still }: Props) {
     return g;
   }, []);
 
-  useFrame(({ clock }, dt) => {
+  useFrame((_, dt) => {
     const r = root.current;
     const t = tilt.current;
     const s = spin.current;
     if (!r || !t || !s) return;
-    // Intro alkaa vasta, kun latausruutu on poistunut: se näkyy kokonaan eikä osu latauksen raskaimpaan hetkeen
-    if (!start.current || preloaderState.covering) start.current = clock.elapsedTime;
+    const d = Math.min(dt, 0.05);
+    // Intro alkaa vasta, kun latausruutu on kokonaan poistunut. Aika lasketaan itse ruutujen kestoista,
+    // joten se ei ala alusta, kun hero poistuu näkyvistä ja palaa (3D-näkymän kello nollautuu silloin)
+    age.current = preloaderBusy() ? 0 : age.current + d;
     if (still) {
       r.scale.setScalar(1);
       return;
     }
-    const d = Math.min(dt, 0.05);
-    const life = clock.elapsedTime - start.current;
+    const life = age.current;
     const intro = life / 2.2;
     const { x, y, scroll } = input.current;
 
@@ -247,7 +253,7 @@ function Scene({ tier, still }: Props) {
             <Edges threshold={20} color="#ffffff" transparent opacity={0.6} />
           </mesh>
         </group>
-        <Glint start={start} still={still} />
+        <Glint age={age} still={still} />
       </group>
       <Orbit radius={1.85} tilt={[1.25, 0.2, 0.35]} speed={0.55} phase={0} />
       <Orbit radius={2.1} tilt={[1.4, -0.35, -0.5]} speed={-0.38} phase={2.4} />

@@ -71,6 +71,7 @@ export default function Preloader() {
       if (shown >= 1 && !finished) {
         finished = true;
         preloaderState.covering = false;
+        preloaderState.clearAt = performance.now() + 750;
         setPhase("exit");
         setTimeout(() => {
           setPhase("gone");

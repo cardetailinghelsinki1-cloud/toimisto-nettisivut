@@ -53,7 +53,7 @@ function Scene({ state, tier, STOPS }: { state: React.RefObject<JourneyState>; t
   const camera = useThree((s) => s.camera);
   const tilt = useRef<Group>(null);
   const spin = useRef<Group>(null);
-  const start = useRef(0);
+  const age = useRef(0);
   const look = useMemo(() => new Vector3(), []);
   const tmp = useMemo(() => new Vector3(), []);
 
@@ -82,10 +82,10 @@ function Scene({ state, tier, STOPS }: { state: React.RefObject<JourneyState>; t
     return g;
   }, []);
 
-  useFrame(({ clock }, dt) => {
+  useFrame((_, dt) => {
     const s = state.current;
     if (!s) return;
-    if (!start.current) start.current = clock.elapsedTime;
+    age.current += Math.min(dt, 0.05);
     const d = Math.min(dt, 0.05);
     const kk = MathUtils.clamp(s.k, 0, STOPS.length - 1);
     const i0 = Math.min(Math.floor(kk), STOPS.length - 2), f = kk - i0;
@@ -127,7 +127,7 @@ function Scene({ state, tier, STOPS }: { state: React.RefObject<JourneyState>; t
           </mesh>
         </group>
         <Billboard position={[0, 1.12 * 1.22, 0]}>
-          <Glint start={start} still={false} position={[0, 0, 0.05]} />
+          <Glint age={age} still={false} position={[0, 0, 0.05]} />
         </Billboard>
       </group>
       <Orbit radius={1.85} tilt={[1.25, 0.2, 0.35]} speed={0.55} phase={0} ring={false} />
