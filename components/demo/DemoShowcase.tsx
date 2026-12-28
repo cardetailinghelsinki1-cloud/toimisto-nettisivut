@@ -74,7 +74,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       </div>
 
       {/* Vieritysalue: jokaiselle näkymälle oma matka */}
-      <div ref={track} className="relative mt-10 md:mt-16" style={{ height: `calc(${N} * 75svh + 100svh)` }}>
+      <div ref={track} data-quiet-bg className="relative mt-10 md:mt-16" style={{ height: `calc(${N} * 75svh + 100svh)` }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <div className="container-x grid h-full grid-rows-[minmax(0,1fr)_auto] items-center gap-3 pt-[4.3rem] pb-[6rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-1 md:gap-10 md:pt-[4.5rem] md:pb-4">
             {/* Ominaisuuslista (tietokone) */}

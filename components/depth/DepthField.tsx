@@ -312,6 +312,7 @@ export default function DepthField({
     let shownOpacity = 0;
     let raf = 0;
     let running = false;
+    let quiet = false;
     let t0 = performance.now();
     // Latausruutu odottaa, että avaruustausta on piirtänyt ensimmäiset ruutunsa (kulkijat, sumut ja tähdet valmiina)
     const gateDone = loadGate.expect();
@@ -328,8 +329,16 @@ export default function DepthField({
 
       // Vieritys = liike syvyydessä; pieni vakioajelehdinta pitää avaruuden elävänä
       camZ += d * 0.6 + (reduced ? 0 : 14 * dt) + depthCam.boost * 900 * dt;
-      shownOpacity += (fade.v - shownOpacity) * 0.08;
+      shownOpacity += ((quiet ? 0 : fade.v) - shownOpacity) * (quiet ? 0.15 : 0.08);
       cv.style.opacity = shownOpacity.toFixed(3);
+      // Hiljainen kohta (esim. esimerkkisivuston puhelin): tausta häipyy ja piirtäminen pysähtyy kokonaan
+      if (quiet && shownOpacity < 0.01 && warmFrames >= 30) {
+        ctx.clearRect(0, 0, w, h);
+        cv.style.opacity = "0";
+        shownOpacity = 0;
+        running = false;
+        return;
+      }
 
       ctx.clearRect(0, 0, w, h);
       // Ensimmäiset ruudut piirretään aina, jotta kaikki on valmiina jo latausruudun aikana
@@ -394,7 +403,7 @@ export default function DepthField({
     };
 
     const start = () => {
-      if (running) return;
+      if (running || (quiet && warmFrames >= 30)) return;
       running = true;
       t0 = performance.now();
       lastScroll = window.scrollY;
@@ -405,9 +414,24 @@ export default function DepthField({
       cancelAnimationFrame(raf);
     };
 
+    // Puhelimella ja tabletilla tausta hiljenee [data-quiet-bg]-kohdissa, jotta näytönohjain keskittyy sisältöön
+    let inView = false;
+    const quietEls = window.matchMedia("(max-width: 1023px)").matches ? Array.from(el.querySelectorAll<HTMLElement>("[data-quiet-bg]")) : [];
+    const quietOn = new Set<Element>();
+    const qio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? quietOn.add(e.target) : quietOn.delete(e.target)));
+        quiet = quietOn.size > 0;
+        if (!quiet && inView && !document.hidden) start();
+      },
+      { rootMargin: "-10% 0px" },
+    );
+    quietEls.forEach((q) => qio.observe(q));
+
     // Piirretään vain, kun osio on näkyvissä ja välilehti aktiivinen
     const io = new IntersectionObserver(
       ([e]) => {
+        inView = e.isIntersecting;
         if (e.isIntersecting && !document.hidden) start();
         else {
           stop();
@@ -426,6 +450,7 @@ export default function DepthField({
       gateDone();
       clearTimeout(gateSafety);
       io.disconnect();
+      qio.disconnect();
       st.kill();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVis);

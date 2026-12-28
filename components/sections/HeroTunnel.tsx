@@ -276,23 +276,23 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         {/* Puhelimella keskitetty ja pelkistetty: otsikko keskellä, yksi painike, luvut yhdellä rivillä alhaalla */}
         <div
           data-intro
-          className={`container-x isolate absolute inset-x-0 z-10 md:bottom-[9vh] ${
-            mobile ? "max-md:inset-y-0 max-md:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:pb-14 max-md:text-center [@media(max-height:700px)]:max-md:pb-24" : "bottom-[12vh]"
+          className={`container-x isolate absolute inset-x-0 z-10 ${
+            mobile ? "inset-y-0 flex flex-col items-center justify-center pb-14 text-center md:pt-[var(--nav-h)] md:pb-[12vh] [@media(max-height:700px)]:max-md:pb-24" : "bottom-[12vh] md:bottom-[9vh]"
           }`}
         >
           <div
             aria-hidden
-            className={`pointer-events-none absolute -z-10 md:-inset-x-10 md:-bottom-16 md:-top-24 md:-left-24 md:right-[18%] md:bg-[radial-gradient(ellipse_at_38%_50%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.66)_52%,transparent_78%)] ${
+            className={`pointer-events-none absolute -z-10 ${
               mobile
-                ? "max-md:inset-0 max-md:bg-[radial-gradient(ellipse_90%_55%_at_50%_47%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.62)_55%,rgba(5,5,6,0.35)_100%)]"
-                : "-inset-x-10 -bottom-16 -top-24 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.86)_0%,rgba(5,5,6,0.6)_50%,transparent_76%)]"
+                ? "inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_47%,rgba(5,5,6,0.9)_0%,rgba(5,5,6,0.62)_55%,rgba(5,5,6,0.35)_100%)] md:bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(5,5,6,0.88)_0%,rgba(5,5,6,0.6)_55%,transparent_100%)]"
+                : "-inset-x-10 -bottom-16 -top-24 bg-[radial-gradient(ellipse_at_40%_50%,rgba(5,5,6,0.86)_0%,rgba(5,5,6,0.6)_50%,transparent_76%)] md:-left-24 md:right-[18%]"
             }`}
           />
           <Eyebrow text={eyebrow} />
-          <h1 className={`display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)] ${mobile ? "max-md:mt-4 max-md:max-w-none max-md:text-[clamp(2.9rem,14.5vw,3.8rem)] max-md:leading-[0.94]" : ""}`}>
+          <h1 className={`display mt-5 max-w-[13ch] text-[clamp(3.2rem,10.5vw,10rem)] ${mobile ? "max-md:mt-4 max-md:max-w-none max-md:text-[clamp(2.9rem,14.5vw,3.8rem)] max-md:leading-[0.94] md:mx-auto md:max-w-[16ch] md:text-[clamp(3.6rem,8.2vw,8.6rem)]" : ""}`}>
             {title}
           </h1>
-          <p className={`mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg ${mobile ? "max-md:mt-5 max-md:text-[1rem]" : ""}`}>{intro}</p>
+          <p className={`mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted md:text-lg ${mobile ? "max-md:mt-5 max-md:text-[1rem] md:mx-auto md:max-w-2xl" : ""}`}>{intro}</p>
           {/* Puhelimella Aloita projekti on heron keskellä (yläpalkissa sitä ei etusivulla näytetä) */}
           {mobile && (
             <MagneticButton href="/yhteystiedot" variant="solid" className="mt-8 !px-8 md:hidden">
@@ -300,7 +300,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
             </MagneticButton>
           )}
           {stats && (
-            <div className={mobile ? "max-md:hidden" : ""}>
+            <div className={mobile ? "hidden" : ""}>
               <HeroStats stats={stats} />
             </div>
           )}
@@ -308,10 +308,10 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         {mobile && (
           <div
             data-scrollhint
-            className="absolute inset-x-0 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] [@media(max-height:700px)]:bottom-[calc(5.2rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 md:hidden"
+            className="absolute inset-x-0 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] [@media(max-height:700px)]:bottom-[calc(5.2rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 md:bottom-[6vh] md:gap-4"
           >
-            <p className="label whitespace-nowrap !text-[0.6rem] !tracking-[0.2em] max-[430px]:!tracking-[0.12em] max-[380px]:!text-[0.56rem] max-[380px]:!tracking-[0.08em]">{mobile.line}</p>
-            <span aria-hidden className="relative h-8 w-px [@media(max-height:700px)]:hidden overflow-hidden bg-line">
+            <p className="label whitespace-nowrap !text-[0.6rem] !tracking-[0.2em] max-[430px]:!tracking-[0.12em] max-[380px]:!text-[0.56rem] max-[380px]:!tracking-[0.08em] md:!text-[0.8rem] md:!tracking-[0.28em]">{mobile.line}</p>
+            <span aria-hidden className="relative h-8 w-px [@media(max-height:700px)]:hidden overflow-hidden bg-line md:h-10">
               <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-fg" />
             </span>
           </div>
@@ -345,7 +345,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         ))}
 
         {/* Skrollausvihje ja edistymispalkki */}
-        <div data-scrollhint className="absolute bottom-[9vh] right-[var(--gutter)] z-10 hidden items-end gap-3 md:flex">
+        <div data-scrollhint className={`absolute bottom-[9vh] right-[var(--gutter)] z-10 hidden items-end gap-3 ${mobile ? "" : "md:flex"}`}>
           <span className="label">Skrollaa ja sukella sisään</span>
           <span aria-hidden className="relative h-10 w-px overflow-hidden bg-line">
             <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-fg" />
