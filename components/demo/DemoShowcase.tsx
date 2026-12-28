@@ -89,7 +89,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
               {demoFeatures.map((x, i) => {
                 const on = i === active;
                 return (
-                  <li key={x.screen} className="border-t border-line last:border-b">
+                  <li key={x.screen} className="demo-step border-t border-line last:border-b">
                     <button
                       type="button"
                       onClick={() => go(i)}

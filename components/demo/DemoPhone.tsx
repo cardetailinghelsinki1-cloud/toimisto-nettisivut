@@ -132,10 +132,55 @@ function Hero({ on, lang = "fi" }: { on: boolean; lang?: "fi" | "en" }) {
   );
 }
 
-function ScreenEtusivu({ on }: { on: boolean }) {
-  const step = useSteps(on, [900]);
+/** Avautumisanimaatio näytetään kerran sivun katselun aikana */
+let introDone = false;
+
+function Intro({ on }: { on: boolean }) {
+  // 0 = logo piirtyy, 1 = verho nousee, 2 = poissa
+  const [phase, setPhase] = useState(introDone ? 2 : 0);
+  useEffect(() => {
+    if (!on || phase === 2) return;
+    const a = window.setTimeout(() => setPhase(1), 1900);
+    const b = window.setTimeout(() => {
+      setPhase(2);
+      introDone = true;
+    }, 2800);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
+  }, [on, phase]);
+  if (phase === 2) return null;
+  const letters = "Iltakaste".split("");
   return (
-    <div className="absolute inset-0" style={{ background: C.bg }}>
+    <div
+      className="absolute inset-0 z-40 flex flex-col items-center justify-center rounded-b-[8cqw] transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
+      style={{ background: C.bg, transform: phase === 1 ? "translateY(-100%)" : "none" }}
+    >
+      <p className="font-serif text-[15cqw] leading-none" style={{ color: C.ink }}>
+        {letters.map((l, i) => (
+          <span
+            key={i}
+            className="inline-block transition-[opacity,transform,filter] duration-700 ease-out"
+            style={{ opacity: on ? 1 : 0, transform: on ? "none" : "translateY(3cqw)", filter: on ? "none" : "blur(4px)", transitionDelay: `${150 + i * 70}ms` }}
+          >
+            {l}
+          </span>
+        ))}
+      </p>
+      <span className="mt-[4cqw] block h-px w-[22cqw] origin-center transition-transform duration-[900ms] ease-out" style={{ background: C.accent, transform: on ? "scaleX(1)" : "scaleX(0)", transitionDelay: "800ms" }} />
+      <p className="mt-[4cqw] font-mono text-[2.6cqw] uppercase tracking-[0.3em] transition-opacity duration-700" style={{ color: C.muted, opacity: on ? 1 : 0, transitionDelay: "1100ms" }}>
+        Hoitola · Kallio
+      </p>
+    </div>
+  );
+}
+
+function ScreenEtusivu({ on }: { on: boolean }) {
+  const step = useSteps(on, [introDone ? 900 : 3500]);
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ background: C.bg }}>
+      <Intro on={on} />
       <StatusBar />
       <SiteHeader />
       <Hero on={on} />
@@ -153,11 +198,11 @@ function ScreenEtusivu({ on }: { on: boolean }) {
 
 function Screen3d({ on }: { on: boolean }) {
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_38%,#f6efe6_0%,#e6d8c7_60%,#d6c4b0_100%)]">
-      {/* Pöytätaso */}
-      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-b from-[#dccbb7] to-[#cdb8a1]" />
-      <div className="absolute inset-x-0 bottom-[48%] h-[6cqw] bg-gradient-to-b from-transparent to-[#cdb9a3]/60" />
-      <div className="absolute inset-x-0 top-[16%] bottom-[22%]">
+    <div className="absolute inset-0 bg-[#d9cbbb]">
+      {/* Tausta: seinä ja travertiinikivi */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/demo/pullo-tausta.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-x-0 top-[17%] bottom-[25%]">
         <SerumBottle spin={on} />
       </div>
       <StatusBar />
