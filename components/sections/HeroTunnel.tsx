@@ -412,7 +412,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
             data-scrollhint
             className="absolute inset-x-0 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] [@media(max-height:700px)]:bottom-[calc(5.2rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 md:hidden"
           >
-            <p className="label whitespace-nowrap !text-[0.6rem] !tracking-[0.2em] max-[380px]:!text-[0.56rem] max-[380px]:!tracking-[0.1em]">{mobile.line}</p>
+            <p className="label whitespace-nowrap !text-[0.6rem] !tracking-[0.2em] max-[430px]:!tracking-[0.12em] max-[380px]:!text-[0.56rem] max-[380px]:!tracking-[0.08em]">{mobile.line}</p>
             <span aria-hidden className="relative h-8 w-px [@media(max-height:700px)]:hidden overflow-hidden bg-line">
               <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-fg" />
             </span>

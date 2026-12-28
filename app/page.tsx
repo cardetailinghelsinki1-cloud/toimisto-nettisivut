@@ -69,7 +69,7 @@ export default function Home() {
         intro="Suunnittelemme, rakennamme ja hoidamme verkkosivusi puolestasi – yksi kumppani, yksi kiinteä hinta. Sinä pyörität yritystä, me teemme sivuistasi toimivan kasvukanavan."
         phrases={phrases}
         stats={heroStats}
-        mobile={{ line: "0 € aloitus · valmis 1–3 vk · vastaus 24 h" }}
+        mobile={{ line: "0 € aloitus · valmis 1–3 vk · 100 % tehty Suomessa" }}
         images={{ high: projects.map((p) => p.texture), low: projects.map((p) => p.imageSm) }}
       />
       {/* Tunnelin jälkeen sisältö leijuu avaruudessa: vieritys liikuttaa kameraa syvemmälle */}
