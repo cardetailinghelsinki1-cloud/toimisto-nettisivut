@@ -118,7 +118,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
                 <DemoPhone features={demoFeatures} active={active} live={live} />
               </div>
               <p className="mt-3 hidden max-w-[22rem] text-center text-[0.75rem] leading-snug text-dim md:block">
-                {demoBrand.name} on keksitty esimerkkiyritys. Kuvat on luotu tekoälyllä.
+                {demoBrand.name} on keksitty esimerkkiyritys. Kyseessä ei ole oikea yhtiö.
               </p>
             </div>
 
@@ -140,7 +140,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       </div>
 
       <p className="container-x -mt-[4rem] text-center text-[0.75rem] text-dim md:hidden">
-        {demoBrand.name} on keksitty esimerkkiyritys. Kuvat on luotu tekoälyllä.
+        {demoBrand.name} on keksitty esimerkkiyritys. Kyseessä ei ole oikea yhtiö.
       </p>
 
       {/* Lopetus */}

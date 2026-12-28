@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { demoBrand, type DemoFeature } from "./demoContent";
 
 /*
@@ -8,6 +9,8 @@ import { demoBrand, type DemoFeature } from "./demoContent";
  * ja sen näytöllä kuvitteellisen Hoitola Iltakasteen sivut. Mitat näytön sisällä
  * ovat cqw-yksiköissä (100cqw = näytön leveys), joten näkymä skaalautuu puhelimen koon mukana.
  */
+
+const SerumBottle = dynamic(() => import("./SerumBottle"), { ssr: false });
 
 const C = {
   bg: "#f4ede4",
@@ -149,31 +152,17 @@ function ScreenEtusivu({ on }: { on: boolean }) {
 }
 
 function Screen3d({ on }: { on: boolean }) {
-  const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    if (on) {
-      v.currentTime = 0;
-      v.play().catch(() => {});
-    } else v.pause();
-  }, [on]);
   return (
-    <div className="absolute inset-0 bg-[#d9cbbb]">
-      <video
-        ref={video}
-        src="/demo/seerumi.mp4"
-        poster="/demo/seerumi.webp"
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <div className="absolute inset-x-0 top-0 h-[40cqw] bg-gradient-to-b from-[#f4ede4]/80 to-transparent" />
+    <div className="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_38%,#f6efe6_0%,#e6d8c7_60%,#d6c4b0_100%)]">
+      {/* Pöytätaso */}
+      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-b from-[#dccbb7] to-[#cdb8a1]" />
+      <div className="absolute inset-x-0 bottom-[48%] h-[6cqw] bg-gradient-to-b from-transparent to-[#cdb9a3]/60" />
+      <div className="absolute inset-x-0 top-[16%] bottom-[22%]">
+        <SerumBottle spin={on} />
+      </div>
       <StatusBar />
       <SiteHeader />
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2d241e]/85 via-[#2d241e]/40 to-transparent px-[6cqw] pt-[24cqw] pb-[8cqw] text-white">
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2d241e]/85 via-[#2d241e]/45 to-transparent px-[6cqw] pt-[22cqw] pb-[8cqw] text-white">
         <p className="font-mono text-[2.4cqw] uppercase tracking-[0.16em] text-white/70">Omat tuotteemme</p>
         <h3 className="mt-[2cqw] font-serif text-[9cqw] leading-none">Iltakaste-seerumi</h3>
         <p className="mt-[2.4cqw] text-[3.4cqw] text-white/75">Kosteuttava kasvoseerumi · 30 ml</p>
