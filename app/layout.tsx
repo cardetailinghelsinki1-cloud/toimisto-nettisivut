@@ -9,8 +9,6 @@ import Grain from "@/components/ui/Grain";
 import Navbar from "@/components/layout/Navbar";
 import TabBar from "@/components/layout/TabBar";
 import Preloader from "@/components/layout/Preloader";
-import Diag from "@/components/diag/Diag";
-import { diagInitScript } from "@/lib/diag";
 import ContactFooter from "@/components/sections/ContactFooter";
 import JsonLd from "@/components/ui/JsonLd";
 import { services } from "@/lib/site";
@@ -78,10 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")document.documentElement.dataset.ohitaLataus="1"}catch(e){}`,
           }}
         />
-        {/* VÄLIAIKAINEN mittaustila (?diag=1) */}
-        <script dangerouslySetInnerHTML={{ __html: diagInitScript }} />
         <SmoothScroll>
-          <Diag />
           <Preloader />
           <Navbar />
           <main id="sisalto">{children}</main>

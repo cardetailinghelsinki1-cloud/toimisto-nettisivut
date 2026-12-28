@@ -1,6 +1,5 @@
 "use client";
 
-import { diagOff } from "@/lib/diag";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
@@ -36,7 +35,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion() || diagOff("lenis")) return;
+    if (prefersReducedMotion()) return;
     const instance = new Lenis({
       duration: motion.lenis.duration,
       wheelMultiplier: motion.lenis.wheelMultiplier,

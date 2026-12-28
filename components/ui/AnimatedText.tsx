@@ -1,6 +1,5 @@
 "use client";
 
-import { diagOff } from "@/lib/diag";
 import { useRef, type ElementType, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -55,10 +54,6 @@ export default function AnimatedText({
     (_ctx, contextSafe) => {
       const el = ref.current;
       if (!el || trigger === "manual" || !contextSafe) return;
-      if (diagOff("text")) {
-        gsap.set(el, { visibility: "visible" });
-        return;
-      }
       const run = contextSafe(() => {
         // Vähennetty liike: pelkkä häivytys
         if (prefersReducedMotion()) {
