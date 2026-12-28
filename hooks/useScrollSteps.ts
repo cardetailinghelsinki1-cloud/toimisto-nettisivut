@@ -12,6 +12,8 @@ type Options = {
    * ja osioon saavuttaessa pysähdytään ensimmäiseen kohtaan.
    */
   guardFree?: boolean;
+  /** Näytettävä kohta siirtymän ja heittoliu'un ajan (null = vierityksen mukaan) */
+  onHold?: (i: number | null) => void;
 };
 
 /**
@@ -19,7 +21,11 @@ type Options = {
  * pysähdyskohtaan riippumatta siitä, kuinka suuri liike on. Käytössä etusivun tunnelissa
  * ja Tietopankin esimerkkisivustossa. Palauttaa funktion, jolla voi siirtyä tiettyyn kohtaan.
  */
-export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, enabled, guardFree = false }: Options) {
+export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, enabled, guardFree = false, onHold }: Options) {
+  const holdCb = useRef(onHold);
+  useEffect(() => {
+    holdCb.current = onHold;
+  }, [onHold]);
   const lenis = useLenis();
   const goRef = useRef<(i: number) => void>(() => {});
   const key = stops.join(",");
@@ -30,22 +36,21 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
     if (!el) return;
     const fr = key.split(",").map(Number);
     const QUIET = 180; // ms ilman rullatapahtumia = uusi ele
-    const s = { animating: false, needQuiet: false, lastWheel: 0, touchAcc: 0, touchFired: false, cur: -1, enteredAt: 0 };
-    // Kosketusnäytöllä heittoliikkeen liuku katkaistaan siirtymän ajaksi (muuten liuku vie ohi pysähdyskohdan)
+    const s = { animating: false, needQuiet: false, lastWheel: 0, touchAcc: 0, touchFired: false, cur: -1, enteredAt: 0, settling: false };
+    // Kosketusnäytöllä heittoliukua ei voi pysäyttää kesken (iPhone jatkaa sitä joka tapauksessa). Siksi liu'un ajan
+    // näytetään pysähdyskohtaa, ja kun liuku on loppunut, vieritys palaa siihen pehmeästi.
     const touch = window.matchMedia("(pointer: coarse)").matches;
-    const root = document.documentElement;
-    let prevOverflow = "";
-    const lockMomentum = (on: boolean) => {
-      if (!touch) return;
-      if (on) {
-        if (root.dataset.stepLock) return;
-        root.dataset.stepLock = "1";
-        prevOverflow = root.style.overflow;
-        root.style.overflow = "hidden";
-      } else if (root.dataset.stepLock) {
-        delete root.dataset.stepLock;
-        root.style.overflow = prevOverflow;
-      }
+    let settleTimer = 0;
+    const hold = (i: number | null) => holdCb.current?.(i);
+    const settle = (i: number) => {
+      s.cur = i;
+      s.settling = true;
+      hold(i);
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        s.settling = false;
+        goTo(i);
+      }, 160);
     };
     const stopsPx = () => {
       const top = el.getBoundingClientRect().top + window.scrollY;
@@ -55,23 +60,27 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
     const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
     const goTo = (i: number) => {
+      window.clearTimeout(settleTimer);
+      s.settling = false;
       const px = stopsPx();
       const idx = Math.max(0, Math.min(px.length - 1, i));
       const target = px[idx];
       const dist = Math.abs(target - lenis.animatedScroll);
       s.cur = idx;
-      if (dist < 2) return;
+      if (dist < 2) {
+        hold(null);
+        return;
+      }
       s.animating = true;
-      lockMomentum(true);
+      hold(idx);
       lenis.scrollTo(target, {
         duration: Math.min(1.5, 0.7 + dist / 1800),
         easing: easeInOut,
         lock: true,
         force: true,
         onComplete: () => {
-          // Pieni viive: liu'un viimeiset tapahtumat ehtivät loppua ennen kuin vieritys vapautuu
-          window.setTimeout(() => lockMomentum(false), touch ? 120 : 0);
           s.animating = false;
+          hold(null);
           s.needQuiet = true;
         },
       });
@@ -149,6 +158,11 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
     // Vapaa liike osion sisällä (heittoliike, vierityspalkki) → yksi askel kerrallaan
     const onScroll = () => {
       if (!guardFree || s.animating) return;
+      // Liuku jatkuu: odotetaan, että se loppuu, ja palataan sitten pysähdyskohtaan
+      if (s.settling) {
+        settle(s.cur);
+        return;
+      }
       const px = stopsPx();
       const y = lenis.animatedScroll;
       if (y < px[0] - 4 || y > px[px.length - 1] + 4) {
@@ -159,13 +173,17 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
         // Saavuttiin osioon: pysähdytään lähimpään kohtaan liikkeen suunnassa, vaikka liike olisi kuinka suuri
         const dir = Math.sign(lenis.velocity || 1);
         s.enteredAt = performance.now();
-        goTo(dir > 0 ? 0 : px.length - 1);
+        if (touch) settle(dir > 0 ? 0 : px.length - 1);
+        else goTo(dir > 0 ? 0 : px.length - 1);
         return;
       }
       const off = y - px[s.cur];
       // Heti saapumisen jälkeen jatkuva liuku palautetaan samaan kohtaan (ei hypätä eteenpäin)
       if (performance.now() - s.enteredAt < 1200) {
-        if (Math.abs(off) > 2) goTo(s.cur);
+        if (Math.abs(off) > 2) {
+          if (touch) settle(s.cur);
+          else goTo(s.cur);
+        }
         return;
       }
       const gapPx = (px[px.length - 1] - px[0]) / Math.max(1, px.length - 1);
@@ -188,7 +206,8 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      lockMomentum(false);
+      window.clearTimeout(settleTimer);
+      hold(null);
       scrollGates.delete(gate);
       lenis.off("scroll", onScroll);
       window.removeEventListener("keydown", onKey);

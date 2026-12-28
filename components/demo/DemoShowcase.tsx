@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -29,6 +29,13 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
   const phone = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [live, setLive] = useState(false);
+  // Siirtymän ja puhelimen heittoliu'un ajan näytetään pysähdyskohtaa (ei välissä vilahtavia näkymiä)
+  const held = useRef<number | null>(null);
+  const progress = useRef(0);
+  const onHold = useCallback((i: number | null) => {
+    held.current = i;
+    setActive(i ?? Math.round(progress.current * (N - 1)));
+  }, []);
 
   useEffect(() => {
     const el = track.current;
@@ -39,7 +46,8 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       start: "top top",
       end: "bottom bottom",
       onUpdate: (self) => {
-        const i = Math.round(self.progress * (N - 1));
+        progress.current = self.progress;
+        const i = held.current ?? Math.round(self.progress * (N - 1));
         setActive((a) => (a === i ? a : i));
         // Kallistus vain koneella: puhelimella jokaisen vieritysruudun uudelleenpiirto nykisi
         if (phone.current && desktop) {
@@ -59,7 +67,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
   }, []);
 
   // Yksi skrollaus tai pyyhkäisy = yksi näkymä, kuten etusivun tunnelissa
-  const go = useScrollSteps(track, { stops: STOPS, enabled: true, guardFree: true });
+  const go = useScrollSteps(track, { stops: STOPS, enabled: true, guardFree: true, onHold });
 
   const f = demoFeatures[active];
 
