@@ -31,6 +31,12 @@ export default function Preloader() {
     const el = root.current;
     if (!el) return;
     const reduced = false;
+    // Päivitys (refresh): ei latausanimaatiota, sivu näytetään heti
+    if (document.documentElement.dataset.ohitaLataus) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- luetaan vain selaimessa
+      setPhase("gone");
+      return;
+    }
     preloaderState.covering = true;
     document.documentElement.style.overflow = "hidden";
     // Todellinen eteneminen: fontit 30 %, sivun kuvat ja skriptit (load) 60 %, loput aika
