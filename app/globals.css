@@ -563,3 +563,33 @@ html:not([data-navigated]) .page-enter {
 .ch-css::before {
   content: attr(data-ch);
 }
+
+/* Esimerkkisivusto (Tietopankki): napautus, Varaa aika -painikkeen pulssi ja selityskortin vaihto */
+.demo-tap {
+  width: 9cqw;
+  height: 9cqw;
+  margin: -4.5cqw 0 0 -4.5cqw;
+  border-radius: 9999px;
+  background: rgb(45 36 30 / 0.22);
+  border: 1.5px solid rgb(45 36 30 / 0.35);
+  animation: demo-tap 0.7s ease-out forwards;
+}
+@keyframes demo-tap {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.demo-ping {
+  box-shadow: 0 0 0 0 rgb(181 105 76 / 0.55);
+  animation: demo-ping 1.8s ease-out 0.4s infinite;
+}
+@keyframes demo-ping {
+  0% { box-shadow: 0 0 0 0 rgb(181 105 76 / 0.55); }
+  100% { box-shadow: 0 0 0 4cqw rgb(181 105 76 / 0); }
+}
+.demo-card-in {
+  animation: demo-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes demo-card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}

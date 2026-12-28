@@ -11,6 +11,7 @@ import Dictionary from "@/components/article/Dictionary";
 import ProjectsGrid from "@/components/sections/ProjectsGrid";
 import IncludedAll from "@/components/sections/IncludedAll";
 import JsonLd from "@/components/ui/JsonLd";
+import DemoShowcase from "@/components/demo/DemoShowcase";
 
 export const metadata = pageMetadata({
   title: "Tietopankki",
@@ -33,11 +34,12 @@ export default function Page() {
         intro="Oppaita ja vastauksia palveluyrittäjälle: mitä verkkosivut maksavat, miten asiakas löytää sinut ja mikä saa kävijän ottamaan yhteyttä. Selkokielellä, ilman teknisiä termejä."
       />
       <DepthField extras density={2.4}>
+      <DemoShowcase index="02" />
       <CrystalJourney dim={0.6}>
-      <ArticleList articles={articles} index="02" />
-      <Dictionary index="03" />
+      <ArticleList articles={articles} index="03" />
+      <Dictionary index="04" />
       <div id="tyonaytteet" className="scroll-mt-20 border-t border-line">
-        <ProjectsGrid projects={projects} index="04" hideOnDesktop={["rakennus-vahva"]} />
+        <ProjectsGrid projects={projects} index="05" hideOnDesktop={["rakennus-vahva"]} />
       </div>
       <IncludedAll />
       </CrystalJourney>
