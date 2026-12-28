@@ -113,6 +113,7 @@ export default function DepthField({
 
     // Näkyvyys: kenttä himmenee esiin osion alussa ja häipyy lopussa
     const fade = { v: 0 };
+    let wake = () => {};
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top 85%",
@@ -123,6 +124,8 @@ export default function DepthField({
         const inV = Math.min(1, (p * len) / (window.innerHeight * 0.6));
         const outV = Math.min(1, ((1 - p) * len) / (window.innerHeight * 0.6));
         fade.v = Math.max(0, Math.min(inV, outV));
+        // Tausta tulee näkyviin: piirtäminen käyntiin (lepää, kun se ei näy)
+        if (fade.v > 0) wake();
       },
       onLeave: () => (fade.v = 0),
       onLeaveBack: () => (fade.v = 0),
@@ -320,7 +323,16 @@ export default function DepthField({
     // Latausruutu odottaa, että avaruustausta on piirtänyt ensimmäiset ruutunsa (kulkijat, sumut ja tähdet valmiina)
     const gateDone = loadGate.expect();
     const gateSafety = window.setTimeout(gateDone, 5000);
-    let warmFrames = 0;
+    // Puhelimella ei esivalmistella näkymättömiä ruutuja: piirto alkaa vasta, kun tausta tulee esiin
+    let warmFrames = small ? 30 : 0;
+    if (small) gateDone();
+    // Kun tausta ei näy, kerros piilotetaan kokonaan, jottei selain kokoa sitä joka ruudussa (heron 3D sujuvammaksi)
+    let hidden = false;
+    const setHidden = (v: boolean) => {
+      if (v === hidden) return;
+      hidden = v;
+      cv.style.visibility = v ? "hidden" : "visible";
+    };
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - t0) / 1000);
@@ -337,6 +349,16 @@ export default function DepthField({
       camZ += d * 0.6 + (reduced ? 0 : 14 * dt) + depthCam.boost * 900 * dt;
       shownOpacity += ((quiet ? fade.v * 0.45 : fade.v) - shownOpacity) * ease(0.08);
       quietK += ((quiet ? 0 : 1) - quietK) * ease(0.12);
+      // Lepotila: tausta ei näy eikä ole tulossa näkyviin
+      if (warmFrames >= 30 && fade.v === 0 && shownOpacity < 0.004) {
+        shownOpacity = 0;
+        cv.style.opacity = "0";
+        ctx.clearRect(0, 0, w, h);
+        setHidden(true);
+        running = false;
+        return;
+      }
+      setHidden(false);
       cv.style.opacity = shownOpacity.toFixed(3);
       // Hiljainen kohta: kun kulkijat ovat häipyneet, viimeinen ruutu jää paikalleen eikä uusia piirretä
       const freeze = quiet && quietK < 0.02 && Math.abs(shownOpacity - fade.v * 0.45) < 0.01 && warmFrames >= 30;
@@ -425,6 +447,9 @@ export default function DepthField({
 
     // Hiljaiset osiot ([data-quiet-bg]): kulkijat häipyvät, tähdet himmenevät ja jäävät paikalleen, piirtäminen pysähtyy
     let inView = false;
+    wake = () => {
+      if (inView && !document.hidden) start();
+    };
     const unQuiet = subscribeQuiet((q) => {
       quiet = q;
       if (!q && inView && !document.hidden) start();
