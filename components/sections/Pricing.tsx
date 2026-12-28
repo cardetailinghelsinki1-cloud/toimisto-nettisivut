@@ -139,7 +139,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                 data-box={depth === true ? undefined : true}
                 data-box-phone-off={depth === "mobile" ? true : undefined}
                 data-pkg
-                className={`card-lift flex flex-col rounded-[1.75rem] border p-8 md:p-10 lg:rounded-[1.5rem] lg:p-7 ${
+                className={`card-lift flex flex-col rounded-[1.5rem] border p-6 md:p-8 lg:p-7 ${
                   hl ? "border-fg/40 bg-ink-3 shadow-[0_0_80px_-30px_rgba(255,255,255,0.35)]" : "border-line bg-ink-2"
                 }`}
               >
@@ -148,11 +148,11 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                     Suosituin
                   </span>
                 )}
-                <h3 id={`${id}-${pkg.name}`} className="display text-5xl lg:text-4xl">
+                <h3 id={`${id}-${pkg.name}`} className="display text-4xl">
                   {pkg.name}
                 </h3>
-                <p className="mt-3 min-h-[3em] text-muted lg:mt-2 lg:text-sm">{pkg.summary}</p>
-                <div className="mt-8 overflow-hidden border-y border-line py-6 lg:mt-5 lg:py-4" aria-live="polite">
+                <p className="mt-2 text-sm text-muted lg:min-h-[3em]">{pkg.summary}</p>
+                <div className="mt-5 overflow-hidden border-y border-line py-4" aria-live="polite">
                   <p className="flex items-baseline gap-2">
                     {/* Rullaavat numerot kuten Numeroina-osiossa; pyörähtää aina maksutavan vaihtuessa */}
                     <AnimatedText
@@ -162,7 +162,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                       value={mode === "monthly" ? pkg.monthly : pkg.yearly}
                       display={eur(mode === "monthly" ? pkg.monthly : pkg.yearly)}
                       suffix=" €"
-                      className="font-serif text-6xl lg:text-5xl"
+                      className="font-serif text-5xl"
                     />
                     <span className="text-sm text-muted">{mode === "monthly" ? "/ kk" : "/ vuosi"}</span>
                   </p>
@@ -185,7 +185,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                     )
                   )}
                 </div>
-                <ul className="mt-8 grid gap-3 lg:mt-5 lg:gap-2 lg:text-[0.9rem] lg:leading-snug" aria-label={`${pkg.name} sisältää`}>
+                <ul className="mt-5 grid gap-2 text-[0.92rem] leading-snug lg:text-[0.9rem]" aria-label={`${pkg.name} sisältää`}>
                   {pkg.features.map((f) => (
                     <li key={f} className="flex gap-3">
                       <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-fg" aria-hidden>
@@ -195,7 +195,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto pt-10 lg:pt-6">
+                <div className="mt-auto pt-6">
                   <MagneticButton href={`/yhteystiedot?paketti=${pkg.name.toLowerCase()}`} variant={hl ? "solid" : "outline"} className="w-full">
                     Valitse {pkg.name} <span aria-hidden>→</span>
                   </MagneticButton>
