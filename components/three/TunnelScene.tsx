@@ -27,15 +27,6 @@ type Props = {
   still?: boolean;
   active?: boolean;
   onReady?: () => void;
-  /**
-   * "all": koko tunneli (oletus). "walls": seinät, partikkelit ja rengas ilman logoa (valmiiksi renderöityjä kuvia varten).
-   * "logo": pelkkä partikkelilogo läpinäkyvällä taustalla valmiiksi renderöityjen kuvien päällä.
-   */
-  layer?: "all" | "walls" | "logo";
-  /** Kamera seuraa edistymistä viiveettä (kuvien kaappaus ja kuvien päälle piirrettävä logo) */
-  snap?: boolean;
-  /** Kuvien kaappaus: ruudut piirretään vain käskystä (advance) */
-  capture?: boolean;
 };
 
 /** Tunnelin asetukset laitetason mukaan (mobiilissa kevyempi). */
@@ -359,7 +350,7 @@ function GlowRing({ z, state }: { z: number; state: Props["state"] }) {
 }
 
 /* ---------------- Kamera: sukellus tunneliin ---------------- */
-function CameraRig({ state, ringZ, still, snap }: { state: Props["state"]; ringZ: number; still?: boolean; snap?: boolean }) {
+function CameraRig({ state, ringZ, still }: { state: Props["state"]; ringZ: number; still?: boolean }) {
   const { camera, size } = useThree();
   const base = useRef({ x: 0, y: 0 });
   useFrame((_, dt) => {
@@ -372,14 +363,13 @@ function CameraRig({ state, ringZ, still, snap }: { state: Props["state"]; ringZ
     const travel = START_Z - (ringZ + stop);
     const arrive = Math.min(1, p / TUNNEL.arrive);
     const targetZ = START_Z - arrive * travel;
-    const k = still || snap ? 1 : 1 - Math.exp(-dt * 3.2);
+    const k = still ? 1 : 1 - Math.exp(-dt * 3.2);
     camera.position.z += (targetZ - camera.position.z) * k;
     // Parallaksi vaimenee logon kohdalla, jotta sitä on helppo osoittaa
     const calm = 1 - 0.7 * smooth(TUNNEL.form, TUNNEL.arrive, p);
-    // Valmiiksi renderöidyissä kuvissa parallaksi tehdään siirtämällä kuvaa, joten kamera pysyy keskellä
-    const tx = snap ? 0 : (s?.px ?? 0) * 0.6 * calm;
-    const ty = snap ? 0 : (s?.py ?? 0) * 0.4 * calm;
-    const kp = still || snap ? 1 : 1 - Math.exp(-dt * 2);
+    const tx = (s?.px ?? 0) * 0.6 * calm;
+    const ty = (s?.py ?? 0) * 0.4 * calm;
+    const kp = still ? 1 : 1 - Math.exp(-dt * 2);
     base.current.x += (tx - base.current.x) * kp;
     base.current.y += (ty - base.current.y) * kp;
     // Pystynäytöllä rengas lasketaan hieman alemmas, jotta lause mahtuu sen yläpuolelle
@@ -416,7 +406,7 @@ function Ready({ onReady }: { onReady?: () => void }) {
   return null;
 }
 
-export default function TunnelScene({ state, tier, images, still, active = true, onReady, layer = "all", snap, capture }: Props) {
+export default function TunnelScene({ state, tier, images, still, active = true, onReady }: Props) {
   const cfg = CONFIG[tier];
   const tunnelLength = cfg.rings * SPACING;
   // Rengas on heti viimeisen paneelirenkaan takana, joten seinät ympäröivät sitä lopussa
@@ -425,30 +415,20 @@ export default function TunnelScene({ state, tier, images, still, active = true,
   return (
     <Canvas
       dpr={cfg.dpr}
-      frameloop={capture ? "never" : still ? "demand" : active ? "always" : "never"}
+      frameloop={still ? "demand" : active ? "always" : "never"}
       camera={{ fov: 62, near: 0.1, far: 120, position: [0, 0, START_Z] }}
-      gl={{
-        antialias: capture || tier === "high",
-        powerPreference: "high-performance",
-        alpha: layer === "logo",
-        preserveDrawingBuffer: !!capture,
-      }}
-      onCreated={({ gl }) => (layer === "logo" ? gl.setClearColor("#000000", 0) : gl.setClearColor("#050506"))}
+      gl={{ antialias: tier === "high", powerPreference: "high-performance", alpha: false }}
+      onCreated={({ gl }) => gl.setClearColor("#050506")}
       aria-hidden
     >
-      {layer !== "logo" && (
-        <>
-          <Suspense fallback={null}>
-            <Panels tier={tier} images={images} state={state} still={still} />
-            <Ready onReady={onReady} />
-          </Suspense>
-          <Particles count={cfg.particles} length={tunnelLength + 20} state={state} />
-          <GlowRing z={ringZ} state={state} />
-        </>
-      )}
-      {layer === "logo" && <Ready onReady={onReady} />}
-      {!still && layer !== "walls" && <TunnelLogo tier={tier} z={ringZ} state={state} />}
-      <CameraRig state={state} ringZ={ringZ} still={still} snap={snap} />
+      <Suspense fallback={null}>
+        <Panels tier={tier} images={images} state={state} still={still} />
+        <Ready onReady={onReady} />
+      </Suspense>
+      <Particles count={cfg.particles} length={tunnelLength + 20} state={state} />
+      <GlowRing z={ringZ} state={state} />
+      {!still && <TunnelLogo tier={tier} z={ringZ} state={state} />}
+      <CameraRig state={state} ringZ={ringZ} still={still} />
     </Canvas>
   );
 }
