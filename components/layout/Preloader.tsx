@@ -29,7 +29,7 @@ export default function Preloader() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = false;
     document.documentElement.style.overflow = "hidden";
     // Todellinen eteneminen: fontit 30 %, sivun kuvat ja skriptit (load) 60 %, loput aika
     let target = 0.08;

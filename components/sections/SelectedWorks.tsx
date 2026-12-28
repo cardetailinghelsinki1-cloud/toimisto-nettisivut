@@ -59,7 +59,7 @@ export default function SelectedWorks({ projects, index = "03", title = "Valitut
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("all", () => {
         const t = track.current;
         const v = viewport.current;
         if (!t || !v || total < 2) return;

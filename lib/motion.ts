@@ -29,6 +29,6 @@ export const motion = {
 } as const;
 
 export function prefersReducedMotion() {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Animaatiot näytetään aina: koneen "vähennä liikettä" -asetus sammutti ne joillain koneilla kokonaan
+  return false;
 }

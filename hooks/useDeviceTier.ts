@@ -6,7 +6,8 @@ import type { Tier } from "@/components/three/TunnelScene";
 /** Päättelee, ajetaanko 3D kevyenä (mobiili / heikko laite) vai täytenä versiona. */
 export function useDeviceTier() {
   const [tier, setTier] = useState<Tier | null>(null);
-  const [reduced, setReduced] = useState(false);
+  // Animaatiot aina päällä koneen liikeasetuksesta riippumatta
+  const reduced = false;
   const [webgl, setWebgl] = useState(true);
   const [small, setSmall] = useState(false);
 
@@ -24,7 +25,6 @@ export function useDeviceTier() {
     /* eslint-disable react-hooks/set-state-in-effect -- luetaan vain selaimessa */
     setTier(isSmall || weak ? "low" : "high");
     setSmall(isSmall);
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setWebgl(ok);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);

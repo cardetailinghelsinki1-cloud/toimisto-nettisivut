@@ -152,16 +152,6 @@ html.lenis body {
 }
 
 /* Vähennetty liike: pysäytä jatkuvat CSS-animaatiot */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 /* ---------- Korttien nosto hiiren alla ---------- */
 /* Käyttää erillistä scale-ominaisuutta, joten se ei riitele GSAP:n transform-animaatioiden kanssa.
    !important tarvitaan, koska GSAP kirjoittaa animoimilleen elementeille inline-tyylin `scale: none`. */
@@ -230,18 +220,6 @@ html.lenis body {
     opacity: 0.45;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .stat-item,
-  .stat-item::before,
-  .stat-num {
-    transition: none;
-  }
-  .stat-item:hover .stat-num {
-    scale: none;
-    translate: none;
-  }
-}
-
 /* Meistä – arvot: yläviiva piirtyy, otsikko nousee, tekstit kirkastuvat, muut arvot himmenevät */
 .value-item {
   position: relative;
@@ -281,17 +259,6 @@ html.lenis body {
     opacity: 0.45;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .value-item,
-  .value-item::before,
-  .value-title {
-    transition: none;
-  }
-  .value-item:hover .value-title {
-    translate: none;
-  }
-}
-
 /* Työprosessi: vaiheen kuvauslaatikko suurenee, kun skrollaus on sen kohdalla; muut pienenevät ja himmenevät */
 .process-box {
   transform-origin: left center;
@@ -349,14 +316,6 @@ html.lenis body {
     opacity: 0.55;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .row-hover,
-  .process-box,
-  .faq-item {
-    transition-duration: 0.01s;
-  }
-}
-
 /* ---------- Sivunvaihto ---------- */
 .page-veil {
   pointer-events: none;
@@ -522,15 +481,6 @@ html:not([data-navigated]) .page-enter {
     background-color: rgb(255 255 255 / 0.15);
   }
 }
-@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
-  .press:active,
-  button:not(:disabled):active,
-  summary:active,
-  a[class*="rounded-full"]:active {
-    scale: 1;
-  }
-}
-
 /* Puhelimen alapalkki: valittu kuvake ponnahtaa */
 @keyframes tab-pop {
   0% { transform: scale(0.72); }
@@ -570,10 +520,6 @@ html:not([data-navigated]) .page-enter {
   transform: scale(0.86);
   transition: transform 0.15s;
 }
-@media (prefers-reduced-motion: reduce) {
-  .tab-pop { animation: none; }
-}
-
 /* Liu'utuspainikkeen teksti: valojuova kulkee oikealle vihjaten suuntaa */
 .slide-label {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.45) 40%, #fff 50%, rgba(255, 255, 255, 0.45) 60%, rgba(255, 255, 255, 0.45) 100%);
@@ -587,10 +533,6 @@ html:not([data-navigated]) .page-enter {
   from { background-position: 100% 0; }
   to { background-position: -150% 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .slide-label { animation: none; }
-}
-
 /* Latausanimaatio (Preloader) */
 .lataus-timantti {
   transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.8s ease;
@@ -610,10 +552,6 @@ html:not([data-navigated]) .page-enter {
 @keyframes lataus-varmistus {
   to { opacity: 0; visibility: hidden; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .lataus-timantti, .lataus-timantti .lataus-viivat path { transition: none; animation: none; stroke-dashoffset: 0; }
-}
-
 /* Rullaavan laskurin numerosarake: 20 riviä (0–9 kahdesti), vain CSS-sisältöä */
 .digit-reel::before {
   content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";

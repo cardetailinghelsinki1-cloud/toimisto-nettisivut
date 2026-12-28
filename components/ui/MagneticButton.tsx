@@ -46,7 +46,6 @@ export default function MagneticButton({
   useGSAP(() => {
     const el = wrap.current;
     if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
     const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
     const ixTo = gsap.quickTo(inner.current, "x", { duration: 0.6, ease: "power3.out" });
