@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { demoBrand, type DemoFeature } from "./demoContent";
 
 /*
@@ -10,7 +9,6 @@ import { demoBrand, type DemoFeature } from "./demoContent";
  * ovat cqw-yksiköissä (100cqw = näytön leveys), joten näkymä skaalautuu puhelimen koon mukana.
  */
 
-const SerumBottle = dynamic(() => import("./SerumBottle"), { ssr: false });
 
 const C = {
   bg: "#f4ede4",
@@ -197,14 +195,30 @@ function ScreenEtusivu({ on }: { on: boolean }) {
 }
 
 function Screen3d({ on }: { on: boolean }) {
+  const v = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = v.current;
+    if (!el) return;
+    if (on) {
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [on]);
   return (
     <div className="absolute inset-0 bg-[#d9cbbb]">
-      {/* Tausta: seinä ja travertiinikivi */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/demo/pullo-tausta.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-x-0 top-[17%] bottom-[25%]">
-        <SerumBottle spin={on} />
-      </div>
+      {/* Pyörivä tuotepullo: Higgsfieldillä tehty silmukkavideo */}
+      <video
+        ref={v}
+        src="/demo/pullo.mp4"
+        poster="/demo/pullo.webp"
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
+        className="absolute inset-0 h-full w-full origin-bottom scale-[1.06] object-cover -translate-y-[4%]"
+      />
       <StatusBar />
       <SiteHeader />
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2d241e]/85 via-[#2d241e]/45 to-transparent px-[6cqw] pt-[22cqw] pb-[8cqw] text-white">
