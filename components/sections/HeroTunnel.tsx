@@ -13,13 +13,13 @@ import { useScrollSteps } from "@/hooks/useScrollSteps";
 import { TUNNEL, smooth } from "@/lib/tunnel";
 import { loadGate } from "@/lib/loadGate";
 import MagneticButton from "@/components/ui/MagneticButton";
+import TunnelFrames from "@/components/sections/TunnelFrames";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
-// 3D-koodin lataus alkaa heti, kun sivun JavaScript suoritetaan (rinnakkain hydraation kanssa),
-// jotta tunneli käynnistyy mahdollisimman nopeasti. Ei SSR:ää.
+// Tunneli on valmiiksi renderöity kuvasarja (TunnelFrames); 3D-koodia tarvitaan vain lopun partikkelilogoon.
+// Sen lataus alkaa vasta, kun sivu on muuten valmis. Ei SSR:ää.
 const loadScene = () => import("@/components/three/TunnelScene");
-if (typeof window !== "undefined") void loadScene();
 const TunnelScene = dynamic(loadScene, { ssr: false });
 
 export type Phrase = { title: string; text: string };
@@ -81,6 +81,9 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
   const state = useRef<TunnelState>({ progress: 0, px: 0, py: 0 });
   const { tier, reduced, webgl, small } = useDeviceTier();
   const [ready, setReady] = useState(false);
+  const [logoOn, setLogoOn] = useState(false);
+  const [logoWarm, setLogoWarm] = useState(false);
+  const [logoNear, setLogoNear] = useState(false);
   const [active, setActive] = useState(true);
   const [index, setIndex] = useState(-1);
   const bar = useRef<HTMLDivElement>(null);
@@ -125,6 +128,8 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
             const [a, b] = TUNNEL.hint;
             hint.current.style.opacity = String(smooth(a, a + 0.02, p) * (1 - smooth(b - 0.02, b, p)));
           }
+          // Logon 3D-näkymä piirtää vain, kun logon kohta lähestyy
+          setLogoNear(p >= TUNNEL.logoMount - 0.08);
           const i = TUNNEL.phrases.findIndex(([a, b]) => p >= a && p <= b);
           setIndex(i);
         },
@@ -199,18 +204,23 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
     if (!showCanvas || gateDone.current) return;
     gateDone.current = loadGate.expect();
   }, [showCanvas]);
-  // Kuvien tarkkuus näytön leveyden mukaan (sama jako kuin esilatauksessa alla)
+  // Kuvien tarkkuus näytön leveyden mukaan (vähennetyn liikkeen 3D-versio)
   const imgs = small ? images.low : images.high;
+  // Tunnelin ensimmäinen ruutu esiladataan heti
   const preload = (
     <>
-      {images.high.map((src) => (
-        <link key={src} rel="preload" as="image" href={src} media="(min-width: 768px)" crossOrigin="anonymous" />
-      ))}
-      {images.low.map((src) => (
-        <link key={src} rel="preload" as="image" href={src} media="(max-width: 767px)" crossOrigin="anonymous" />
-      ))}
+      <link rel="preload" as="image" href="/media/tunneli/d/000.webp" media="(min-width: 768px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/media/tunneli/m/000.webp" media="(max-width: 767px)" fetchPriority="high" />
     </>
   );
+  // Partikkelilogon 3D-näkymä käynnistetään, kun tunnelin kuvat ovat valmiina
+  useEffect(() => {
+    if (!ready || !webgl || reduced) return;
+    const id = window.setTimeout(() => {
+      void loadScene().then(() => setLogoOn(true));
+    }, 300);
+    return () => clearTimeout(id);
+  }, [ready, webgl, reduced]);
 
   // ----- Vähennetty liike: ei sukellusta, sisältö tavallisena tekstinä -----
   if (reduced) {
@@ -249,21 +259,34 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
         {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu */}
         <div aria-hidden className="hero-poster absolute inset-0" />
 
-        {showCanvas && (
+        {tier && (
           <div
             aria-hidden
-            className={`absolute inset-0 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
           >
-            <TunnelScene
+            <TunnelFrames
               state={state}
-              tier={tier!}
-              images={imgs}
+              phone={!!small}
               active={active}
               onReady={() => {
                 gateDone.current?.();
                 state.current.revealedAt = performance.now();
                 setReady(true);
               }}
+            />
+          </div>
+        )}
+        {/* Lopun partikkelilogo: oikea 3D-näkymä kuvien päällä (hajotus ja pyöritys toimivat kuten ennen) */}
+        {logoOn && showCanvas && (
+          <div aria-hidden className="absolute inset-0">
+            <TunnelScene
+              state={state}
+              tier={tier!}
+              images={[]}
+              layer="logo"
+              snap
+              active={active && (logoNear || !logoWarm)}
+              onReady={() => setLogoWarm(true)}
             />
           </div>
         )}
