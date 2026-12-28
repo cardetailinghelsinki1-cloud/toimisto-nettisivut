@@ -6,6 +6,7 @@ import { CONTACT_SESSION_KEY } from "@/components/sections/ThankYou";
 import MagneticButton from "@/components/ui/MagneticButton";
 import SlideToSubmit from "@/components/ui/SlideToSubmit";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import { NO_SITE, budgets, formatContact, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
 
@@ -72,6 +73,8 @@ export default function ContactForm() {
         try {
           sessionStorage.setItem(CONTACT_SESSION_KEY, JSON.stringify({ name: data.name, email: data.email }));
         } catch {}
+        // Evästeetön tapahtuma: vain valittu paketti, ei lomakkeen henkilötietoja
+        track("Lomake lähetetty", { paketti: data.budget.match(/^(Base|Peak|Maximum)/)?.[1] ?? "ei valittu" });
         router.push("/kiitos");
         return;
       }

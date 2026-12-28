@@ -5,6 +5,8 @@ import { site } from "@/lib/site";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import BoxReveal from "@/components/providers/BoxReveal";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import ClickTracking from "@/components/layout/ClickTracking";
 import Grain from "@/components/ui/Grain";
 import Navbar from "@/components/layout/Navbar";
 import TabBar from "@/components/layout/TabBar";
@@ -80,6 +82,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </SmoothScroll>
         {/* Evästeetön kävijäanalytiikka (Vercel Web Analytics) – ei vaadi suostumusta */}
         <Analytics />
+        {/* Evästetön nopeusmittaus oikeilta kävijöiltä (Vercel Speed Insights) */}
+        <SpeedInsights />
+        <ClickTracking />
         <JsonLd
           data={{
             "@context": "https://schema.org",

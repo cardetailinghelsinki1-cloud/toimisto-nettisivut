@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/tietosuoja",
 });
 
-const updated = "19.12.2026";
+const updated = "28.12.2026";
 
 const blocks: LegalBlock[] = [
   {
@@ -88,7 +88,7 @@ const blocks: LegalBlock[] = [
           lukuunmme:
         </p>
         <ul>
-          <li>Vercel Inc. – verkkosivuston ylläpito (hosting)</li>
+          <li>Vercel Inc. – verkkosivuston ylläpito (hosting), evästeetön kävijäanalytiikka ja nopeusmittaus</li>
           <li>Resend – lomakeviestien välittäminen sähköpostiimme</li>
           <li>Google (Gmail) – sähköpostipalvelu, jossa viestit vastaanotetaan</li>
         </ul>
@@ -104,7 +104,7 @@ const blocks: LegalBlock[] = [
     body: (
       <>
         <p>
-          Sivustomme ei käytä evästeitä eikä seuranta- tai markkinointityökaluja. Fontit ladataan omalta palvelimeltamme, joten
+          Sivustomme ei käytä evästeitä eikä markkinointi- tai mainosseurantaa. Fontit ladataan omalta palvelimeltamme, joten
           selaimesi ei ota niiden takia yhteyttä kolmansiin osapuoliin.
         </p>
         <p>
@@ -115,6 +115,16 @@ const blocks: LegalBlock[] = [
           viittaavan sivuston sekä maan, laitetyypin, selaimen ja käyttöjärjestelmän. Palvelun tarjoaa Vercel Inc., ja tietoja voidaan
           käsitellä myös EU:n ja ETA:n ulkopuolella Euroopan komission hyväksymien suojatoimien, kuten vakiosopimuslausekkeiden,
           perusteella. Käsittely perustuu oikeutettuun etuumme kehittää sivustoa.
+        </p>
+        <p>
+          Lisäksi laskemme nimettömästi, kuinka usein yhteydenottopainikkeita, puhelinnumeroa ja sähköpostiosoitetta painetaan ja
+          kuinka moni lähettää yhteydenottolomakkeen. Näihin tapahtumiin tallentuu vain sivu, painikkeen teksti ja valittu paketti,
+          ei koskaan lomakkeeseen kirjoittamiasi tietoja.
+        </p>
+        <p>
+          Seuraamme sivuston nopeutta evästeettömällä Vercel Speed Insights -palvelulla. Se mittaa, kuinka nopeasti sivut latautuvat
+          ja reagoivat, ja tallentaa mittaukset nimettöminä yhdessä sivun osoitteen, laitetyypin, selaimen ja maan kanssa. Palvelu ei
+          tallenna laitteellesi mitään eikä tunnista sinua. Palvelun tarjoaa Vercel Inc. samoin edellytyksin kuin kävijäanalytiikan.
         </p>
         <p>
           Palvelimen tekniset lokitiedot (esim. IP-osoite ja selaintiedot) voivat tallentua ylläpitäjän järjestelmiin lyhytaikaisesti
