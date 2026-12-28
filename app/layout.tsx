@@ -70,12 +70,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`#lataus{display:none}`}</style>
         </noscript>
-        {/* Sivun päivitys (refresh): latausanimaatio ohitetaan. Ajetaan ennen ensimmäistä piirtoa, ettei latausruutu vilahda. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")document.documentElement.dataset.ohitaLataus="1"}catch(e){}`,
-          }}
-        />
         <SmoothScroll>
           <Preloader />
           <Navbar />

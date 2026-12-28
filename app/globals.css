@@ -552,9 +552,6 @@ html:not([data-navigated]) .page-enter {
   to { stroke-dashoffset: 0; }
 }
 /* Varmistus: jos jokin pettää, latausruutu poistuu viimeistään 13 sekunnissa */
-html[data-ohita-lataus] #lataus {
-  display: none;
-}
 #lataus {
   animation: lataus-varmistus 0.4s 13s forwards;
 }
