@@ -303,12 +303,28 @@ export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: 
     return () => io.disconnect();
   }, []);
 
+  // Puhelimella täyden latauksen jälkeen näkymä käynnistetään kerran uudelleen, kun sivu on rauhoittunut
+  // (vastaa vieritystä alas ja takaisin, joka poisti nykimisen)
+  const [restart, setRestart] = useState(false);
+  useEffect(() => {
+    if (!shown || !window.matchMedia("(max-width: 767px)").matches) return;
+    let id = 0;
+    const t = window.setTimeout(() => {
+      setRestart(true);
+      id = requestAnimationFrame(() => requestAnimationFrame(() => setRestart(false)));
+    }, 1800);
+    return () => {
+      clearTimeout(t);
+      cancelAnimationFrame(id);
+    };
+  }, [shown]);
+
   return (
     <div ref={box} className={`absolute inset-0 transition-opacity duration-700 ease-out ${shown ? "opacity-100" : "opacity-0"}`}>
       <Canvas
         key={gen}
         dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}
-        frameloop={still ? "demand" : visible ? "always" : "never"}
+        frameloop={still ? "demand" : visible && !restart ? "always" : "never"}
         camera={{ position: [0, 0, 7.6], fov: 35 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}

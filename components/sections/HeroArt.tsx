@@ -49,10 +49,11 @@ export default function HeroArt() {
 
   return (
     <>
+      {/* Valoläiskät ja pisteet omina kerroksinaan: timantin jokainen ruutu ei pakota sumennuksia laskemaan uudelleen (puhelimen nykiminen) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute right-[-10vw] top-[-12vh] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),transparent_62%)] blur-2xl md:motion-safe:animate-[hero-drift_22s_ease-in-out_infinite]" />
-        <div className="absolute bottom-[-20vh] right-[18vw] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(200,210,225,0.06),transparent_60%)] blur-3xl md:motion-safe:animate-[hero-drift_28s_ease-in-out_-9s_infinite_reverse]" />
-        <div className="hero-dots absolute inset-0 md:motion-safe:animate-[hero-grid-pulse_7s_ease-in-out_infinite]" />
+        <div className="absolute will-change-transform right-[-10vw] top-[-12vh] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),transparent_62%)] blur-2xl md:motion-safe:animate-[hero-drift_22s_ease-in-out_infinite]" />
+        <div className="absolute will-change-transform bottom-[-20vh] right-[18vw] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(200,210,225,0.06),transparent_60%)] blur-3xl md:motion-safe:animate-[hero-drift_28s_ease-in-out_-9s_infinite_reverse]" />
+        <div className="hero-dots absolute inset-0 will-change-transform md:motion-safe:animate-[hero-grid-pulse_7s_ease-in-out_infinite]" />
         <div className="absolute inset-y-0 left-0 w-[40%] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.06)_45%,rgba(255,255,255,0.1)_50%,rgba(255,255,255,0.06)_55%,transparent)] opacity-0 motion-safe:animate-[hero-sweep_2.6s_cubic-bezier(0.22,1,0.36,1)_0.5s_1_both]" />
       </div>
       <div
@@ -64,13 +65,13 @@ export default function HeroArt() {
       {tier && webgl && ready && (
         <div
           aria-hidden
-          className="pointer-events-none absolute right-[-22vw] top-[calc(var(--nav-h)-6vh)] h-[92vw] w-[92vw] opacity-70 md:right-[-6vw] md:top-[calc(var(--nav-h)-10vh)] md:h-[min(64vw,58rem)] md:w-[min(64vw,58rem)] md:opacity-100"
+          className="pointer-events-none absolute isolate will-change-transform right-[-22vw] top-[calc(var(--nav-h)-6vh)] h-[92vw] w-[92vw] opacity-70 md:right-[-6vw] md:top-[calc(var(--nav-h)-10vh)] md:h-[min(64vw,58rem)] md:w-[min(64vw,58rem)] md:opacity-100"
         >
           <HeroGlass tier={tier} still={reduced} onReady={() => gateDone.current?.()} />
         </div>
       )}
       {/* Pehmeä häivytys heron alareunaan, jottei valo ja 3D katkea terävästi seuraavaan osioon */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[22vh] bg-gradient-to-t from-ink to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[22vh] bg-gradient-to-t from-ink to-transparent will-change-transform" />
     </>
   );
 }
