@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { useLenis } from "@/components/providers/SmoothScroll";
+import { useScrollSteps } from "@/hooks/useScrollSteps";
 import DemoPhone from "./DemoPhone";
 import { demoBrand, demoFeatures } from "./demoContent";
 
 const N = demoFeatures.length;
+const STOPS = demoFeatures.map((_, i) => i / (N - 1));
 
 function Pkg({ name }: { name: string }) {
   return (
@@ -28,7 +29,6 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
   const phone = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [live, setLive] = useState(false);
-  const lenis = useLenis();
 
   useEffect(() => {
     const el = track.current;
@@ -38,7 +38,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       start: "top top",
       end: "bottom bottom",
       onUpdate: (self) => {
-        const i = Math.min(N - 1, Math.floor(self.progress * N));
+        const i = Math.round(self.progress * (N - 1));
         setActive((a) => (a === i ? a : i));
         if (phone.current) {
           const p = self.progress - 0.5;
@@ -56,15 +56,8 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
     };
   }, []);
 
-  const go = (i: number) => {
-    const el = track.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const span = el.offsetHeight - window.innerHeight;
-    const y = top + ((i + 0.5) / N) * span;
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
-    else window.scrollTo({ top: y, behavior: "smooth" });
-  };
+  // Yksi skrollaus tai pyyhkäisy = yksi näkymä, kuten etusivun tunnelissa
+  const go = useScrollSteps(track, { stops: STOPS, enabled: true, guardFree: true });
 
   const f = demoFeatures[active];
 
@@ -83,7 +76,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       {/* Vieritysalue: jokaiselle näkymälle oma matka */}
       <div ref={track} className="relative mt-10 md:mt-16" style={{ height: `calc(${N} * 75svh + 100svh)` }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <div className="container-x grid h-full grid-rows-[minmax(0,1fr)_auto] items-center gap-3 pt-[4.4rem] pb-[6.4rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1 md:gap-12 md:pt-20 md:pb-10">
+          <div className="container-x grid h-full grid-rows-[minmax(0,1fr)_auto] items-center gap-3 pt-[4.3rem] pb-[6rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-1 md:gap-10 md:pt-[4.5rem] md:pb-4">
             {/* Ominaisuuslista (tietokone) */}
             <ol className="hidden md:block md:max-w-xl">
               {demoFeatures.map((x, i) => {
@@ -92,7 +85,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
                   <li key={x.screen} className="demo-step border-t border-line last:border-b">
                     <button
                       type="button"
-                      onClick={() => go(i)}
+                      onClick={() => go.current(i)}
                       aria-current={on ? "step" : undefined}
                       className="group flex w-full items-baseline gap-5 py-3.5 text-left xl:py-4"
                     >
@@ -113,7 +106,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
             </ol>
 
             {/* Puhelin */}
-            <div className="flex h-full min-h-0 flex-col items-center justify-center md:h-[min(80svh,820px)]">
+            <div className="flex h-full min-h-0 flex-col items-center justify-center md:h-[min(90svh,940px)]">
               <div ref={phone} className="h-full min-h-0 drop-shadow-[0_40px_60px_rgba(0,0,0,0.6)] will-change-transform">
                 <DemoPhone features={demoFeatures} active={active} live={live} />
               </div>
@@ -123,7 +116,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
             </div>
 
             {/* Selityskortti (puhelin) */}
-            <div className="relative h-[8.4rem] md:hidden" aria-live="polite">
+            <div className="relative h-[7.9rem] md:hidden" aria-live="polite">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[0.68rem] text-dim">
                   <span className="text-fg">{String(active + 1).padStart(2, "0")}</span> / {String(N).padStart(2, "0")}
@@ -131,8 +124,8 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
                 <Pkg name={f.pkg} />
               </div>
               <div key={f.screen} className="demo-card-in">
-                <p className="mt-2 text-[1rem] leading-snug text-fg">{f.title}</p>
-                <p className="mt-1 text-[0.8rem] leading-snug text-muted">{f.text}</p>
+                <p className="mt-1.5 text-[0.98rem] leading-snug text-fg">{f.title}</p>
+                <p className="mt-1 text-[0.78rem] leading-snug text-muted">{f.text}</p>
               </div>
             </div>
           </div>

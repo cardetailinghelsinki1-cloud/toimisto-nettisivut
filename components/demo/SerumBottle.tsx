@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { useDeviceTier } from "@/hooks/useDeviceTier";
 import { CanvasTexture, LatheGeometry, SRGBColorSpace, Vector2, type Group } from "three";
 
 /*
@@ -69,7 +70,7 @@ function lathe(points: [number, number][], seg = 64) {
   return new LatheGeometry(points.map(([x, y]) => new Vector2(x, y)), seg);
 }
 
-function Bottle({ spin }: { spin: boolean }) {
+function Bottle({ spin, lite }: { spin: boolean; lite: boolean }) {
   const group = useRef<Group>(null);
   const label = useMemo(() => labelTexture(), []);
   // Lasirunko: pyöreä olka ja kapea kaula
@@ -100,7 +101,12 @@ function Bottle({ spin }: { spin: boolean }) {
     <group ref={group} position={[0, -0.25, 0]}>
       {/* Lasi */}
       <mesh geometry={glass} castShadow>
-        <meshPhysicalMaterial color="#8a3f12" roughness={0.06} metalness={0} clearcoat={1} clearcoatRoughness={0.04} transmission={0.55} thickness={1.4} ior={1.5} attenuationColor="#5a2408" attenuationDistance={0.6} />
+        {lite ? (
+          // Kevyt versio puhelimelle: ei läpäisevää lasia (vaatii ylimääräisen renderöintikierroksen)
+          <meshPhysicalMaterial color="#6b2f0e" roughness={0.07} clearcoat={1} clearcoatRoughness={0.05} transparent opacity={0.95} />
+        ) : (
+          <meshPhysicalMaterial color="#8a3f12" roughness={0.06} metalness={0} clearcoat={1} clearcoatRoughness={0.04} transmission={0.55} thickness={1.4} ior={1.5} attenuationColor="#5a2408" attenuationDistance={0.6} />
+        )}
       </mesh>
       {/* Seerumi sisällä: hieman vaaleampi sävy pohjalla */}
       <mesh position={[0, -0.75, 0]}>
@@ -117,8 +123,8 @@ function Bottle({ spin }: { spin: boolean }) {
         <cylinderGeometry args={[0.32, 0.32, 0.5, 48]} />
         <meshStandardMaterial color="#efe6d8" roughness={0.5} />
       </mesh>
-      {Array.from({ length: 28 }, (_, i) => (
-        <mesh key={i} position={[Math.sin((i / 28) * Math.PI * 2) * 0.322, 1.22, Math.cos((i / 28) * Math.PI * 2) * 0.322]} rotation-y={(i / 28) * Math.PI * 2}>
+      {Array.from({ length: lite ? 20 : 28 }, (_, i) => (
+        <mesh key={i} position={[Math.sin((i / (lite ? 20 : 28)) * Math.PI * 2) * 0.322, 1.22, Math.cos((i / (lite ? 20 : 28)) * Math.PI * 2) * 0.322]} rotation-y={(i / (lite ? 20 : 28)) * Math.PI * 2}>
           <boxGeometry args={[0.018, 0.46, 0.012]} />
           <meshStandardMaterial color="#e4d9c9" roughness={0.6} />
         </mesh>
@@ -148,11 +154,13 @@ function Lights() {
 }
 
 export default function SerumBottle({ spin }: { spin: boolean }) {
+  const { tier } = useDeviceTier();
+  const lite = tier !== "high";
   return (
-    <Canvas dpr={[1, 2]} frameloop={spin ? "always" : "demand"} camera={{ position: [0, 0.55, 6.4], fov: 32 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={lite ? [1, 1.5] : [1, 2]} frameloop={spin ? "always" : "demand"} camera={{ position: [0, 0.55, 6.4], fov: 32 }} gl={{ antialias: true, alpha: true }}>
       <Lights />
-      <Bottle spin={spin} />
-      <ContactShadows position={[0, -1.46, 0]} opacity={0.45} scale={5} blur={2.4} far={2} color="#5a4030" />
+      <Bottle spin={spin} lite={lite} />
+      <ContactShadows frames={1} position={[0, -1.46, 0]} opacity={0.45} scale={5} blur={2.4} far={2} color="#5a4030" />
     </Canvas>
   );
 }
