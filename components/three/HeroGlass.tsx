@@ -200,7 +200,7 @@ export function Shards({ count, gem }: { count: number; gem: BufferGeometry }) {
   );
 }
 
-function Scene({ tier, still }: Props) {
+function Scene({ tier, still, go }: Props & { go: React.RefObject<boolean> }) {
   const root = useRef<Group>(null);
   const tilt = useRef<Group>(null);
   const spin = useRef<Group>(null);
@@ -223,7 +223,7 @@ function Scene({ tier, still }: Props) {
     const d = Math.min(dt, 0.05);
     // Intro alkaa vasta, kun latausruutu on kokonaan poistunut. Aika lasketaan itse ruutujen kestoista,
     // joten se ei ala alusta, kun hero poistuu näkyvistä ja palaa (3D-näkymän kello nollautuu silloin)
-    age.current = preloaderBusy() ? 0 : age.current + d;
+    age.current = preloaderBusy() || !go.current ? 0 : age.current + d;
     if (still) {
       r.scale.setScalar(1);
       return;
@@ -303,21 +303,43 @@ export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: 
     return () => io.disconnect();
   }, []);
 
-  // Puhelimella täyden latauksen jälkeen näkymä käynnistetään kerran uudelleen, kun sivu on rauhoittunut
-  // (vastaa vieritystä alas ja takaisin, joka poisti nykimisen)
+  // Puhelimella timantti lämmitetään näkymättömänä: näkymä käynnistetään kerran uudelleen (sama kuin vieritys
+  // alas ja takaisin, joka poisti nykimisen), ja timantti tulee esiin vasta, kun ruudut kulkevat tasaisesti.
+  // Intro alkaa vasta silloin. Koneella timantti näytetään heti kuten ennenkin.
+  const go = useRef(false);
   const [restart, setRestart] = useState(false);
-  useEffect(() => {
-    if (!shown || !window.matchMedia("(max-width: 767px)").matches) return;
-    let id = 0;
-    const t = window.setTimeout(() => {
-      setRestart(true);
-      id = requestAnimationFrame(() => requestAnimationFrame(() => setRestart(false)));
-    }, 1800);
-    return () => {
-      clearTimeout(t);
-      cancelAnimationFrame(id);
-    };
-  }, [shown]);
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach((t) => (clearTimeout(t), cancelAnimationFrame(t))), []);
+  const reveal = () => {
+    go.current = true;
+    setShown(true);
+  };
+  const warmUp = () => {
+    const T = timers.current;
+    T.push(
+      window.setTimeout(() => {
+        setRestart(true);
+        T.push(
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              setRestart(false);
+              // Tasaisuus: 20 peräkkäistä ruutua alle 22 ms (enintään 3 s odotus)
+              const until = performance.now() + 3000;
+              let prev = performance.now();
+              let calm = 0;
+              const check = (now: number) => {
+                calm = now - prev < 22 ? calm + 1 : 0;
+                prev = now;
+                if (calm >= 20 || now > until) reveal();
+                else T.push(requestAnimationFrame(check));
+              };
+              T.push(requestAnimationFrame(check));
+            }),
+          ),
+        );
+      }, 700),
+    );
+  };
 
   return (
     <div ref={box} className={`absolute inset-0 transition-opacity duration-700 ease-out ${shown ? "opacity-100" : "opacity-0"}`}>
@@ -333,7 +355,8 @@ export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: 
           cv.addEventListener("webglcontextlost", (e) => e.preventDefault());
           cv.addEventListener("webglcontextrestored", () => setGen((g) => g + 1), { once: true });
           requestAnimationFrame(() => {
-            setShown(true);
+            if (window.matchMedia("(max-width: 767px)").matches && !go.current) warmUp();
+            else reveal();
             // Varjostimet käännetään heti, ja valmius ilmoitetaan muutaman ruudun päästä
             gl.compile(scene, camera);
             setTimeout(() => onReady?.(), 350);
@@ -342,7 +365,7 @@ export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: 
         aria-hidden
       >
         <Lights />
-        <Scene tier={tier} still={still} />
+        <Scene tier={tier} still={still} go={go} />
       </Canvas>
     </div>
   );
