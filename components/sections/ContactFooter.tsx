@@ -68,7 +68,7 @@ export default function ContactFooter({
       {/* Hienovarainen hehku */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-[40rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.035] blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-0 h-[40rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.035)_70%,rgba(255,255,255,0.017)_86%,transparent)]"
       />
 
       {/* Ylempi osa: kaksi palstaa */}

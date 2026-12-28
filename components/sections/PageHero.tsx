@@ -16,7 +16,7 @@ export default function PageHero({ index, label, title, intro, meta }: Props) {
     <section aria-labelledby="sivu-otsikko" className="relative overflow-hidden">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-[20vw] -top-[30vw] h-[70vw] w-[70vw] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.07),transparent_60%)]"
+        className="hero-decor pointer-events-none absolute -right-[20vw] -top-[30vw] h-[70vw] w-[70vw] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.07),transparent_60%)]"
       />
       <div aria-hidden className="hero-lines pointer-events-none absolute inset-0 opacity-40" />
       <HeroArt />

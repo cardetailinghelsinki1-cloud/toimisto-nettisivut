@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Edges, Environment, Lightformer, Sparkles } from "@react-three/drei";
 import { preloaderBusy } from "@/lib/preloaderState";
+import { diagOff } from "@/lib/diag";
 import { AdditiveBlending, LatheGeometry, type BufferGeometry, MathUtils, Vector2, type Group, type Mesh, type ShaderMaterial } from "three";
 
 type Tier = "high" | "low";
@@ -207,6 +208,7 @@ function Scene({ tier, still, go }: Props & { go: React.RefObject<boolean> }) {
   const age = useRef(0);
   const input = useInput();
   const phone = useMemo(() => window.matchMedia("(max-width: 767px)").matches, []);
+  const lite = useMemo(() => diagOff("gemlite"), []);
 
   // Logon timantti 3D:nä: kahdeksan fasettia kruunussa ja paviljongissa (litteä varjostus)
   const gem = useMemo(() => {
@@ -249,8 +251,12 @@ function Scene({ tier, still, go }: Props & { go: React.RefObject<boolean> }) {
       <group ref={tilt}>
         <group ref={spin} rotation={[0, 0.6, 0]} scale={1.22}>
           <mesh geometry={gem}>
-            <meshPhysicalMaterial metalness={1} roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} color="#ffffff" />
-            <Edges threshold={20} color="#ffffff" transparent opacity={0.6} />
+            {lite ? (
+              <meshStandardMaterial metalness={1} roughness={0.12} color="#ffffff" />
+            ) : (
+              <meshPhysicalMaterial metalness={1} roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} color="#ffffff" />
+            )}
+            {!lite && <Edges threshold={20} color="#ffffff" transparent opacity={0.6} />}
           </mesh>
         </group>
         <Glint age={age} still={still} />
@@ -258,8 +264,8 @@ function Scene({ tier, still, go }: Props & { go: React.RefObject<boolean> }) {
       <Orbit radius={1.85} tilt={[1.25, 0.2, 0.35]} speed={0.55} phase={0} />
       <Orbit radius={2.1} tilt={[1.4, -0.35, -0.5]} speed={-0.38} phase={2.4} />
       {tier === "high" && <Orbit radius={1.6} tilt={[0.9, 0.6, 1.2]} speed={0.7} phase={4.1} />}
-      <Shards count={tier === "high" ? 12 : 7} gem={gem} />
-      <Sparkles count={tier === "high" ? 90 : 40} scale={[4.4, 4.4, 2.5]} size={2.2} speed={0.25} opacity={0.55} noise={0.6} color="#ffffff" />
+      {!lite && <Shards count={tier === "high" ? 12 : 7} gem={gem} />}
+      {!lite && <Sparkles count={tier === "high" ? 90 : 40} scale={[4.4, 4.4, 2.5]} size={2.2} speed={0.25} opacity={0.55} noise={0.6} color="#ffffff" />}
     </group>
   );
 }
@@ -345,17 +351,17 @@ export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: 
     <div ref={box} className={`absolute inset-0 transition-opacity duration-700 ease-out ${shown ? "opacity-100" : "opacity-0"}`}>
       <Canvas
         key={gen}
-        dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}
+        dpr={diagOff("gemlite") ? [1, 1] : tier === "high" ? [1, 1.75] : [1, 1.25]}
         frameloop={still ? "demand" : visible && !restart ? "always" : "never"}
         camera={{ position: [0, 0, 7.6], fov: 35 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: !diagOff("gemlite"), alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
         onCreated={({ gl, scene, camera }) => {
           const cv = gl.domElement;
           cv.addEventListener("webglcontextlost", (e) => e.preventDefault());
           cv.addEventListener("webglcontextrestored", () => setGen((g) => g + 1), { once: true });
           requestAnimationFrame(() => {
-            if (window.matchMedia("(max-width: 767px)").matches && !go.current) warmUp();
+            if (window.matchMedia("(max-width: 767px)").matches && !go.current && !diagOff("warm")) warmUp();
             else reveal();
             // Varjostimet käännetään heti, ja valmius ilmoitetaan muutaman ruudun päästä
             gl.compile(scene, camera);

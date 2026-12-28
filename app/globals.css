@@ -552,6 +552,9 @@ html:not([data-navigated]) .page-enter {
   to { stroke-dashoffset: 0; }
 }
 /* Varmistus: jos jokin pettää, latausruutu poistuu viimeistään 13 sekunnissa */
+/* VÄLIAIKAINEN mittaustilan kytkimet */
+html[data-d-blur] * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html[data-d-decor] .hero-lines, html[data-d-decor] .hero-decor { display: none !important; }
 html[data-ohita-lataus] #lataus {
   display: none;
 }

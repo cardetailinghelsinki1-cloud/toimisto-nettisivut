@@ -1,5 +1,6 @@
 "use client";
 
+import { diagOff } from "@/lib/diag";
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -54,6 +55,7 @@ export default function DepthField({
     if (!ctx) return;
 
     const reduced = prefersReducedMotion();
+    if (diagOff("depth")) return;
 
     // Puhelin ja tabletti: sisältö nousee syvyydestä vierityksen tahdissa (kuten hintakortit)
     const mm = gsap.matchMedia();
