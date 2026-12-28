@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import type { ServiceIcon } from "@/lib/site";
 import ParticleIcon from "./ParticleIcon";
+import FrameLimit from "./FrameLimit";
 
 type Props = {
   icon: ServiceIcon;
@@ -37,7 +38,7 @@ export default function IconCanvas({ icon, count, hovered, still, dpr, onReady }
         dpr={dpr}
         // Mittaa asettelukoon (ei transformia): tiivis kortti pienentää symbolia scale-arvolla
         resize={{ offsetSize: true }}
-        frameloop={still ? "demand" : visible ? "always" : "never"}
+        frameloop={still || visible ? "demand" : "never"}
         camera={{ position: [0, 0, 3.7], fov: 35 }}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
@@ -51,6 +52,7 @@ export default function IconCanvas({ icon, count, hovered, still, dpr, onReady }
         }
         aria-hidden
       >
+        <FrameLimit active={visible && !still} />
         <ParticleIcon icon={icon} count={count} hovered={hovered} still={still} />
       </Canvas>
     </div>

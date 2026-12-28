@@ -142,7 +142,7 @@ function ServiceCard({
               count={tier === "high" ? 2600 : 1400}
               hovered={hovered}
               still={still}
-              dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}
+              dpr={tier === "high" ? [1, 1.5] : [1, 1.25]}
               onReady={onReady}
             />
           ) : (

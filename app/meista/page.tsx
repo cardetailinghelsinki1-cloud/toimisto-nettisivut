@@ -51,8 +51,8 @@ export default function Page() {
           Tiimiosio piilotettu toistaiseksi – palauta: <Team team={team} index="03" /> (lib/team.ts) */}
       <DepthField extras density={2.4}>
         <CrystalJourney>
-          <StoryValues paragraphs={story} values={values} index="02" />
-          <DemoShowcase index="03" />
+          <DemoShowcase index="02" />
+          <StoryValues paragraphs={story} values={values} index="03" />
           <WhyUs reasons={reasons} index="04" />
         </CrystalJourney>
       </DepthField>

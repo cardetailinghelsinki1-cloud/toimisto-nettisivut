@@ -322,17 +322,25 @@ export default function DepthField({
     let warmFrames = 0;
 
     const frame = (now: number) => {
+      // Puhelimella 30 ruutua sekunnissa: välissä olevat ruudut ohitetaan
+      if (small && now - t0 < 30 && warmFrames >= 30) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = Math.min(0.05, (now - t0) / 1000);
       t0 = now;
+      // Pehmennykset on mitoitettu 60 ruutuun sekunnissa; harvemmin piirrettäessä askel kasvaa vastaavasti
+      const fr = Math.min(3, Math.max(1, dt * 60));
+      const ease = (a: number) => 1 - Math.pow(1 - a, fr);
       const sy = window.scrollY;
       const d = sy - lastScroll;
       lastScroll = sy;
-      vel += (d - vel) * 0.18;
+      vel += (d - vel) * ease(0.18);
 
       // Vieritys = liike syvyydessä; pieni vakioajelehdinta pitää avaruuden elävänä
       camZ += d * 0.6 + (reduced ? 0 : 14 * dt) + depthCam.boost * 900 * dt;
-      shownOpacity += ((quiet ? fade.v * 0.45 : fade.v) - shownOpacity) * 0.08;
-      quietK += ((quiet ? 0 : 1) - quietK) * 0.12;
+      shownOpacity += ((quiet ? fade.v * 0.45 : fade.v) - shownOpacity) * ease(0.08);
+      quietK += ((quiet ? 0 : 1) - quietK) * ease(0.12);
       cv.style.opacity = shownOpacity.toFixed(3);
       // Hiljainen kohta: kun kulkijat ovat häipyneet, viimeinen ruutu jää paikalleen eikä uusia piirretä
       const freeze = quiet && quietK < 0.02 && Math.abs(shownOpacity - fade.v * 0.45) < 0.01 && warmFrames >= 30;

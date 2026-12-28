@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Billboard, Edges, Sparkles } from "@react-three/drei";
 import { DoubleSide, LatheGeometry, MathUtils, Vector2, Vector3, type Group } from "three";
+import FrameLimit from "@/components/three/FrameLimit";
 import { Glint, Glow, Lights, Orbit, Shards } from "@/components/three/HeroGlass";
 
 /** Kameran tila, jota vierityslogiikka (CrystalJourney) päivittää ja kohtaus lukee joka ruudussa. */
@@ -158,8 +159,9 @@ export default function CrystalWorld({
   const stops = useMemo(() => makeStops(sections, home), [sections, home]);
   return (
     <Canvas
-      dpr={tier === "high" ? [1, 1.6] : [1, 1.2]}
-      frameloop={active ? "always" : "never"}
+      // Taustaelementti: matalampi tarkkuus ja 30 ruutua sekunnissa riittävät
+      dpr={tier === "high" ? [1, 1.25] : [1, 1]}
+      frameloop={active ? "demand" : "never"}
       camera={{ position: stops[0].pos, fov: 40, near: 0.05, far: 200 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
@@ -172,6 +174,7 @@ export default function CrystalWorld({
       }
       aria-hidden
     >
+      <FrameLimit active={active} />
       <Lights />
       <Scene state={state} tier={tier} STOPS={stops} />
     </Canvas>

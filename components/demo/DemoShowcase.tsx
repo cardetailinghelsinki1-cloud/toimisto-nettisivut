@@ -68,7 +68,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       <div className="container-x">
         <SectionHeader
           index={index}
-          label="Demosivusto · Ominaisuudet käytännössä"
+          label="Ominaisuudet käytännössä"
           id="esimerkki-otsikko"
           title="Katso, mitä sivuillesi voi rakentaa."
           text="Teimme kuvitteelliselle helsinkiläiselle kauneushoitolalle sivuston näyttääksemme, millaisia ominaisuuksia rakennamme asiakkaidemme sivuille. Vieritä ja katso, mitä kukin osa tekee."
