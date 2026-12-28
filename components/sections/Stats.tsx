@@ -39,8 +39,8 @@ export default function Stats({ stats, label = "Lupauksemme", title = "Numeroina
         tl.to(depthCam, { boost: 1, duration: 0.6, ease: "power2.in" }, 0)
           .fromTo(
             root.current!.querySelector("h2"),
-            { z: -900, opacity: 0, filter: "blur(10px)" },
-            { z: 0, opacity: 1, filter: "blur(0px)", duration: 1, ease: "power3.out" },
+            { z: -900, opacity: 0 },
+            { z: 0, opacity: 1, duration: 1, ease: "power3.out" },
             0,
           )
           .to(depthCam, { boost: 0, duration: 1.4, ease: "power2.out" }, 1.6);
@@ -49,8 +49,8 @@ export default function Stats({ stats, label = "Lupauksemme", title = "Numeroina
         items.forEach((el, i) => {
           tl.fromTo(
             el,
-            { z: -1800, x: from[i] * 420, y: (i % 2 ? -1 : 1) * 120, opacity: 0, filter: "blur(12px)" },
-            { z: 0, x: 0, y: 0, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "power3.out" },
+            { z: -1800, x: from[i] * 420, y: (i % 2 ? -1 : 1) * 120, opacity: 0 },
+            { z: 0, x: 0, y: 0, opacity: 1, duration: 1.2, ease: "power3.out" },
             0.3 + i * 0.35,
           );
         });

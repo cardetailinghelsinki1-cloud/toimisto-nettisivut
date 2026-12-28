@@ -25,8 +25,8 @@ export default function RowReveal({ children, className = "" }: { children: Reac
         .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" })
         .fromTo(
           rows,
-          { opacity: 0, y: 22, filter: "blur(6px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out", stagger: 0.14, clearProps: "transform,filter,opacity" },
+          { opacity: 0, y: 22 },
+          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out", stagger: 0.14, clearProps: "transform,opacity" },
           0.1,
         );
     },

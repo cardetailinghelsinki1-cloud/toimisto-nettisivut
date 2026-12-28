@@ -78,7 +78,8 @@ export default function DepthField({
     if (!drawStars || ((mobileOnly || !desktopCanvas) && window.matchMedia("(min-width: 1024px)").matches)) return () => mm.revert();
     const small = window.matchMedia("(max-width: 767px)").matches;
     // Puhelimella 1x: pienet tähdet näyttävät samalta, ja näytönohjain jää heron 3D-timantille
-    const dpr = small ? 1 : Math.min(window.devicePixelRatio || 1, 1.75);
+    // Tähdet ja sumut ovat pehmeitä: korkeampi tarkkuus ei näy, mutta hidastaa vieritystä
+    const dpr = small ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
     const count = small ? 120 : Math.round(320 * density);
 
     const rnd = (a: number, b: number) => a + Math.random() * (b - a);
@@ -322,11 +323,6 @@ export default function DepthField({
     let warmFrames = 0;
 
     const frame = (now: number) => {
-      // Puhelimella 30 ruutua sekunnissa: välissä olevat ruudut ohitetaan
-      if (small && now - t0 < 30 && warmFrames >= 30) {
-        raf = requestAnimationFrame(frame);
-        return;
-      }
       const dt = Math.min(0.05, (now - t0) / 1000);
       t0 = now;
       // Pehmennykset on mitoitettu 60 ruutuun sekunnissa; harvemmin piirrettäessä askel kasvaa vastaavasti

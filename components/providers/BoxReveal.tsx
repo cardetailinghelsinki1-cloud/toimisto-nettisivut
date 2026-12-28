@@ -21,7 +21,7 @@ export default function BoxReveal() {
     const phone = window.matchMedia("(max-width: 1023px)").matches;
     const boxes = gsap.utils.toArray<HTMLElement>("[data-box]").filter((b) => !(phone && (b.hasAttribute("data-box-phone-off") || b.closest("[data-depth-boxes]"))));
     if (!boxes.length) return;
-    gsap.set(boxes, { opacity: 0, y: 70, scale: 0.94, filter: "blur(8px)" });
+    gsap.set(boxes, { opacity: 0, y: 70, scale: 0.94 });
     const triggers = ScrollTrigger.batch(boxes, {
       start: "top 88%",
       once: true,
@@ -30,11 +30,10 @@ export default function BoxReveal() {
           opacity: 1,
           y: 0,
           scale: 1,
-          filter: "blur(0px)",
           duration: 1.2,
           ease: "expo.out",
           stagger: 0.12,
-          clearProps: "transform,filter,opacity",
+          clearProps: "transform,opacity",
         }),
     });
     return () => {

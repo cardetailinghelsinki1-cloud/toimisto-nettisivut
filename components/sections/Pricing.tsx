@@ -52,8 +52,8 @@ export default function Pricing({ index = "03", depth = false }: Props) {
         cards.forEach((c, i) => {
           tl.fromTo(
             c,
-            { z: -1100, x: [-380, 0, 380][i] ?? 0, rotateY: [22, 0, -22][i] ?? 0, opacity: 0, filter: "blur(10px)" },
-            { z: 0, x: 0, rotateY: 0, opacity: 1, filter: "blur(0px)", ease: "power2.out", duration: 1 },
+            { z: -1100, x: [-380, 0, 380][i] ?? 0, rotateY: [22, 0, -22][i] ?? 0, opacity: 0 },
+            { z: 0, x: 0, rotateY: 0, opacity: 1, ease: "power2.out", duration: 1 },
             i * 0.12,
           );
         });
