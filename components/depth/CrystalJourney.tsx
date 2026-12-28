@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
 import { loadGate } from "@/lib/loadGate";
+import { subscribeQuiet } from "@/lib/quietBg";
 import type { JourneyState } from "@/components/three/CrystalWorld";
 
 const CrystalWorld = dynamic(() => import("@/components/three/CrystalWorld"), { ssr: false });
@@ -122,7 +123,9 @@ export default function CrystalJourney({
       const y = window.scrollY, vh = window.innerHeight;
       const fin = smooth((y + vh - wrapTop - vh * 0.15) / (vh * 0.7));
       const out = 1 - smooth((y - (wrapBottom - vh * 0.7)) / (vh * 0.45));
-      const op = Math.min(fin, out) * dim;
+      quietK += ((quiet ? 0 : 1) - quietK) * 0.08;
+      if (quietK < 0.005) quietK = 0;
+      const op = Math.min(fin, out) * dim * quietK;
       l.style.opacity = String(op);
       seen = op > 0.003;
       sync();
@@ -131,6 +134,9 @@ export default function CrystalJourney({
     // kristalli veisi näytönohjaimelta tehoa heron 3D-timantilta. Ensimmäiset ruudut piirretään
     // kuitenkin heti, jotta varjostimet kääntyvät jo latausruudun aikana.
     let seen = false, inView = false, last: boolean | null = null;
+    // Hiljaisissa osioissa ([data-quiet-bg]) kristalli häipyy ja sen piirtäminen pysähtyy
+    let quiet = false, quietK = 1;
+    const unQuiet = subscribeQuiet((q) => (quiet = q));
     const sync = () => {
       const on = !warmed.current || (seen && inView);
       if (on !== last) {
@@ -170,6 +176,7 @@ export default function CrystalJourney({
 
     return () => {
       cancelAnimationFrame(raf);
+      unQuiet();
       io.disconnect();
       ScrollTrigger.removeEventListener("refresh", measure);
       window.removeEventListener("resize", measure);

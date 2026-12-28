@@ -159,8 +159,8 @@ function Intro({ on }: { on: boolean }) {
         {letters.map((l, i) => (
           <span
             key={i}
-            className="inline-block transition-[opacity,transform,filter] duration-700 ease-out"
-            style={{ opacity: on ? 1 : 0, transform: on ? "none" : "translateY(3cqw)", filter: on ? "none" : "blur(4px)", transitionDelay: `${150 + i * 70}ms` }}
+            className="inline-block transition-[opacity,transform] duration-700 ease-out"
+            style={{ opacity: on ? 1 : 0, transform: on ? "none" : "translateY(3cqw)", transitionDelay: `${150 + i * 70}ms` }}
           >
             {l}
           </span>
@@ -568,11 +568,11 @@ export default function DemoPhone({ features, active, live }: { features: DemoFe
           return (
             <div
               key={f.screen}
-              className="absolute inset-0 transition-[transform,opacity,filter] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="absolute inset-0 transition-[transform,opacity] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] [backface-visibility:hidden]"
               style={{
-                transform: state === "on" ? "none" : state === "past" ? "translateY(-12%) scale(0.96)" : "translateY(100%)",
+                // Vain transform ja opacity: näytönohjain siirtää valmiita tasoja eikä piirrä uudelleen
+                transform: state === "on" ? "translate3d(0,0,0)" : state === "past" ? "translate3d(0,-12%,0) scale(0.96)" : "translate3d(0,100%,0)",
                 opacity: state === "past" ? 0 : 1,
-                filter: state === "past" ? "blur(2px)" : "none",
                 zIndex: i === active ? 2 : 1,
               }}
             >

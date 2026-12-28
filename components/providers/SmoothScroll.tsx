@@ -14,10 +14,10 @@ export const useLenis = () => useContext(LenisContext);
 
 export type ScrollGateData = { deltaX: number; deltaY: number; event: WheelEvent | TouchEvent };
 /**
- * Portti Lenisin syötteelle: osio (esim. etusivun tunneli) voi asettaa tähän funktion,
- * joka palauttaa false, kun se käsittelee skrollauksen itse.
+ * Portit Lenisin syötteelle: osio (esim. etusivun tunneli tai demosivusto) voi lisätä tähän funktion,
+ * joka palauttaa false, kun se käsittelee skrollauksen itse. Jokainen portti näkee jokaisen syötteen.
  */
-export const scrollGate: { current: ((d: ScrollGateData) => boolean) | null } = { current: null };
+export const scrollGates = new Set<(d: ScrollGateData) => boolean>();
 
 /**
  * Pehmeä skrollaus (Lenis), joka on synkronoitu GSAP:n ScrollTriggerin kanssa.
@@ -40,7 +40,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       duration: motion.lenis.duration,
       wheelMultiplier: motion.lenis.wheelMultiplier,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      virtualScroll: (d) => (scrollGate.current ? scrollGate.current(d) : true),
+      virtualScroll: (d) => {
+        let free = true;
+        for (const g of scrollGates) if (!g(d)) free = false;
+        return free;
+      },
     });
     instance.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => instance.raf(time * 1000);

@@ -7,6 +7,7 @@ import SelectedWorks from "@/components/sections/SelectedWorks";
 import Stats from "@/components/sections/Stats";
 import CrystalJourney from "@/components/depth/CrystalJourney";
 import DepthField from "@/components/depth/DepthField";
+import DemoShowcase from "@/components/demo/DemoShowcase";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/site";
 import { faqs, processSteps } from "@/lib/content";
@@ -84,16 +85,17 @@ export default function Home() {
         text="Brändistä ja kuvauksista sivuihin, hakunäkyvyyteen ja ylläpitoon – hoidamme kaiken puolestasi, eikä sinun tarvitse koordinoida viittä eri tekijää."
         link={{ href: "/palvelut", label: "Kaikki palvelut ja paketit" }}
       />
-      <ProcessTimeline steps={processSteps} index="03" depth />
-      <Pricing index="04" depth />
+      <DemoShowcase index="03" />
+      <ProcessTimeline steps={processSteps} index="04" depth />
+      <Pricing index="05" depth />
       <SelectedWorks
         projects={featured}
-        index="05"
+        index="06"
         text="Konsepteja eri toimialoille – näin ajattelemme. Oikeat asiakasreferenssit päivittyvät tähän pian."
       />
       <Stats stats={stats} depth />
       {/* Asiakaskertomukset piilotettu, kunnes oikeita on – palauta: <TestimonialsPreview testimonials={testimonials} index="06" /> */}
-      <Faq items={faqs} index="06" />
+      <Faq items={faqs} index="07" />
       </CrystalJourney>
       </DepthField>
     </>

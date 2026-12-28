@@ -4,6 +4,7 @@ import DepthField from "@/components/depth/DepthField";
 import CrystalJourney from "@/components/depth/CrystalJourney";
 import StoryValues from "@/components/sections/StoryValues";
 import WhyUs from "@/components/sections/WhyUs";
+import DemoShowcase from "@/components/demo/DemoShowcase";
 
 export const metadata = pageMetadata({
   title: "Meistä",
@@ -51,7 +52,8 @@ export default function Page() {
       <DepthField extras density={2.4}>
         <CrystalJourney>
           <StoryValues paragraphs={story} values={values} index="02" />
-          <WhyUs reasons={reasons} index="03" />
+          <DemoShowcase index="03" />
+          <WhyUs reasons={reasons} index="04" />
         </CrystalJourney>
       </DepthField>
     </>

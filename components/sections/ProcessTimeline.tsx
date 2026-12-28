@@ -141,7 +141,7 @@ export default function ProcessTimeline({ steps, index = "04", depth = false }: 
   );
 
   return (
-    <section ref={root} aria-labelledby="prosessi-otsikko" className="section-y border-t border-line">
+    <section ref={root} data-quiet-bg aria-labelledby="prosessi-otsikko" className="section-y border-t border-line">
       <div className="container-x">
         <SectionHeader
           index={index}

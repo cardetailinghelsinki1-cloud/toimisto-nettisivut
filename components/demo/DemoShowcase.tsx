@@ -20,7 +20,7 @@ function Pkg({ name }: { name: string }) {
 }
 
 /**
- * Tietopankin esimerkkisivusto: puhelin pysyy paikallaan, kun kävijä vierittää,
+ * Demosivusto (etusivu ja Meistä): puhelin pysyy paikallaan, kun kävijä vierittää,
  * ja kuvitteellisen Hoitola Iltakasteen sivut etenevät sen näytöllä. Vieressä
  * kerrotaan, mikä ominaisuus on käytössä ja missä paketissa se on mukana.
  */
@@ -33,6 +33,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
   useEffect(() => {
     const el = track.current;
     if (!el) return;
+    const desktop = window.matchMedia("(min-width: 768px)").matches;
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top top",
@@ -40,7 +41,8 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       onUpdate: (self) => {
         const i = Math.round(self.progress * (N - 1));
         setActive((a) => (a === i ? a : i));
-        if (phone.current) {
+        // Kallistus vain koneella: puhelimella jokaisen vieritysruudun uudelleenpiirto nykisi
+        if (phone.current && desktop) {
           const p = self.progress - 0.5;
           phone.current.style.transform = `perspective(1800px) rotateY(${(-p * 14).toFixed(2)}deg) rotateX(${(2 - Math.abs(p) * 2).toFixed(2)}deg)`;
         }
@@ -66,7 +68,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
       <div className="container-x">
         <SectionHeader
           index={index}
-          label="Esimerkki · Kuvitteellinen yritys"
+          label="Demosivusto · Ominaisuudet käytännössä"
           id="esimerkki-otsikko"
           title="Katso, mitä sivuillesi voi rakentaa."
           text="Teimme kuvitteelliselle helsinkiläiselle kauneushoitolalle sivuston näyttääksemme, millaisia ominaisuuksia rakennamme asiakkaidemme sivuille. Vieritä ja katso, mitä kukin osa tekee."
@@ -109,7 +111,7 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
 
             {/* Puhelin */}
             <div className="flex h-full min-h-0 flex-col items-center justify-center md:h-[min(90svh,940px)]">
-              <div ref={phone} className="h-full min-h-0 drop-shadow-[0_40px_60px_rgba(0,0,0,0.6)] will-change-transform">
+              <div ref={phone} className="h-full min-h-0 md:drop-shadow-[0_40px_60px_rgba(0,0,0,0.6)] md:will-change-transform">
                 <DemoPhone features={demoFeatures} active={active} live={live} />
               </div>
               <p className="mt-3 hidden max-w-[22rem] text-center text-[0.75rem] leading-snug text-dim md:block">

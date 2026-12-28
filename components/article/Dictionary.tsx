@@ -301,7 +301,7 @@ export default function Dictionary({ index = "03" }: { index?: string }) {
   const counts = Object.fromEntries(termCategories.map((c) => [c, glossary.filter((t) => t.cat === c).length]));
 
   return (
-    <section ref={root} id="sanasto" aria-labelledby="sanasto-otsikko" className="section-y scroll-mt-20 border-t border-line">
+    <section ref={root} data-quiet-bg id="sanasto" aria-labelledby="sanasto-otsikko" className="section-y scroll-mt-20 border-t border-line">
       <div className="container-x">
         <SectionHeader
           index={index}

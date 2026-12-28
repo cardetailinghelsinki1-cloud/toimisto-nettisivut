@@ -7,6 +7,7 @@ import { depthCam } from "@/lib/depth";
 import { prefersReducedMotion } from "@/lib/motion";
 import { DepthMode } from "@/components/depth/DepthTitle";
 import { loadGate } from "@/lib/loadGate";
+import { subscribeQuiet } from "@/lib/quietBg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -313,6 +314,7 @@ export default function DepthField({
     let raf = 0;
     let running = false;
     let quiet = false;
+    let quietK = 1;
     let t0 = performance.now();
     // Latausruutu odottaa, että avaruustausta on piirtänyt ensimmäiset ruutunsa (kulkijat, sumut ja tähdet valmiina)
     const gateDone = loadGate.expect();
@@ -329,16 +331,11 @@ export default function DepthField({
 
       // Vieritys = liike syvyydessä; pieni vakioajelehdinta pitää avaruuden elävänä
       camZ += d * 0.6 + (reduced ? 0 : 14 * dt) + depthCam.boost * 900 * dt;
-      shownOpacity += ((quiet ? 0 : fade.v) - shownOpacity) * (quiet ? 0.15 : 0.08);
+      shownOpacity += ((quiet ? fade.v * 0.45 : fade.v) - shownOpacity) * 0.08;
+      quietK += ((quiet ? 0 : 1) - quietK) * 0.12;
       cv.style.opacity = shownOpacity.toFixed(3);
-      // Hiljainen kohta (esim. esimerkkisivuston puhelin): tausta häipyy ja piirtäminen pysähtyy kokonaan
-      if (quiet && shownOpacity < 0.01 && warmFrames >= 30) {
-        ctx.clearRect(0, 0, w, h);
-        cv.style.opacity = "0";
-        shownOpacity = 0;
-        running = false;
-        return;
-      }
+      // Hiljainen kohta: kun kulkijat ovat häipyneet, viimeinen ruutu jää paikalleen eikä uusia piirretä
+      const freeze = quiet && quietK < 0.02 && Math.abs(shownOpacity - fade.v * 0.45) < 0.01 && warmFrames >= 30;
 
       ctx.clearRect(0, 0, w, h);
       // Ensimmäiset ruudut piirretään aina, jotta kaikki on valmiina jo latausruudun aikana
@@ -396,14 +393,22 @@ export default function DepthField({
           s.py = y;
         }
 
-        if (!reduced) drawFlyers(dt, d);
+        if (!reduced) {
+          ctx.globalAlpha = quietK;
+          drawFlyers(dt, d);
+          ctx.globalAlpha = 1;
+        }
       }
       if (++warmFrames === 30) gateDone();
+      if (freeze) {
+        running = false;
+        return;
+      }
       raf = requestAnimationFrame(frame);
     };
 
     const start = () => {
-      if (running || (quiet && warmFrames >= 30)) return;
+      if (running) return;
       running = true;
       t0 = performance.now();
       lastScroll = window.scrollY;
@@ -414,19 +419,12 @@ export default function DepthField({
       cancelAnimationFrame(raf);
     };
 
-    // Puhelimella ja tabletilla tausta hiljenee [data-quiet-bg]-kohdissa, jotta näytönohjain keskittyy sisältöön
+    // Hiljaiset osiot ([data-quiet-bg]): kulkijat häipyvät, tähdet himmenevät ja jäävät paikalleen, piirtäminen pysähtyy
     let inView = false;
-    const quietEls = window.matchMedia("(max-width: 1023px)").matches ? Array.from(el.querySelectorAll<HTMLElement>("[data-quiet-bg]")) : [];
-    const quietOn = new Set<Element>();
-    const qio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? quietOn.add(e.target) : quietOn.delete(e.target)));
-        quiet = quietOn.size > 0;
-        if (!quiet && inView && !document.hidden) start();
-      },
-      { rootMargin: "-10% 0px" },
-    );
-    quietEls.forEach((q) => qio.observe(q));
+    const unQuiet = subscribeQuiet((q) => {
+      quiet = q;
+      if (!q && inView && !document.hidden) start();
+    });
 
     // Piirretään vain, kun osio on näkyvissä ja välilehti aktiivinen
     const io = new IntersectionObserver(
@@ -450,7 +448,7 @@ export default function DepthField({
       gateDone();
       clearTimeout(gateSafety);
       io.disconnect();
-      qio.disconnect();
+      unQuiet();
       st.kill();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVis);

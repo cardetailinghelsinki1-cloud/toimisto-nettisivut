@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { scrollGate, useLenis, type ScrollGateData } from "@/components/providers/SmoothScroll";
+import { scrollGates, useLenis, type ScrollGateData } from "@/components/providers/SmoothScroll";
 
 type Options = {
   /** Pysähdyskohdat osion vieritysmatkan osuuksina (0 = osion alku, 1 = loppu) */
@@ -124,7 +124,7 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
       }
       return true;
     };
-    scrollGate.current = gate;
+    scrollGates.add(gate);
 
     // Vapaa liike osion sisällä (heittoliike, vierityspalkki) → yksi askel kerrallaan
     const onScroll = () => {
@@ -162,7 +162,7 @@ export function useScrollSteps(section: RefObject<HTMLElement | null>, { stops, 
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      if (scrollGate.current === gate) scrollGate.current = null;
+      scrollGates.delete(gate);
       lenis.off("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
       goRef.current = () => {};

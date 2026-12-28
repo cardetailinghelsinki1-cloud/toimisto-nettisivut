@@ -578,13 +578,15 @@ html:not([data-navigated]) .page-enter {
   0% { transform: scale(0.4); opacity: 1; }
   100% { transform: scale(1.6); opacity: 0; }
 }
+/* Sykkivä rengas: vain transform ja opacity, ettei puhelin piirrä joka ruudulla uudelleen */
 .demo-ping {
-  box-shadow: 0 0 0 0 rgb(181 105 76 / 0.55);
+  border: 1.5px solid rgb(181 105 76 / 0.7);
   animation: demo-ping 1.8s ease-out 0.4s infinite;
 }
 @keyframes demo-ping {
-  0% { box-shadow: 0 0 0 0 rgb(181 105 76 / 0.55); }
-  100% { box-shadow: 0 0 0 4cqw rgb(181 105 76 / 0); }
+  0% { transform: scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: scale(1.18, 1.5); opacity: 0; }
 }
 .demo-card-in {
   animation: demo-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);

@@ -219,7 +219,7 @@ export default function SelectedWorks({ projects, index = "03", title = "Valitut
   };
 
   return (
-    <section ref={root} aria-labelledby="tyot-otsikko" className="relative">
+    <section ref={root} data-quiet-bg aria-labelledby="tyot-otsikko" className="relative">
       <div className="container-x pt-[var(--section-y)]">
         <SectionHeader
           index={index}
