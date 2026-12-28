@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Edges, Environment, Lightformer, Sparkles } from "@react-three/drei";
+import { preloaderState } from "@/lib/preloaderState";
 import { AdditiveBlending, LatheGeometry, type BufferGeometry, MathUtils, Vector2, type Group, type Mesh, type ShaderMaterial } from "three";
 
 type Tier = "high" | "low";
@@ -200,6 +201,7 @@ function Scene({ tier, still }: Props) {
   const spin = useRef<Group>(null);
   const start = useRef(0);
   const input = useInput();
+  const phone = useMemo(() => window.matchMedia("(max-width: 767px)").matches, []);
 
   // Logon timantti 3D:nä: kahdeksan fasettia kruunussa ja paviljongissa (litteä varjostus)
   const gem = useMemo(() => {
@@ -213,7 +215,8 @@ function Scene({ tier, still }: Props) {
     const t = tilt.current;
     const s = spin.current;
     if (!r || !t || !s) return;
-    if (!start.current) start.current = clock.elapsedTime;
+    // Intro alkaa vasta, kun latausruutu on poistunut: se näkyy kokonaan eikä osu latauksen raskaimpaan hetkeen
+    if (!start.current || preloaderState.covering) start.current = clock.elapsedTime;
     if (still) {
       r.scale.setScalar(1);
       return;
@@ -225,7 +228,8 @@ function Scene({ tier, still }: Props) {
 
     // Intro: timantti kasvaa esiin ja pyörähtää vauhdikkaasti, kunnes asettuu hitaaseen pyörintään
     r.scale.setScalar(MathUtils.lerp(0.2, 1, easeBack(intro)));
-    s.rotation.y += d * (0.32 + 7 * Math.pow(1 - ease(intro), 2) + scroll * 1.4);
+    // Puhelimella alkupyörähdys on maltillisempi: nopea pyöriminen näyttää pienellä näytöllä nykimiseltä
+    s.rotation.y += d * (0.32 + (phone ? 3.5 : 7) * Math.pow(1 - ease(intro), 2) + scroll * 1.4);
 
     // Vieritys nostaa timanttia ja kallistaa sitä; hiiri kallistaa kevyesti
     r.position.y = MathUtils.damp(r.position.y, scroll * 1.1 + Math.sin(life * 0.8) * 0.06, 4, d);
@@ -258,7 +262,8 @@ function Scene({ tier, still }: Props) {
 export function Lights() {
   const strips = Array.from({ length: 8 }, (_, i) => (i / 8) * Math.PI * 2);
   return (
-    <Environment resolution={256} frames={1}>
+    // Heijastukset lasketaan muutamassa ensimmäisessä ruudussa (yksi ruutu jäi joskus puhelimella tyhjäksi -> musta timantti)
+    <Environment resolution={256} frames={3}>
       {strips.map((a, i) => (
         <Lightformer
           key={i}
@@ -281,6 +286,8 @@ export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: 
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [shown, setShown] = useState(false);
+  // Jos puhelin nollaa 3D-näkymän muistin vähyyden vuoksi, näkymä luodaan kokonaan uudelleen (heijastukset mukaan lukien)
+  const [gen, setGen] = useState(0);
 
   useEffect(() => {
     const el = box.current;
@@ -293,19 +300,23 @@ export default function HeroGlass({ tier, still, onReady }: Props & { onReady?: 
   return (
     <div ref={box} className={`absolute inset-0 transition-opacity duration-700 ease-out ${shown ? "opacity-100" : "opacity-0"}`}>
       <Canvas
+        key={gen}
         dpr={tier === "high" ? [1, 1.75] : [1, 1.25]}
         frameloop={still ? "demand" : visible ? "always" : "never"}
         camera={{ position: [0, 0, 7.6], fov: 35 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
-        onCreated={({ gl, scene, camera }) =>
+        onCreated={({ gl, scene, camera }) => {
+          const cv = gl.domElement;
+          cv.addEventListener("webglcontextlost", (e) => e.preventDefault());
+          cv.addEventListener("webglcontextrestored", () => setGen((g) => g + 1), { once: true });
           requestAnimationFrame(() => {
             setShown(true);
             // Varjostimet käännetään heti, ja valmius ilmoitetaan muutaman ruudun päästä
             gl.compile(scene, camera);
             setTimeout(() => onReady?.(), 350);
-          })
-        }
+          });
+        }}
         aria-hidden
       >
         <Lights />

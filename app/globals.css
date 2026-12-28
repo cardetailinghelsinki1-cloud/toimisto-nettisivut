@@ -537,6 +537,12 @@ html:not([data-navigated]) .page-enter {
 .lataus-timantti {
   transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.8s ease;
 }
+/* Poistuessa timantti häipyy ja pienenee nopeasti ennen taustaa (ei haamukuvaa) */
+.lataus-timantti.lataus-pois {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: transform 0.3s ease-in, opacity 0.25s ease-in;
+}
 .lataus-timantti .lataus-viivat path {
   stroke-dasharray: 400;
   stroke-dashoffset: 400;

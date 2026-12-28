@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { loadGate } from "@/lib/loadGate";
+import { preloaderState } from "@/lib/preloaderState";
 
 const DRAW_MS = 1500; // ensin timantin ääriviivat piirtyvät kokonaan, vasta sitten täyttö alkaa
 const MIN_MS = 3000; // täyttö kestää vähintään tämän
@@ -30,6 +31,7 @@ export default function Preloader() {
     const el = root.current;
     if (!el) return;
     const reduced = false;
+    preloaderState.covering = true;
     document.documentElement.style.overflow = "hidden";
     // Todellinen eteneminen: fontit 30 %, sivun kuvat ja skriptit (load) 60 %, loput aika
     let target = 0.08;
@@ -68,6 +70,7 @@ export default function Preloader() {
       if (pct.current) pct.current.textContent = String(Math.round(shown * 100));
       if (shown >= 1 && !finished) {
         finished = true;
+        preloaderState.covering = false;
         setPhase("exit");
         setTimeout(() => {
           setPhase("gone");
@@ -81,6 +84,7 @@ export default function Preloader() {
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
+      preloaderState.covering = false;
       window.removeEventListener("load", onLoad);
       document.documentElement.style.overflow = "";
     };
@@ -110,7 +114,7 @@ export default function Preloader() {
       <svg
         viewBox="-60 -80 120 160"
         aria-hidden
-        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible`}
+        className={`lataus-timantti relative w-[min(38vw,11rem)] overflow-visible ${phase === "load" ? "" : "lataus-pois"}`}
       >
         <defs>
           <clipPath id="lataus-tayttö">
