@@ -242,32 +242,7 @@ export default function ServicesGrid({
   // 3D-ikonit luodaan jo latausruudun aikana (ei vasta ensimmäisestä kosketuksesta), jotta niiden
   // valmistelu ei nyi heroa, kun kävijä alkaa vierittää
   const idle = useIdleMount(200);
-  // Puhelimella (ja heikoilla laitteilla) ikonit luodaan vasta latausruudun jälkeen ja vasta, kun kortit
-  // lähestyvät näkymää: lataus pysyy kevyenä. Tehokkaalla koneella ne valmistellaan jo latauksen aikana.
-  const lazy = tier === "low";
-  const [near, setNear] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    if (!lazy) return;
-    const done = () => setLoaded(true);
-    if (!document.getElementById("lataus")) done();
-    else window.addEventListener("ng-lataus-valmis", done, { once: true });
-    const el = root.current;
-    const io = el
-      ? new IntersectionObserver(([e]) => {
-          if (e.isIntersecting) {
-            setNear(true);
-            io?.disconnect();
-          }
-        }, { rootMargin: "120% 0px" })
-      : null;
-    if (el) io?.observe(el);
-    return () => {
-      window.removeEventListener("ng-lataus-valmis", done);
-      io?.disconnect();
-    };
-  }, [lazy]);
-  const show3d = Boolean(webgl && tier && idle && (!lazy || (near && loaded)));
+  const show3d = Boolean(webgl && tier && idle);
 
   // Latausruutu odottaa, että kaikki ikonit on valmisteltu
   const readyCount = useRef(0);
@@ -283,8 +258,7 @@ export default function ServicesGrid({
   }, []);
   useEffect(() => {
     // Ei 3D:tä tällä laitteella: ei odotettavaa
-    // Puhelimella ikonit tulevat vasta latauksen jälkeen, joten latausruudun ei tarvitse odottaa niitä
-    if (tier && (!webgl || reduced || tier === "low")) gateDone.current?.();
+    if (tier && (!webgl || reduced)) gateDone.current?.();
   }, [tier, webgl, reduced]);
   const iconReady = () => {
     readyCount.current += 1;
