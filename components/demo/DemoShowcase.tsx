@@ -82,16 +82,18 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
               {demoFeatures.map((x, i) => {
                 const on = i === active;
                 return (
-                  <li key={x.screen} className="demo-step border-t border-line last:border-b">
+                  <li key={x.screen} className="border-t border-line last:border-b">
                     <button
                       type="button"
                       onClick={() => go.current(i)}
                       aria-current={on ? "step" : undefined}
                       className="group flex w-full items-baseline gap-5 py-3.5 text-left xl:py-4"
                     >
-                      <span className={`font-mono text-[0.7rem] transition-colors duration-500 ${on ? "text-fg" : "text-dim"}`}>{String(i + 1).padStart(2, "0")}</span>
+                      <span className={`relative shrink-0 font-mono text-[0.7rem] transition-[color,padding] duration-500 ease-[var(--ease-out-expo)] ${on ? "pl-8 text-fg" : "text-dim group-hover:pl-5 group-hover:text-muted"}`}>
+                        <span aria-hidden className={`absolute top-1/2 left-0 h-px bg-fg transition-all duration-500 ease-[var(--ease-out-expo)] ${on ? "w-6" : "w-0 group-hover:w-3"}`} />
+                        {String(i + 1).padStart(2, "0")}</span>
                       <span className="flex-1">
-                        <span className={`block text-[1.05rem] transition-colors duration-500 xl:text-[1.15rem] ${on ? "text-fg" : "text-dim group-hover:text-muted"}`}>{x.title}</span>
+                        <span className={`block text-[1.05rem] transition-colors duration-500 xl:text-[1.15rem] ${on ? "text-fg" : "text-dim group-hover:text-fg"}`}>{x.title}</span>
                         <span className="grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ gridTemplateRows: on ? "1fr" : "0fr" }}>
                           <span className="overflow-hidden">
                             <span className="block pt-2.5 text-[0.95rem] leading-relaxed text-muted">{x.text}</span>

@@ -564,28 +564,6 @@ html:not([data-navigated]) .page-enter {
   content: attr(data-ch);
 }
 
-/* Esimerkkisivuston vaiheet: sama hover kuin UKK:ssa – kohta suurenee, muut himmenevät */
-.demo-step {
-  transform-origin: left center;
-  transition-property: scale, opacity, background-color;
-  transition-duration: 0.6s;
-  transition-timing-function: var(--ease-out-expo);
-}
-@media (hover: hover) and (pointer: fine) {
-  .demo-step:hover {
-    scale: 1.03;
-    background-color: rgb(255 255 255 / 0.025);
-    position: relative;
-    z-index: 1;
-  }
-  ol:has(> .demo-step:hover) > .demo-step:not(:hover) {
-    opacity: 0.55;
-  }
-}
-.demo-step:has(:focus-visible) {
-  scale: 1.03;
-}
-
 /* Esimerkkisivusto (Tietopankki): napautus, Varaa aika -painikkeen pulssi ja selityskortin vaihto */
 .demo-tap {
   width: 9cqw;
