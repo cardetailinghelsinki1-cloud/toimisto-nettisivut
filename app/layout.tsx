@@ -89,6 +89,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             description: site.description,
             url: site.url,
             image: `${site.url}/opengraph-image`,
+            // Virallinen logo Googlelle (neliö, vähintään 112 px)
+            logo: `${site.url}/brand/logo-512.png`,
             telephone: site.contact.phone,
             email: site.contact.email,
             taxID: site.contact.businessId,
