@@ -105,7 +105,8 @@ function Hero({ on, lang = "fi" }: { on: boolean; lang?: "fi" | "en" }) {
         <div className="mt-[5cqw] flex gap-[2.4cqw]">
           <span className="relative">
             <Btn solid>{t.a}</Btn>
-            {on && lang === "fi" && <span aria-hidden className="demo-ping absolute inset-0 rounded-full" />}
+            {/* Sama painalluksen ympyrä kuin ajanvarauksessa, toistuvana */}
+            {on && lang === "fi" && <span aria-hidden className="demo-tap demo-tap-loop pointer-events-none absolute left-1/2 top-1/2 z-20" />}
           </span>
           <Btn>{t.b}</Btn>
         </div>

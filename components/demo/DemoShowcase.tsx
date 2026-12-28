@@ -55,14 +55,17 @@ export default function DemoShowcase({ index = "02" }: { index?: string }) {
           phone.current.style.transform = `perspective(1800px) rotateY(${(-p * 14).toFixed(2)}deg) rotateX(${(2 - Math.abs(p) * 2).toFixed(2)}deg)`;
         }
       },
+    });
+    // Animaatiot käynnissä, kun osio täyttää näkymää (myös tarkalleen ensimmäisessä kohdassa ja ennen kiinnittymistä)
+    const on = ScrollTrigger.create({
+      trigger: el,
+      start: "top 65%",
+      end: "bottom 35%",
       onToggle: (self) => setLive(self.isActive),
     });
-    // Animaatiot käyntiin myös, kun osio on näkyvissä mutta puhelin ei vielä ole kiinnittynyt
-    const io = new IntersectionObserver(([e]) => setLive((l) => (e.isIntersecting ? true : st.isActive ? l : false)), { threshold: 0.35 });
-    io.observe(el);
     return () => {
       st.kill();
-      io.disconnect();
+      on.kill();
     };
   }, []);
 

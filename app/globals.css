@@ -587,15 +587,15 @@ html[data-ohita-lataus] #lataus {
   0% { transform: scale(0.4); opacity: 1; }
   100% { transform: scale(1.6); opacity: 0; }
 }
-/* Sykkivä rengas: vain transform ja opacity, ettei puhelin piirrä joka ruudulla uudelleen */
-.demo-ping {
-  border: 1.5px solid rgb(181 105 76 / 0.7);
-  animation: demo-ping 1.8s ease-out 0.4s infinite;
+/* Toistuva painallus (etusivun Varaa aika): sama ympyrä kuin .demo-tap, tauko painallusten välissä */
+.demo-tap.demo-tap-loop {
+  opacity: 0;
+  animation: demo-tap-loop 1.8s ease-out 0.4s infinite;
 }
-@keyframes demo-ping {
-  0% { transform: scale(1); opacity: 0; }
-  10% { opacity: 1; }
-  100% { transform: scale(1.18, 1.5); opacity: 0; }
+@keyframes demo-tap-loop {
+  0% { transform: scale(0.4); opacity: 1; }
+  39% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
 }
 .demo-card-in {
   animation: demo-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);
