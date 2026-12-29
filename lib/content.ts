@@ -57,7 +57,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Pitääkö minun päivittää sivuja itse?",
-    a: "Ei tarvitse. Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa – laita viesti tai soita, niin teemme muutoksen, jopa minuuteissa. Olemme tavoitettavissa myös äkillisissä muutoksissa, kuten poikkeavissa aukioloajoissa.",
+    a: "Ei tarvitse. Ei hallintapaneeleja, ei salasanoja, ei opeteltavaa – laita viesti tai soita, niin teemme muutoksen puolestasi, pienet muutokset yleensä saman tai seuraavan arkipäivän aikana. Olemme tavoitettavissa myös äkillisissä muutoksissa, kuten poikkeavissa aukioloajoissa.",
   },
   {
     q: "Mistä hinta koostuu?",
@@ -81,7 +81,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Mitä tekoälyoptimointi tarkoittaa?",
-    a: "Yhä useampi etsii palveluita ChatGPT:n, Clauden tai Googlen tekoälyvastausten kautta. Rakennamme sisällön, rakenteisen datan ja usein kysytyt kysymykset niin, että tekoälyt ymmärtävät, mitä teet ja kenelle – ja osaavat suositella sinua.",
+    a: "Yhä useampi etsii palveluita ChatGPT:n, Clauden tai Googlen tekoälyvastausten kautta. Rakennamme sisällön, rakenteisen datan ja usein kysytyt kysymykset niin, että tekoälyt ymmärtävät, mitä teet ja kenelle – ja osaavat suositella sinua. Tekoälyhakunäkyvyys sisältyy Peak- ja Maximum-paketteihin.",
   },
   {
     q: "Teettekö verkkokauppoja?",
@@ -89,6 +89,6 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Missä toimitte?",
-    a: "Toimimme pääkaupunkiseudulla (Helsinki, Espoo, Vantaa). Toteutamme projekteja myös muualla Suomessa – silloin paikan päällä tehtävistä kuvauksista ja niiden kustannuksista sovitaan erikseen.",
+    a: "Toimimme pääkaupunkiseudulla (Helsinki, Espoo, Vantaa ja Kauniainen). Toteutamme projekteja myös muualla Suomessa – silloin paikan päällä tehtävistä kuvauksista ja niiden kustannuksista sovitaan erikseen.",
   },
 ];

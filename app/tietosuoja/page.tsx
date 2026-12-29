@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/tietosuoja",
 });
 
-const updated = "28.12.2026";
+const updated = "29.12.2026";
 
 const blocks: LegalBlock[] = [
   {
@@ -39,8 +39,8 @@ const blocks: LegalBlock[] = [
       <>
         <p>Kun lähetät tarjouspyynnön tai yhteydenoton lomakkeella, keräämme antamasi tiedot:</p>
         <ul>
-          <li>nimi ja sähköpostiosoite (pakolliset)</li>
-          <li>puhelinnumero ja yrityksen nimi (vapaaehtoiset)</li>
+          <li>nimi, sähköpostiosoite ja puhelinnumero (pakolliset)</li>
+          <li>yrityksen nimi (vapaaehtoinen)</li>
           <li>yrityksesi nykyisten verkkosivujen osoite (tai tieto, ettei sivuja ole)</li>
           <li>valitsemasi paketti sekä viestisi sisältö</li>
         </ul>
@@ -89,8 +89,8 @@ const blocks: LegalBlock[] = [
         </p>
         <ul>
           <li>Vercel Inc. – verkkosivuston ylläpito (hosting), evästeetön kävijäanalytiikka ja nopeusmittaus</li>
-          <li>Resend – lomakeviestien välittäminen sähköpostiimme</li>
-          <li>Google (Gmail) – sähköpostipalvelu, jossa viestit vastaanotetaan</li>
+          <li>Resend, Inc. – lomakeviestien välittäminen sähköpostiimme</li>
+          <li>Google (Google Workspace) – yrityksemme sähköpostipalvelu, jossa lomakeviestit ja sähköpostit vastaanotetaan</li>
         </ul>
         <p>
           Osa palveluntarjoajista sijaitsee Yhdysvalloissa. Tällöin siirrot perustuvat EU:n ja Yhdysvaltojen väliseen
@@ -127,6 +127,11 @@ const blocks: LegalBlock[] = [
           tallenna laitteellesi mitään eikä tunnista sinua. Palvelun tarjoaa Vercel Inc. samoin edellytyksin kuin kävijäanalytiikan.
         </p>
         <p>
+          Kun lähetät yhteydenottolomakkeen, nimesi ja sähköpostiosoitteesi tallentuvat hetkeksi selaimesi istuntomuistiin
+          (sessionStorage), jotta kiitossivu voi puhutella sinua nimellä. Tieto ei ole eväste, sitä ei lähetetä minnekään, ja selain
+          poistaa sen itse, kun suljet välilehden.
+        </p>
+        <p>
           Palvelimen tekniset lokitiedot (esim. IP-osoite ja selaintiedot) voivat tallentua ylläpitäjän järjestelmiin lyhytaikaisesti
           tietoturvan ja toimivuuden varmistamiseksi. Jos otamme käyttöön evästeitä käyttäviä palveluja, päivitämme tämän selosteen
           ja pyydämme ensin suostumuksesi.
@@ -138,8 +143,8 @@ const blocks: LegalBlock[] = [
     title: "Tietojen suojaaminen",
     body: (
       <p>
-        Sivusto ja lomake käyttävät salattua HTTPS-yhteyttä. Tietoihin on pääsy vain niillä tiimimme jäsenillä, jotka tarvitsevat
-        niitä työssään, ja käyttämämme palvelut on suojattu käyttäjätunnuksin ja salasanoin.
+        Sivusto ja lomake käyttävät salattua HTTPS-yhteyttä. Tietoihin on pääsy vain niillä, jotka tarvitsevat niitä työssään, ja
+        käyttämämme palvelut on suojattu henkilökohtaisin käyttäjätunnuksin ja salasanoin.
       </p>
     ),
   },
