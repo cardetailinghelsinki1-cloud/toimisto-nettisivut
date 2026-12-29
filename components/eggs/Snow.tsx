@@ -24,7 +24,8 @@ const S = 0.9;
 
 type Flake = { x: number; y: number; r: number; vy: number; sw: number; ph: number; a: number };
 type Chunk = { x: number; y: number; vx: number; vy: number; r: number };
-type Plow = { x: number; dir: 1 | -1; carry: number; dumped: boolean; dist: number };
+/** u = matka palkin ääriviivaa pitkin ajosuunnassa, bx = terän kärjen paikka (ajosuunnan koordinaateissa) */
+type Plow = { u: number; dir: 1 | -1; carry: number; dumped: boolean; bx: number; acc: number };
 
 /** Auran runko piirrosyksiköissä: etu oikealla, terän etureunan alakulma (0,0), maa y = 0 */
 function drawBody(c: CanvasRenderingContext2D) {
@@ -395,9 +396,32 @@ export default function Snow() {
     };
 
     // --- Lumiaura ---
+    // Aura ajaa palkin ääriviivaa pitkin: nousee vasemman pyöristetyn pään kaarta ylös, ajaa tasaisen osan ja laskeutuu
+    // toisen pään kaarta alas. Laskenta tehdään aina "vasemmalta oikealle" ja piirto peilataan oikealta lähdettäessä.
     let plow: Plow | null = null;
     let nextDir: 1 | -1 = 1;
-    const plowLen = 56 * S;
+    const RW = 44 * S;
+    const FW = 19 * S;
+    const arcLen = () => (Math.PI * R) / 2;
+    const total = () => 2 * arcLen() + Math.max(0, bw - 2 * R);
+    const pt = (u: number) => {
+      const L1 = arcLen();
+      const Lf = Math.max(0, bw - 2 * R);
+      if (u < L1) {
+        const f = Math.PI + u / R;
+        return { x: R + R * Math.cos(f), y: R + R * Math.sin(f) };
+      }
+      if (u < L1 + Lf) return { x: R + (u - L1), y: 0 };
+      const f = 1.5 * Math.PI + (u - L1 - Lf) / R;
+      return { x: bw - R + R * Math.cos(f), y: R + R * Math.sin(f) };
+    };
+    /** Auran asento: terän kärki (ox, oy) ja kallistus, pyörät ääriviivalla */
+    const pose = (u: number) => {
+      const r = pt(u - RW);
+      const f = pt(u - FW);
+      const ang = Math.atan2(f.y - r.y, f.x - r.x);
+      return { ox: f.x + Math.cos(ang) * FW, oy: f.y + Math.sin(ang) * FW, ang };
+    };
     // Runko piirretään kerran valmiiksi, joka ruudussa vain pyörät ja majakka
     const body = document.createElement("canvas");
     {
@@ -410,11 +434,17 @@ export default function Snow() {
       }
     }
     const drawPlow = (c: CanvasRenderingContext2D, p: Plow, t: number) => {
+      const { ox, oy, ang } = pose(p.u);
+      const fade = Math.max(0, Math.min(1, Math.min(p.u - RW, total() - (p.u - FW)) / 18));
+      if (fade <= 0) return;
       const pile = Math.min(16, Math.sqrt(p.carry) * 0.55);
       const pileW = Math.min(30, 5 + Math.sqrt(p.carry) * 0.9);
       c.save();
-      c.translate(SIDE + p.x, UP);
+      c.globalAlpha = fade;
+      c.translate(SIDE + (p.dir > 0 ? 0 : bw), UP);
       c.scale(p.dir, 1);
+      c.translate(ox, oy);
+      c.rotate(ang);
       if (pile > 0.5) {
         c.fillStyle = "#eef3f9";
         c.beginPath();
@@ -425,10 +455,9 @@ export default function Snow() {
       }
       c.drawImage(body, -58 * S, -43 * S, body.width / dpr, body.height / dpr);
       c.scale(S, S);
-      const a = p.dist / (7.2 * S);
+      const a = p.u / (7.2 * S);
       drawWheel(c, -44, a);
       drawWheel(c, -19, a);
-      // Lokasuojat
       c.strokeStyle = "#121316";
       c.lineWidth = 1.8;
       for (const x of [-44, -19]) {
@@ -436,7 +465,6 @@ export default function Snow() {
         c.arc(x, -7, 8.8, Math.PI * 1.08, Math.PI * 1.92);
         c.stroke();
       }
-      // Majakka: vilkkuu ja hehkuu
       const on = Math.floor(t / 0.32) % 2 === 1;
       c.fillStyle = on ? "#ff9d1a" : "#7a4a0c";
       c.beginPath();
@@ -452,6 +480,22 @@ export default function Snow() {
         c.fill();
       }
       c.restore();
+    };
+    /** Vapauttaa lunta kasan kärjestä (ajosuunnan koordinaateissa) putoamaan */
+    const release = (p: Plow, amount: number, xt: number, h: number) => {
+      p.carry -= amount;
+      p.acc += amount;
+      while (p.acc > 14) {
+        p.acc -= 14;
+        const x = xt + Math.random() * 3;
+        chunks.push({
+          x: p.dir > 0 ? x : bw - x,
+          y: -Math.random() * h,
+          vx: p.dir * (30 + Math.random() * 45),
+          vy: Math.random() * 15,
+          r: 1.2 + Math.random() * 2.2,
+        });
+      }
     };
 
     let prev = performance.now();
@@ -493,37 +537,40 @@ export default function Snow() {
         dropEdges();
 
         if (!plow && avg() > PLOW_AT) {
-          plow = { x: nextDir > 0 ? -12 : bw + 12, dir: nextDir, carry: 0, dumped: false, dist: 0 };
+          plow = { u: RW, dir: nextDir, carry: 0, dumped: false, bx: 0, acc: 0 };
           nextDir = nextDir > 0 ? -1 : 1;
         }
         const p = plow as Plow | null;
         if (p) {
-          const front = p.x;
-          p.x += p.dir * PLOW_SPEED * dt;
-          p.dist += PLOW_SPEED * dt;
-          const a = Math.floor(Math.min(front, p.x) / COL);
-          const b = Math.ceil(Math.max(front, p.x) / COL);
-          for (let i = Math.max(flatA, a); i <= Math.min(flatB, b); i++) {
-            p.carry += snow[i] * COL;
-            snow[i] = 0;
-          }
-          // Kun terä tulee palkin pyöristetylle reunalle, kasa putoaa painovoiman mukana alas
-          const edge = p.dir > 0 ? (flatB + 1) * COL : flatA * COL;
-          if (!p.dumped && (p.dir > 0 ? p.x >= edge : p.x <= edge)) {
-            p.dumped = true;
-            const n = Math.min(45, Math.round(p.carry / 16));
-            for (let k = 0; k < n; k++) {
-              chunks.push({
-                x: edge + p.dir * Math.random() * 8,
-                y: -Math.random() * 12,
-                vx: p.dir * (25 + Math.random() * 50),
-                vy: -8 - Math.random() * 30,
-                r: 1.2 + Math.random() * 2.2,
-              });
+          p.u += PLOW_SPEED * dt;
+          const { ox, oy } = pose(p.u);
+          // Lunta kerätään vain, kun terä on tasaisella osalla
+          if (oy < 0.5 && ox > 0 && ox < bw) {
+            const x0 = Math.min(p.bx, ox);
+            const x1 = Math.max(p.bx, ox);
+            const r0 = p.dir > 0 ? x0 : bw - x1;
+            const r1 = p.dir > 0 ? x1 : bw - x0;
+            for (let i = Math.max(flatA, Math.floor(r0 / COL)); i <= Math.min(flatB, Math.ceil(r1 / COL)); i++) {
+              p.carry += snow[i] * COL;
+              snow[i] = 0;
             }
-            p.carry = 0;
           }
-          if (p.dir > 0 ? p.x - plowLen > bw + SIDE : p.x + plowLen < -SIDE) plow = null;
+          p.bx = ox;
+          // Kasan kärki ei saa ulottua tasaisen osan yli: yli menevä osa putoaa heti painovoiman mukana
+          if (!p.dumped && p.carry > 0) {
+            const edge = p.dir > 0 ? (flatB + 1) * COL : bw - flatA * COL;
+            const room = edge - ox;
+            const h = Math.min(16, Math.sqrt(p.carry) * 0.55);
+            if (room <= 5) {
+              release(p, p.carry, edge, h);
+              p.carry = 0;
+              p.dumped = true;
+            } else {
+              const max = ((room - 5) / 0.9) ** 2;
+              if (p.carry > max) release(p, p.carry - max, edge, h);
+            }
+          }
+          if (p.u - FW > total()) plow = null;
         }
 
         // Piirto palkin omalle pinnalle (origo: palkin vasen yläkulma siirrettynä reunavarojen verran)
