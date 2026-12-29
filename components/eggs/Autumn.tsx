@@ -5,16 +5,16 @@ import { createStage, drawWheel, fullCanvas, lin, SIDE, UP, DOWN } from "./barSt
 
 /**
  * Syksy: ruskan lehdet leijuvat alas ja kertyvät alapalkin päälle. Kun lehtiä on tarpeeksi, pieni
- * lehtipuhallinrobotti ajaa palkin yli pyöristettyjä reunoja pitkin ja puhaltaa lehdet pyörteenä alas.
+ * traktori, jonka eteen on kiinnitetty turbiinilehtipuhallin, ajaa palkin yli pyöristettyjä reunoja pitkin ja puhaltaa lehdet pyörteenä alas.
  * Välillä tuulenpuuska pyöräyttää muutaman lehden palkilta.
  */
 
 const BLOW_AT = 22;
 const SPEED = 48;
-const REAR = 20;
-const FRONT = 7;
+const REAR = 40;
+const FRONT = 17;
 /** Puhaltimen koko */
-const K = 1.25;
+const K = 0.88;
 const REACH = 52;
 const COLORS = ["#d9481c", "#e8861a", "#f2c230", "#a8431f", "#c99a22"];
 
@@ -114,95 +114,213 @@ function shade(hex: string, k: number) {
   return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
 }
 
-/** Lehtipuhallinrobotti: etupää maassa (0,0), katse +x */
-function drawBlower(c: CanvasRenderingContext2D, a: number, t: number) {
-  const sh = c.createRadialGradient(-12, 0, 0, -12, 0, 16);
+/** Kompakti traktori, jonka eteen on kiinnitetty turbiinilehtipuhallin: etupää maassa (0,0), katse +x */
+function drawTractorBody(c: CanvasRenderingContext2D) {
+  const paint = (y0: number, y1: number) =>
+    lin(c, 0, y0, 0, y1, [
+      [0, "#7cc264"],
+      [0.4, "#3f8a3a"],
+      [1, "#1f4d24"],
+    ]);
+  const rr = (x: number, y: number, w: number, h: number, r: number) => {
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+  };
+  // Varjo
+  const sh = c.createRadialGradient(-22, 0, 0, -22, 0, 32);
   sh.addColorStop(0, "rgba(0,0,0,0.45)");
   sh.addColorStop(1, "rgba(0,0,0,0)");
   c.fillStyle = sh;
   c.beginPath();
-  c.ellipse(-12, 0, 16, 2, 0, 0, Math.PI * 2);
+  c.ellipse(-22, 0, 32, 2.4, 0, 0, Math.PI * 2);
   c.fill();
   // Runko
-  c.fillStyle = lin(c, 0, -16, 0, -4, [
-    [0, "#ffae55"],
-    [0.4, "#f07614"],
-    [1, "#a8460a"],
+  c.fillStyle = lin(c, 0, -12, 0, -6, [
+    [0, "#3a3e46"],
+    [1, "#15171b"],
+  ]);
+  rr(-47, -12, 40, 5.5, 1.2);
+  c.fill();
+  // Pakoputki
+  c.fillStyle = lin(c, -32, 0, -30, 0, [
+    [0, "#8d939b"],
+    [0.5, "#f2f4f7"],
+    [1, "#6f757d"],
+  ]);
+  rr(-32.2, -33, 1.7, 13, 0.6);
+  c.fill();
+  // Ohjaamon alaosa ja takalokasuoja
+  c.fillStyle = paint(-22, -10);
+  rr(-50, -22, 19, 12, 2);
+  c.fill();
+  // Ohjaamo: ohuet pilarit, lasi joka puolella
+  c.fillStyle = lin(c, -48, -40, -34, -22, [
+    [0, "#cfe6f7"],
+    [0.45, "#5f88a8"],
+    [1, "#1b2a3a"],
   ]);
   c.beginPath();
-  c.roundRect(-25, -16, 19.5, 11.5, 3.2);
+  c.moveTo(-48.5, -40);
+  c.lineTo(-34.5, -40);
+  c.lineTo(-32, -22);
+  c.lineTo(-48.5, -22);
+  c.closePath();
   c.fill();
-  c.fillStyle = "rgba(255,235,210,0.45)";
-  c.beginPath();
-  c.roundRect(-23.5, -15.4, 15, 1, 0.5);
+  // Ohjaamon sisällä: penkki ja ratti
+  c.fillStyle = "rgba(15,18,22,0.75)";
+  rr(-46.5, -31, 3, 9, 1);
   c.fill();
-  // Puhallinkotelo ja pyörivä siipipyörä
-  c.fillStyle = "#1d2026";
+  c.strokeStyle = "rgba(15,18,22,0.85)";
+  c.lineWidth = 1;
   c.beginPath();
-  c.arc(-15.5, -10.2, 4.3, 0, Math.PI * 2);
+  c.moveTo(-38, -23);
+  c.lineTo(-36.2, -29);
+  c.moveTo(-38, -30.2);
+  c.lineTo(-34.6, -28);
+  c.stroke();
+  // Heijastus lasissa
+  c.fillStyle = "rgba(255,255,255,0.28)";
+  c.beginPath();
+  c.moveTo(-44, -40);
+  c.lineTo(-41.5, -40);
+  c.lineTo(-47, -29);
+  c.lineTo(-48.5, -31);
+  c.closePath();
   c.fill();
-  c.strokeStyle = "#3a3e46";
-  c.lineWidth = 0.8;
-  c.stroke();
-  c.strokeStyle = "#9aa1aa";
-  c.lineWidth = 0.9;
+  // Pilarit ja katto
+  c.fillStyle = "#16181c";
+  c.fillRect(-49, -40, 1.3, 18);
   c.beginPath();
-  for (let i = 0; i < 4; i++) {
-    const k = t * 40 + (i / 4) * Math.PI * 2;
-    c.moveTo(-15.5, -10.2);
-    c.lineTo(-15.5 + Math.cos(k) * 3.4, -10.2 + Math.sin(k) * 3.4);
-  }
-  c.stroke();
-  c.strokeStyle = "rgba(40,44,52,0.9)";
-  c.lineWidth = 0.5;
-  c.beginPath();
-  c.arc(-15.5, -10.2, 2.4, 0, Math.PI * 2);
-  c.stroke();
-  // Antenni ja tilavalo
-  c.strokeStyle = "#2a2d33";
-  c.lineWidth = 0.8;
-  c.beginPath();
-  c.moveTo(-21.5, -16);
-  c.lineTo(-22.5, -20);
-  c.stroke();
-  c.fillStyle = `rgba(90,255,150,${0.55 + 0.45 * Math.sin(t * 4)})`;
-  c.beginPath();
-  c.arc(-22.6, -20.3, 0.9, 0, Math.PI * 2);
+  c.moveTo(-35.2, -40);
+  c.lineTo(-34, -40);
+  c.lineTo(-31.3, -22);
+  c.lineTo(-32.5, -22);
+  c.closePath();
   c.fill();
-  // Puhallusputki
-  c.lineCap = "round";
-  c.strokeStyle = "#2a2d33";
-  c.lineWidth = 3.2;
-  c.beginPath();
-  c.moveTo(-7, -10.5);
-  c.quadraticCurveTo(0, -9, 6, -3);
-  c.stroke();
-  c.strokeStyle = "#6b7079";
-  c.lineWidth = 0.8;
-  c.beginPath();
-  c.moveTo(-6.5, -11.4);
-  c.quadraticCurveTo(0, -10, 5.6, -4.4);
-  c.stroke();
-  c.fillStyle = "#f07614";
-  c.beginPath();
-  c.arc(6.2, -2.8, 1.8, 0, Math.PI * 2);
+  c.fillStyle = paint(-43, -39);
+  rr(-50.5, -43, 18.5, 3.4, 1.4);
   c.fill();
-  // Ilmavirta
-  c.strokeStyle = "rgba(255,255,255,0.35)";
+  // Konepelti
+  c.fillStyle = paint(-20, -9);
+  c.beginPath();
+  c.moveTo(-32, -10);
+  c.lineTo(-32, -19);
+  c.lineTo(-15, -19.5);
+  c.quadraticCurveTo(-11, -19.5, -10.5, -15.5);
+  c.lineTo(-10.5, -10);
+  c.closePath();
+  c.fill();
+  c.fillStyle = "rgba(220,255,210,0.35)";
+  rr(-30.5, -18.8, 14, 0.9, 0.45);
+  c.fill();
+  // Pellin säleet ja ajovalo
+  c.fillStyle = "rgba(0,0,0,0.35)";
+  for (let i = 0; i < 4; i++) c.fillRect(-27 + i * 3, -15.5, 1.6, 3.8);
+  c.fillStyle = "#fffbe8";
+  rr(-12.2, -18.4, 1.7, 2.4, 0.6);
+  c.fill();
+  const hl = c.createRadialGradient(-11.4, -17.2, 0, -11.4, -17.2, 5);
+  hl.addColorStop(0, "rgba(255,250,225,0.6)");
+  hl.addColorStop(1, "rgba(255,250,225,0)");
+  c.fillStyle = hl;
+  c.beginPath();
+  c.arc(-11.4, -17.2, 5, 0, Math.PI * 2);
+  c.fill();
+  // Etunostolaite
+  c.fillStyle = "#1c1e22";
+  rr(-11, -12, 4.5, 2.2, 0.6);
+  c.fill();
+  rr(-8, -15, 1.6, 7, 0.5);
+  c.fill();
+  // Turbiinipuhaltimen kotelo
+  c.fillStyle = lin(c, 0, -18, 0, -4, [
+    [0, "#f6f7f9"],
+    [0.5, "#b9bfc7"],
+    [1, "#6c737c"],
+  ]);
+  c.beginPath();
+  c.arc(-1, -11.5, 6.8, 0, Math.PI * 2);
+  c.fill();
+  // Suutin: kaartuu alas ja eteen
+  c.beginPath();
+  c.moveTo(1.5, -17);
+  c.quadraticCurveTo(8.5, -15, 9, -5.2);
+  c.lineTo(9.2, -1.8);
+  c.lineTo(3.6, -1.8);
+  c.quadraticCurveTo(4, -7, -1, -8);
+  c.closePath();
+  c.fill();
+  c.fillStyle = "#14161a";
+  rr(3.6, -2.6, 5.8, 1.4, 0.4);
+  c.fill();
+  // Kotelon reunus ja imuaukko
+  c.strokeStyle = "#5a6068";
   c.lineWidth = 0.7;
   c.beginPath();
-  for (let k = 0; k < 5; k++) {
-    const off = (t * 170 + k * 11) % 50;
-    const y = -2.5 - (k % 3) * 1.6 + off * 0.03;
-    c.globalAlpha = 1 - off / 50;
-    c.moveTo(8 + off, y);
-    c.lineTo(13 + off, y + 0.2);
+  c.arc(-1, -11.5, 6.8, 0, Math.PI * 2);
+  c.stroke();
+  c.fillStyle = "#1b1d22";
+  c.beginPath();
+  c.arc(-1, -11.5, 4.4, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = "#e8862a";
+  c.beginPath();
+  c.arc(-1, -11.5, 0.9, 0, Math.PI * 2);
+  c.fill();
+}
+
+/** Liikkuvat osat: pyörät, puhaltimen siivet, majakka ja ilmavirta */
+function drawTractor(c: CanvasRenderingContext2D, body: HTMLCanvasElement, dpr: number, dist: number, t: number) {
+  c.drawImage(body, -54, -46, body.width / dpr / K, body.height / dpr / K);
+  drawWheel(c, -REAR, 8.6, dist / 8.6, "#e0b93a");
+  drawWheel(c, -FRONT, 5.6, dist / 5.6, "#e0b93a");
+  // Lokasuojat
+  c.strokeStyle = "#1f4d24";
+  c.lineWidth = 1.6;
+  c.beginPath();
+  c.arc(-REAR, -8.6, 10.2, Math.PI * 1.05, Math.PI * 1.95);
+  c.stroke();
+  c.beginPath();
+  c.arc(-FRONT, -5.6, 7, Math.PI * 1.1, Math.PI * 1.9);
+  c.stroke();
+  // Puhaltimen siivet
+  c.strokeStyle = "#9aa1aa";
+  c.lineWidth = 0.8;
+  c.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const k = t * 30 + (i / 6) * Math.PI * 2;
+    c.moveTo(-1 + Math.cos(k) * 1.1, -11.5 + Math.sin(k) * 1.1);
+    c.lineTo(-1 + Math.cos(k + 0.5) * 3.9, -11.5 + Math.sin(k + 0.5) * 3.9);
   }
   c.stroke();
+  // Majakka
+  const on = Math.floor(t / 0.34) % 2 === 1;
+  c.fillStyle = on ? "#ff9d1a" : "#7a4a0c";
+  c.beginPath();
+  c.roundRect(-44, -45.4, 5, 2.4, 0.9);
+  c.fill();
+  if (on) {
+    const g = c.createRadialGradient(-41.5, -44.2, 0, -41.5, -44.2, 8);
+    g.addColorStop(0, "rgba(255,150,30,0.55)");
+    g.addColorStop(1, "rgba(255,120,0,0)");
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(-41.5, -44.2, 8, 0, Math.PI * 2);
+    c.fill();
+  }
+  // Ilmavirta suuttimesta maata pitkin
+  c.strokeStyle = "rgba(255,255,255,0.4)";
+  c.lineWidth = 0.6;
+  c.beginPath();
+  for (let k = 0; k < 6; k++) {
+    const off = (t * 180 + k * 9) % 46;
+    const y = -0.8 - (k % 3) * 1.1 - off * 0.04;
+    c.moveTo(10 + off, y);
+    c.lineTo(15 + off, y - 0.2);
+  }
+  c.globalAlpha = 0.8;
+  c.stroke();
   c.globalAlpha = 1;
-  // Pyörät
-  drawWheel(c, -REAR, 3.6, a, "#c9cdd3");
-  drawWheel(c, -FRONT, 3.6, a, "#c9cdd3");
 }
 
 export default function Autumn() {
@@ -215,6 +333,17 @@ export default function Autumn() {
     const full = fullCanvas(cv, ctx, dpr);
     const st = createStage(dpr);
     const sprites = leafSprites(dpr);
+    // Traktorin runko piirretään kerran valmiiksi
+    const body = document.createElement("canvas");
+    {
+      const bc = body.getContext("2d");
+      body.width = Math.ceil(66 * K * dpr);
+      body.height = Math.ceil(48 * K * dpr);
+      if (bc) {
+        bc.setTransform(K * dpr, 0, 0, K * dpr, 54 * K * dpr, 46 * K * dpr);
+        drawTractorBody(bc);
+      }
+    }
 
     const falling: Falling[] = [];
     const rest: Rest[] = [];
@@ -404,7 +533,7 @@ export default function Autumn() {
           lc.translate(ox, oy);
           lc.rotate(ang);
           lc.scale(K, K);
-          drawBlower(lc, b.u / (3.6 * K), t);
+          drawTractor(lc, body, dpr, b.u / K, t);
           lc.restore();
         }
       }

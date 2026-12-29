@@ -1,29 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createStage, fullCanvas, SIDE, UP, DOWN } from "./barStage";
+import { createStage, fullCanvas, SIDE, UP } from "./barStage";
 
 /**
- * Kevät: kevyt kevätsade ja pääskyset. Pääskyset laskeutuvat yksitellen istumaan alapalkin päälle kuin
+ * Kevät: pääskyset. Pääskyset laskeutuvat yksitellen istumaan alapalkin päälle kuin
  * sähkölangalle, nokkivat ja heilauttavat pyrstöään. Nopea vieritys tai palkin napautus pelästyttää parven
- * lentoon; linnut palaavat hetken päästä. Sadepisarat roiskuvat palkista ja valuvat pyöristetyiltä reunoilta.
+ * lentoon; linnut palaavat hetken päästä.
  */
 
 const BIRDS = 4;
-const DROPS = 46;
 /** Linnun koko */
 const K = 1.25;
 
-type Drop = { x: number; y: number; v: number; len: number };
-type Splash = { x: number; y: number; vx: number; vy: number; life: number };
-type Drip = {
-  side: 0 | 1;
-  u: number;
-  v: number;
-  free: boolean;
-  x: number;
-  y: number;
-};
 type P = { x: number; y: number };
 type Bird = {
   state: "away" | "in" | "perch" | "out";
@@ -192,21 +181,9 @@ export default function Spring() {
     const ctx = cv?.getContext("2d");
     if (!cv || !ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let drops: Drop[] = [];
-    const mk = (top: boolean, w: number, h: number): Drop => ({
-      x: Math.random() * (w + 60),
-      y: top ? -20 - Math.random() * 40 : Math.random() * h,
-      v: 380 + Math.random() * 160,
-      len: 9 + Math.random() * 6,
-    });
-    const full = fullCanvas(cv, ctx, dpr, (w, h) => {
-      drops = Array.from({ length: DROPS }, () => mk(false, w, h));
-    });
+    const full = fullCanvas(cv, ctx, dpr);
     const st = createStage(dpr);
 
-    const splashes: Splash[] = [];
-    const drips: Drip[] = [];
-    const wet = [0, 0];
     const now0 = performance.now() / 1000;
     const birds: Bird[] = Array.from({ length: BIRDS }, (_, i) => ({
       state: "away",
@@ -292,99 +269,8 @@ export default function Spring() {
       if (dt > 0 && Math.abs(sy - lastY) / dt > 450) scare();
       lastY = sy;
 
-      // Sade
-      ctx.strokeStyle = "rgba(190,212,240,0.32)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let i = 0; i < drops.length; i++) {
-        const d = drops[i];
-        const py = d.y;
-        d.y += d.v * dt;
-        d.x -= d.v * 0.12 * dt;
-        if (onBar && rect && st && py < rect.top && d.y >= rect.top) {
-          const lx = d.x - rect.left;
-          if (lx > 0 && lx < st.bw) {
-            if (lx < st.inset || lx > st.bw - st.inset) {
-              wet[lx < st.bw / 2 ? 0 : 1] += 1;
-            } else if (Math.random() < 0.7) {
-              for (let k = 0; k < 2; k++)
-                splashes.push({
-                  x: lx,
-                  y: 0,
-                  vx: (Math.random() - 0.5) * 50,
-                  vy: -30 - Math.random() * 40,
-                  life: 0.35,
-                });
-            }
-            drops[i] = mk(true, w, h);
-            continue;
-          }
-        }
-        if (d.y > h + 20) drops[i] = mk(true, w, h);
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x + d.len * 0.12, d.y - d.len);
-      }
-      ctx.stroke();
-
-      if (onBar && rect && st && st.begin()) {
-        const lc = st.lc;
-        // Roiskeet
-        lc.fillStyle = "rgba(210,228,250,0.75)";
-        for (let i = splashes.length - 1; i >= 0; i--) {
-          const s = splashes[i];
-          s.life -= dt;
-          s.vy += 600 * dt;
-          s.x += s.vx * dt;
-          s.y += s.vy * dt;
-          if (s.life <= 0 || s.y > 0.5) {
-            splashes.splice(i, 1);
-            continue;
-          }
-          lc.beginPath();
-          lc.arc(SIDE + s.x, UP + s.y, 0.7, 0, 6.283);
-          lc.fill();
-        }
-        // Pyöristetyiltä reunoilta valuvat pisarat
-        const L1 = (Math.PI * st.R) / 2;
-        for (const s of [0, 1] as const) {
-          if (wet[s] >= 4 && drips.filter((d) => d.side === s).length < 2) {
-            wet[s] = 0;
-            drips.push({ side: s, u: L1 * 0.8, v: 4, free: false, x: 0, y: 0 });
-          }
-        }
-        for (let i = drips.length - 1; i >= 0; i--) {
-          const d = drips[i];
-          if (!d.free) {
-            d.v += 70 * dt;
-            d.u -= d.v * dt;
-            const p = st.pt(d.u);
-            d.x = d.side ? st.bw - p.x : p.x;
-            d.y = p.y;
-            // Pisara irtoaa, kun kaari kääntyy alapuolelle
-            if (d.u < -L1 * 0.3) d.free = true;
-          } else {
-            d.v += 700 * dt;
-            d.y += d.v * dt;
-            if (d.y > st.bh + DOWN) {
-              drips.splice(i, 1);
-              continue;
-            }
-          }
-          const n = st.pt(d.u);
-          const nx = ((d.side ? -1 : 1) * (n.x - st.R)) / st.R;
-          const ny = (n.y - st.R) / st.R;
-          const px = SIDE + d.x + (d.free ? 0 : nx * 1.2);
-          const py = UP + d.y + (d.free ? 0 : ny * 1.2);
-          lc.fillStyle = "rgba(205,225,250,0.85)";
-          lc.beginPath();
-          lc.ellipse(px, py, 1.3, d.free ? 2 : 1.4, 0, 0, 6.283);
-          lc.fill();
-          lc.fillStyle = "rgba(255,255,255,0.9)";
-          lc.beginPath();
-          lc.arc(px - 0.4, py - 0.5, 0.4, 0, 6.283);
-          lc.fill();
-        }
-      }
+      // Palkin pinta tyhjennetään joka ruudussa (pääskyset piirretään sille)
+      if (onBar && st) st.begin();
 
       // Pääskyset
       for (const b of birds) {
