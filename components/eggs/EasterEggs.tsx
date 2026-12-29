@@ -23,8 +23,7 @@ const WORD = "revontulet";
 const baseGlow: Record<Base, string> = {
   talvi: "radial-gradient(110% 60% at 50% -10%, rgba(170,200,255,0.07), transparent 72%)",
   kevat: "radial-gradient(110% 60% at 50% -10%, rgba(175,235,185,0.065), transparent 72%)",
-  kesa:
-    "radial-gradient(130% 50% at 50% -12%, rgba(255,190,110,0.17), rgba(255,150,90,0.07) 42%, transparent 72%), radial-gradient(70% 30% at 80% -5%, rgba(255,120,120,0.07), transparent 70%)",
+  kesa: "radial-gradient(110% 60% at 50% -10%, rgba(255,215,150,0.075), transparent 72%)",
   syksy: "radial-gradient(110% 60% at 50% -10%, rgba(255,150,70,0.075), transparent 72%)",
 };
 /** Juhlapäivien hehku ohittaa vuodenajan hehkun */

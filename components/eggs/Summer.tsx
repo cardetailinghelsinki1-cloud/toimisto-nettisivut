@@ -6,7 +6,7 @@ import { createStage, drawWheel, fullCanvas, lin, SIDE, UP, DOWN } from "./barSt
 /**
  * Kesä: alapalkin päälle kasvaa nurmikkoa ja voikukkia. Kun ruoho on tarpeeksi pitkää, robottiruohonleikkuri
  * ajaa palkin päästä päähän pyöristettyjä reunoja pitkin. Leikattu ruoho lentää silppuna, ja voikukkien
- * haituvat irtoavat leijumaan. Näytöllä leijailee välähteleviä tulikärpäsiä.
+ * haituvat irtoavat leijumaan. Voikukan haituvia leijuu koko näytöllä tuulen mukana.
  */
 
 const COL = 3;
@@ -35,8 +35,9 @@ type Seed = {
   vy: number;
   ph: number;
   life: number;
+  /** Koon indeksi (0–2) */
+  sc: number;
 };
-type Fly = { x: number; y: number; a: number; sp: number; on: number; next: number; dur: number };
 type Mower = { u: number; dir: 1 | -1 };
 
 /** Robottileikkuri: etupää (0,0), katse +x */
@@ -127,31 +128,82 @@ export default function Summer() {
     let mower: Mower | null = null;
     let nextDir: 1 | -1 = 1;
     let nextFlower = 3;
-    let nextSeed = 2;
-    // Tulikärpäset: leijailevat koko näytöllä ja välähtävät omaan tahtiinsa
-    const flies: Fly[] = Array.from({ length: 22 }, () => ({
-      x: Math.random(),
-      y: 0.12 + Math.random() * 0.8,
-      a: Math.random() * 6.3,
-      sp: 8 + Math.random() * 10,
-      on: 0,
-      next: performance.now() / 1000 + Math.random() * 3,
-      dur: 0.7,
-    }));
-    const glow = document.createElement("canvas");
-    glow.width = glow.height = 48;
+    // Haituva valmiiksi piirrettynä: hento hahtuvasäteikkö, varsi ja siemen
+    const SP = 40;
+    const seedImg = document.createElement("canvas");
+    seedImg.width = seedImg.height = SP * 2;
     {
-      const g = glow.getContext("2d");
+      const g = seedImg.getContext("2d");
       if (g) {
-        const r = g.createRadialGradient(24, 24, 0, 24, 24, 24);
-        r.addColorStop(0, "rgba(250,255,200,1)");
-        r.addColorStop(0.12, "rgba(225,255,130,0.95)");
-        r.addColorStop(0.35, "rgba(190,250,90,0.3)");
-        r.addColorStop(1, "rgba(180,240,80,0)");
-        g.fillStyle = r;
-        g.fillRect(0, 0, 48, 48);
+        g.scale(2, 2);
+        const cx = SP / 2;
+        const cy = SP * 0.34;
+        const halo = g.createRadialGradient(cx, cy, 0, cx, cy, 9);
+        halo.addColorStop(0, "rgba(255,255,255,0.22)");
+        halo.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = halo;
+        g.beginPath();
+        g.arc(cx, cy, 9, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = "rgba(255,255,255,0.8)";
+        g.lineWidth = 0.35;
+        g.beginPath();
+        for (let i = 0; i < 22; i++) {
+          const an = -Math.PI / 2 + (i / 21 - 0.5) * Math.PI * 1.25;
+          const L = 7 + (i % 3) * 0.6;
+          g.moveTo(cx, cy);
+          g.lineTo(cx + Math.cos(an) * L, cy + Math.sin(an) * L);
+        }
+        g.stroke();
+        g.fillStyle = "rgba(255,255,255,0.9)";
+        for (let i = 0; i < 22; i++) {
+          const an = -Math.PI / 2 + (i / 21 - 0.5) * Math.PI * 1.25;
+          const L = 7 + (i % 3) * 0.6;
+          g.beginPath();
+          g.arc(cx + Math.cos(an) * L, cy + Math.sin(an) * L, 0.45, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.strokeStyle = "rgba(240,240,230,0.85)";
+        g.lineWidth = 0.4;
+        g.beginPath();
+        g.moveTo(cx, cy);
+        g.lineTo(cx, cy + 8);
+        g.stroke();
+        g.fillStyle = "#b08a52";
+        g.beginPath();
+        g.ellipse(cx, cy + 9.6, 0.7, 1.8, 0, 0, Math.PI * 2);
+        g.fill();
       }
     }
+    // Valmiit kuvat kolmessa koossa ja yhdeksässä kulmassa: ruudussa vain kopioidaan, ei käännetä eikä skaalata
+    const SIZES = [0.75, 1.0, 1.3];
+    const ANG = 9;
+    const variants = SIZES.map((sc) =>
+      Array.from({ length: ANG }, (_, k) => {
+        const rot = (k / (ANG - 1) - 0.5) * 0.9;
+        const n = Math.ceil(SP * sc * dpr);
+        const c = document.createElement("canvas");
+        c.width = c.height = n;
+        const g = c.getContext("2d");
+        if (g) {
+          g.translate(n / 2, n * 0.34);
+          g.rotate(rot);
+          g.drawImage(seedImg, -n / 2, -n * 0.34, n, n);
+        }
+        return c;
+      }),
+    );
+    const AMBIENT = 22;
+    const mkSeed = (w: number, h: number, init: boolean): Seed => ({
+      x: init ? Math.random() * w : -20 - Math.random() * 30,
+      y: h * (0.08 + Math.random() * 0.85),
+      vx: 14 + Math.random() * 16,
+      vy: -3 - Math.random() * 5,
+      ph: Math.random() * 6.3,
+      life: 1e9,
+      sc: Math.floor(Math.random() * 3),
+    });
+    let ambient = 0;
 
     const ensure = () => {
       if (!st) return;
@@ -176,6 +228,7 @@ export default function Summer() {
           vy: -10 - Math.random() * 18,
           ph: Math.random() * 6,
           life: 7 + Math.random() * 4,
+          sc: Math.floor(Math.random() * 2),
         });
     };
 
@@ -195,19 +248,13 @@ export default function Summer() {
       const onBar = !!rect && rect.width > 80 && !!st;
       const wind = Math.sin(t * 0.7) * 0.6 + Math.sin(t * 1.9) * 0.4;
 
-      // Haituvia leijuu ajoittain myös ilman palkkia
-      nextSeed -= dt;
-      if (nextSeed <= 0) {
-        nextSeed = 3 + Math.random() * 4;
-        if (seeds.length < 60)
-          seeds.push({
-            x: -10,
-            y: h * (0.3 + Math.random() * 0.5),
-            vx: 18 + Math.random() * 18,
-            vy: -4 - Math.random() * 6,
-            ph: Math.random() * 6,
-            life: 30,
-          });
+      // Haituvia leijuu jatkuvasti koko näytöllä tuulen mukana
+      if (ambient < AMBIENT && w > 0) {
+        const init = ambient === 0;
+        while (ambient < AMBIENT) {
+          seeds.push(mkSeed(w, h, init));
+          ambient++;
+        }
       }
 
       if (onBar && rect && st && st.begin()) {
@@ -411,57 +458,27 @@ export default function Summer() {
       }
 
       // Haituvat (koko näytöllä)
-      ctx.strokeStyle = "rgba(255,255,255,0.7)";
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.lineWidth = 0.5;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       for (let i = seeds.length - 1; i >= 0; i--) {
         const s = seeds[i];
         s.life -= dt;
         s.vx += (wind * 14 - (s.vx - 20) * 0.3) * dt;
-        s.vy += (-6 - s.vy) * 0.4 * dt;
-        s.x += (s.vx + Math.sin(t * 2 + s.ph) * 8) * dt;
-        s.y += (s.vy + Math.cos(t * 1.7 + s.ph) * 6) * dt;
-        if (s.life <= 0 || s.x > w + 20 || s.y < -20) {
+        s.vy += (-4 - s.vy) * 0.4 * dt;
+        s.x += (s.vx + Math.sin(t * 1.3 + s.ph) * 9) * dt;
+        s.y += (s.vy + Math.cos(t * 1.1 + s.ph) * 7) * dt;
+        const amb = s.life > 1e8;
+        if (s.life <= 0 || s.x > w + 30 || s.y < -30) {
           seeds.splice(i, 1);
+          if (amb) ambient--;
           continue;
         }
-        ctx.globalAlpha = Math.min(1, s.life / 1.5) * 0.9;
-        ctx.beginPath();
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(s.x, s.y + 3);
-        for (let p = 0; p < 6; p++) {
-          const an = -Math.PI / 2 + (p - 2.5) * 0.35;
-          ctx.moveTo(s.x, s.y);
-          ctx.lineTo(s.x + Math.cos(an) * 2.6, s.y + Math.sin(an) * 2.6);
-        }
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(s.x, s.y + 3.2, 0.6, 0, 6.283);
-        ctx.fill();
+        ctx.globalAlpha = Math.min(1, s.life / 1.5) * (0.6 + 0.15 * s.sc);
+        const rot = Math.sin(t * 1.6 + s.ph) * 0.35 + (s.vx - 20) * 0.01;
+        const k = Math.max(0, Math.min(ANG - 1, Math.round((rot / 0.9 + 0.5) * (ANG - 1))));
+        const img = variants[s.sc][k];
+        ctx.drawImage(img, Math.round(s.x * dpr - img.width / 2), Math.round(s.y * dpr - img.height * 0.34));
       }
-      ctx.globalAlpha = 1;
-
-      // Tulikärpäset
-      for (const f of flies) {
-        f.a += (Math.random() - 0.5) * 3 * dt;
-        f.x += (Math.cos(f.a) * f.sp * dt) / w;
-        f.y += (Math.sin(f.a) * f.sp * 0.6 * dt) / h;
-        if (f.x < -0.03) f.x = 1.03;
-        if (f.x > 1.03) f.x = -0.03;
-        if (f.y < 0.1 || f.y > 0.93) f.a = -f.a;
-        f.y = Math.min(0.93, Math.max(0.1, f.y));
-        if (t > f.next) {
-          f.on = t;
-          f.dur = 0.5 + Math.random() * 0.5;
-          f.next = t + f.dur + 0.8 + Math.random() * 1.8;
-        }
-        const k = (t - f.on) / f.dur;
-        if (k < 0 || k > 1) continue;
-        const b = Math.sin(k * Math.PI) ** 2;
-        const s = 9 + b * 9;
-        ctx.globalAlpha = b;
-        ctx.drawImage(glow, f.x * w - s / 2, f.y * h - s / 2, s, s);
-      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
 
       raf = requestAnimationFrame(frame);
