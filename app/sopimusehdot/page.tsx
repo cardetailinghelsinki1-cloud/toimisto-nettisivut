@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 // [TÄYDENNÄ] Ehdot ovat luonnos. Tarkista ne ennen käyttöönottoa, mieluiten juristin kanssa.
-const updated = "25.12.2026";
+const updated = "29.12.2026";
 
 const blocks: LegalBlock[] = [
   {
@@ -162,12 +162,28 @@ const blocks: LegalBlock[] = [
     ),
   },
   {
-    title: "Sopimuskausi, uusiutuminen ja irtisanominen",
+    title: "Sopimuskausi, paketin vaihtaminen ja irtisanominen",
     body: (
       <>
         <p>
           Sopimus on voimassa valitun laskutusjakson kerrallaan: vuosimaksussa vuoden ja kuukausimaksussa kuukauden kerrallaan
           sivuston julkaisupäivästä alkaen. Sopimus uusiutuu automaattisesti seuraavalle samanpituiselle jaksolle, ellei asiakas irtisano sitä.
+        </p>
+        <p>
+          Asiakas voi vaihtaa laajempaan pakettiin milloin tahansa ilmoittamalla siitä kirjallisesti, esimerkiksi sähköpostitse.
+          Uuden paketin sisältöjen käyttöönotto, kuten kuvaukset, uudet sivut, kieliversio tai brändi-ilme, vaatii suunnittelua ja
+          toteutusta, ja yhtiö kertoo vaihdon yhteydessä arvion sen aikataulusta. Laajemman paketin hinta laskutetaan siitä alkaen,
+          kun uuden paketin mukainen sivusto on julkaistu; siihen asti laskutetaan aiemman paketin hinnan mukaan. Vuosimaksussa
+          laskutetaan pakettien hintaero kuluvan vuoden jäljellä olevalta ajalta, eikä sopimuskauden päättymispäivä muutu.
+        </p>
+        <p>
+          Suppeampaan pakettiin vaihtaminen tulee voimaan seuraavan laskutusjakson alusta, kun siitä ilmoitetaan kirjallisesti ennen
+          jakson alkua. Yhtiö muokkaa sivuston uuden paketin mukaiseksi, ja sivut tai toiminnot, jotka eivät sisälly suppeampaan
+          pakettiin, poistetaan tai yhdistetään yhdessä sovitulla tavalla. Muokkaukseen voi kulua aikaa, ja siihen asti sivusto
+          pysyy käytössä entisellään ilman lisämaksua. Yhtiön aiemmin kuvaamia kuvia ja videoita voidaan käyttää sivustolla edelleen.
+        </p>
+        <p>
+          Paketin vaihtaminen ei katkaise asiakkuutta, joten se ei vaikuta kohdassa 8 tarkoitetun asiakkuuden keston laskemiseen.
         </p>
         <p>
           Asiakas voi irtisanoa sopimuksen milloin tahansa ilmoittamalla siitä kirjallisesti, esimerkiksi sähköpostitse, ennen

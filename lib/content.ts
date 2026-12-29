@@ -52,6 +52,10 @@ export const faqs: FaqItem[] = [
     a: "Vuosimaksulla hoidamme sivujasi vuoden maksupäivästä alkaen, kuukausimaksulla kuukauden kerrallaan. Tilaus uusiutuu automaattisesti, ja voit perua sen milloin tahansa ennen seuraavan jakson alkua. Aloitusmaksua ei ole.",
   },
   {
+    q: "Voiko pakettia vaihtaa myöhemmin?",
+    a: "Voi. Laajempaan pakettiin voit siirtyä milloin tahansa. Uuden paketin sisällöt, kuten kuvaukset, uudet sivut tai kieliversio, vaativat suunnittelua ja toteutusta, joten kerromme vaihdon yhteydessä arvion aikataulusta. Uutta hintaa laskutetaan vasta, kun uuden paketin mukaiset sivut on julkaistu. Suppeampaan pakettiin voit vaihtaa seuraavan laskutusjakson alusta, ja muokkaamme sivut sen sisällön mukaisiksi yhdessä sopien.",
+  },
+  {
     q: "Mitä sivuilleni tapahtuu, jos lopetan?",
     a: "Verkkotunnus on sinun nimissäsi, joten se jää sinulle, ja autamme sen siirrossa. Saat myös toimittamasi tekstit, kuvat ja logot takaisin maksutta. Itse sivusto on meidän tuottamamme, joten se poistetaan käytöstä sopimuksen päättyessä. Säilytämme siitä varmuuskopion 30 päivää, joten voit vielä palata ilman uutta suunnittelua. Jos asiakkuutesi on kestänyt vähintään 12 kuukautta, saat pitää kuvaamamme kuvat ja videot pysyvästi omaan käyttöösi.",
   },
