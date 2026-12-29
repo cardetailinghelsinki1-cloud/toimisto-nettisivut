@@ -10,15 +10,25 @@ export function useDeviceTier() {
   const reduced = false;
   const [webgl, setWebgl] = useState(true);
   const [small, setSmall] = useState(false);
+  // Ohjelmallinen 3D (ei näytönohjainta, esim. palvelimella ajettavat nopeustestit): raskas 3D odottaa ensimmäistä liikettä
+  const [software, setSoftware] = useState(false);
 
   useEffect(() => {
     const nav = navigator as Navigator & { deviceMemory?: number };
     const isSmall = window.matchMedia("(max-width: 767px)").matches;
     const weak = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
     let ok = true;
+    let soft = false;
     try {
       const c = document.createElement("canvas");
-      ok = !!(c.getContext("webgl2") || c.getContext("webgl"));
+      const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+      ok = !!gl;
+      if (gl) {
+        const info = gl.getExtension("WEBGL_debug_renderer_info");
+        const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
+        soft = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      }
     } catch {
       ok = false;
     }
@@ -26,10 +36,11 @@ export function useDeviceTier() {
     setTier(isSmall || weak ? "low" : "high");
     setSmall(isSmall);
     setWebgl(ok);
+    setSoftware(soft);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  return { tier, reduced, webgl, small };
+  return { tier, reduced, webgl, small, software };
 }
 
 const INPUT_EVENTS = ["pointerdown", "pointermove", "touchstart", "wheel", "scroll", "keydown"] as const;

@@ -12,12 +12,14 @@ const HeroGlass = dynamic(() => import("@/components/three/HeroGlass"), { ssr: f
  * Alasivujen heron tausta ja 3D-lasitimantti:
  * ajelehtivat valoläiskät, pistekenttä timantin ympärillä, hiirtä seuraava valokeila,
  * latauksen valopyyhkäisy sekä WebGL-timantti kiertoratoineen.
- * Raskas 3D-timantti käynnistyy vasta kävijän ensimmäisestä liikkeestä (kosketus, vieritys, hiiri); siihen asti
- * näkyy kevyt, samaa tahtia pyörivä timanttikuva, josta 3D jatkaa saumattomasti.
+ * Laitteilla, joissa on näytönohjain, 3D-timantti käynnistyy heti. Ilman näytönohjainta (ohjelmallinen 3D)
+ * se käynnistyy vasta kävijän ensimmäisestä liikkeestä, ja siihen asti näkyy kevyt pyörivä timanttikuva.
  */
 export default function HeroArt() {
-  const { tier, reduced, webgl, small } = useDeviceTier();
-  const ready = useIdleMount(150, true);
+  const { tier, reduced, webgl, small, software } = useDeviceTier();
+  const idle = useIdleMount(150);
+  const afterInput = useIdleMount(150, true);
+  const ready = software ? afterInput : idle;
   const [shown, setShown] = useState(false);
   const spinFrom = useRef<number | null>(null);
   const onSpin = useCallback((t: number | null) => {
@@ -28,11 +30,11 @@ export default function HeroArt() {
   const gateDone = useRef<(() => void) | null>(null);
   // 3D-timantti käynnistyy vasta latausruudun jälkeen; jos latausruutu on silti vielä näkyvissä, se odottaa ensimmäisiä ruutuja
   useEffect(() => {
-    if (!tier || !webgl || !ready || gateDone.current) return;
+    if (!tier || !webgl || (software && !ready) || gateDone.current) return;
     gateDone.current = loadGate.expect();
     const safety = setTimeout(() => gateDone.current?.(), 7000);
     return () => clearTimeout(safety);
-  }, [tier, webgl, ready]);
+  }, [tier, webgl, software, ready]);
 
   // Hiirtä seuraava valokeila: päivitetään CSS-muuttujia suoraan ilman uudelleenpiirtoa
   useEffect(() => {
@@ -77,7 +79,7 @@ export default function HeroArt() {
           aria-hidden
           className="pointer-events-none absolute isolate will-change-transform right-[-22vw] top-[calc(var(--nav-h)-6vh)] h-[92vw] w-[92vw] opacity-70 md:right-[-6vw] md:top-[calc(var(--nav-h)-10vh)] md:h-[min(64vw,58rem)] md:w-[min(64vw,58rem)] md:opacity-100"
         >
-          <GemPoster small={small} still={reduced} hidden={shown} onSpin={onSpin} />
+          {(software || !webgl) && <GemPoster small={small} still={reduced} hidden={shown} onSpin={onSpin} />}
           {webgl && ready && <HeroGlass tier={tier} still={reduced} spinFrom={spinFrom} onShown={onShown} onReady={() => gateDone.current?.()} />}
         </div>
       )}
