@@ -15,6 +15,8 @@ export type TunnelState = {
   py: number;
   /** Hetki (performance.now), jolloin WebGL-tunneli tuli näkyviin; ennen sitä seinät pysyvät paikallaan julistekuvan kanssa samassa asennossa */
   revealedAt?: number;
+  /** Pyörivän tunnelikuvan kesto sekunteina 3D:n tullessa näkyviin: renkaat jatkavat samoista asennoista täydellä vauhdilla */
+  spinOffset?: number;
 };
 
 export type Tier = "low" | "high";
@@ -115,6 +117,7 @@ function Panels({ tier, images, state, still }: Omit<Props, "onReady" | "active"
   const cfg = CONFIG[tier];
   const textures = useTexture(images);
   const rings = useRef<THREE.Group[]>([]);
+  const synced = useRef(false);
 
   useMemo(() => {
     textures.forEach((t) => {
@@ -166,10 +169,14 @@ function Panels({ tier, images, state, still }: Omit<Props, "onReady" | "active"
     const p = state.current?.progress ?? 0;
     // Pyöriminen alkaa vasta näkyviin tultua ja kiihtyy pehmeästi täyteen vauhtiin
     const at = state.current?.revealedAt;
-    const spin = at === undefined ? 0 : smooth(0, 1.2, (performance.now() - at) / 1000);
+    const off = state.current?.spinOffset;
+    const spin = at === undefined ? 0 : off !== undefined ? 1 : smooth(0, 1.2, (performance.now() - at) / 1000);
+    const catchUp = at !== undefined && off !== undefined && !synced.current;
+    if (catchUp) synced.current = true;
     rings.current.forEach((g, i) => {
       if (!g) return;
       const dir = i % 2 === 0 ? 1 : -1;
+      if (catchUp) g.rotation.z += dir * off * 0.045;
       // Hidas pyöriminen + skrollin vauhdittama kierto
       g.rotation.z += still ? 0 : dir * dt * 0.045 * spin;
       g.rotation.z += still ? 0 : dir * (p - (g.userData.lastP ?? p)) * 1.2;

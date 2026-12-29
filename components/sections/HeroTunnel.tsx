@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -13,6 +13,7 @@ import { useScrollSteps } from "@/hooks/useScrollSteps";
 import { TUNNEL, smooth } from "@/lib/tunnel";
 import { loadGate } from "@/lib/loadGate";
 import MagneticButton from "@/components/ui/MagneticButton";
+import TunnelPoster from "@/components/sections/TunnelPoster";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -85,6 +86,10 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
   const bar = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const splits = useRef(new Map<HTMLElement, HTMLElement[]>());
+  const posterStart = useRef<number | null>(null);
+  const onPosterSpin = useCallback((t: number | null) => {
+    posterStart.current = t;
+  }, []);
 
   // Hiiren parallaksi
   useEffect(() => {
@@ -236,11 +241,11 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
     // seuraava osio nousee tunnelin päälle jo häivytyksen aikana eikä väliin jää mustaa.
     <section ref={section} aria-label="Esittely" className="relative -mb-[36vh] h-[620vh] md:-mb-[43vh] md:h-[720vh]">
       <div className="sticky top-0 h-dvh overflow-hidden">
-        {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu.
-            Kuva hengittää hitaasti syvemmälle ja sen päällä kiertää valokeila, kunnes oikea 3D-tunneli liukuu esiin. */}
+        {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu. Kun sivu on
+            ladattu, sen tilalle tulee renkaittain pyörivä versio, kunnes oikea 3D-tunneli jatkaa samoista asennoista. */}
         <div aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : ""}`}>
-          <div className={`hero-poster absolute inset-0 ${ready ? "" : "hero-poster-live"}`} />
-          <div className={`hero-poster-sweep ${ready ? "" : "hero-poster-sweep-live"}`} />
+          <div className="hero-poster absolute inset-0" />
+          <TunnelPoster variant={tier ? (small ? "low" : tier === "low" ? "mid" : "high") : null} hidden={ready} onSpin={onPosterSpin} />
         </div>
 
         {showCanvas && (
@@ -255,6 +260,9 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
               active={active}
               onReady={() => {
                 gateDone.current?.();
+                // 3D jatkaa pyörivän tunnelikuvan renkaiden asennoista
+                const at = posterStart.current;
+                if (at !== null) state.current.spinOffset = (performance.now() - at) / 1000;
                 state.current.revealedAt = performance.now();
                 setReady(true);
               }}

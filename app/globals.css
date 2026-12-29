@@ -365,42 +365,6 @@ html:not([data-navigated]) .page-enter {
     background-image: url("/media/hero-poster-sm.webp");
   }
 }
-/* Liikkuva tunnelikuva ennen 3D:tä: pelkkiä siirtoja, jotka näytönohjain hoitaa */
-.hero-poster-live {
-  animation: hero-poster-breathe 9s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@keyframes hero-poster-breathe {
-  from { transform: scale(1); }
-  to { transform: scale(1.045); }
-}
-.hero-poster-sweep {
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  width: 260vmax;
-  height: 260vmax;
-  margin: -130vmax 0 0 -130vmax;
-  pointer-events: none;
-  opacity: 0;
-  background: repeating-conic-gradient(from 0deg, rgb(255 255 255 / 0.05) 0 14deg, transparent 22deg 60deg);
-  mask-image: radial-gradient(circle, transparent 4%, #000 14%, #000 40%, transparent 60%);
-  -webkit-mask-image: radial-gradient(circle, transparent 4%, #000 14%, #000 40%, transparent 60%);
-}
-.hero-poster-sweep-live {
-  opacity: 1;
-  animation: hero-poster-spin 70s linear infinite;
-  will-change: transform;
-}
-@keyframes hero-poster-spin {
-  to { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-poster-live,
-  .hero-poster-sweep-live {
-    animation: none;
-  }
-}
 @keyframes scrollhint {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
