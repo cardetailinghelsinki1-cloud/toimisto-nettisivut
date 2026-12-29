@@ -6,7 +6,7 @@ import { createStage, drawWheel, fullCanvas, lin, SIDE, UP, DOWN } from "./barSt
 /**
  * Kesä: alapalkin päälle kasvaa nurmikkoa ja voikukkia. Kun ruoho on tarpeeksi pitkää, robottiruohonleikkuri
  * ajaa palkin päästä päähän pyöristettyjä reunoja pitkin. Leikattu ruoho lentää silppuna, ja voikukkien
- * haituvat irtoavat leijumaan. Voikukan haituvia leijuu koko näytöllä tuulen mukana.
+ * haituvat irtoavat leijumaan. Kesäperhoset lepattavat näytöllä ja käyvät istumassa voikukissa.
  */
 
 const COL = 3;
@@ -27,7 +27,115 @@ type Clip = {
   life: number;
   rest: boolean;
 };
-type Flower = { x: number; h: number; age: number };
+type Flower = { x: number; h: number; age: number; hx: number; hy: number };
+type Fly = {
+  sp: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  ph: number;
+  state: "fly" | "land" | "sit";
+  target: Flower | null;
+  until: number;
+  wx: number;
+  wy: number;
+};
+
+/** Kesäperhoset ylhäältä katsottuna: siivet oikealle puolelle, ruumis x = 0, pää ylöspäin */
+const SPECIES = [
+  // Sitruunaperhonen
+  { fore: "#f6e45a", hind: "#efd94a", edge: "#c9b23a", spot: "#e88a2a", band: null, tip: null, body: "#4a4420" },
+  // Nokkosperhonen
+  { fore: "#e8692c", hind: "#d9572a", edge: "#2a1a14", spot: "#1a1410", band: null, tip: "#f1e6c8", body: "#2a1e18" },
+  // Amiraali
+  { fore: "#1d1a1c", hind: "#211d20", edge: "#0e0c0d", spot: null, band: "#e8452c", tip: "#f2efe8", body: "#151214" },
+];
+function wingSprite(sp: (typeof SPECIES)[number], dpr: number) {
+  const S = 14;
+  const c = document.createElement("canvas");
+  c.width = Math.ceil(S * dpr);
+  c.height = Math.ceil(S * 2 * dpr);
+  const g = c.getContext("2d");
+  if (!g) return c;
+  g.setTransform(dpr, 0, 0, dpr, 0, S * dpr);
+  // Takasiipi
+  g.fillStyle = sp.hind;
+  g.beginPath();
+  g.moveTo(0.4, 0.5);
+  g.bezierCurveTo(5, 0, 10, 2.5, 9.5, 6);
+  g.bezierCurveTo(9, 9.5, 4.5, 10.5, 1.2, 7);
+  g.closePath();
+  g.fill();
+  // Etusiipi
+  g.fillStyle = sp.fore;
+  g.beginPath();
+  g.moveTo(0.4, 0.8);
+  g.bezierCurveTo(2, -4, 8, -10, 12.5, -10);
+  g.bezierCurveTo(13.5, -6, 11, -1, 7, 1.2);
+  g.bezierCurveTo(4.5, 2, 2, 1.8, 0.4, 0.8);
+  g.closePath();
+  g.fill();
+  if (sp.band) {
+    g.strokeStyle = sp.band;
+    g.lineWidth = 1.7;
+    g.beginPath();
+    g.moveTo(4.5, -6.2);
+    g.quadraticCurveTo(8, -3.5, 10, -0.2);
+    g.stroke();
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(3.5, 8.6);
+    g.quadraticCurveTo(8, 8.4, 9.2, 5);
+    g.stroke();
+  }
+  if (sp.spot) {
+    g.fillStyle = sp.spot;
+    const spots = sp.tip
+      ? [
+          [5, -4, 1.1],
+          [7.6, -6.4, 0.9],
+          [4, -1, 0.8],
+        ]
+      : [
+          [6.5, -4.5, 0.7],
+          [5, 4.5, 0.6],
+        ];
+    for (const [x, y, r] of spots) {
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  if (sp.tip) {
+    g.fillStyle = sp.tip;
+    for (const [x, y] of [
+      [11.2, -8.6],
+      [10, -7.6],
+      [11.9, -6.8],
+    ]) {
+      g.beginPath();
+      g.arc(x, y, 0.5, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  // Reunat ja juurivarjo
+  g.strokeStyle = sp.edge;
+  g.lineWidth = 0.5;
+  g.beginPath();
+  g.moveTo(12.5, -10);
+  g.bezierCurveTo(13.5, -6, 11, -1, 7, 1.2);
+  g.moveTo(9.5, 6);
+  g.bezierCurveTo(9, 9.5, 4.5, 10.5, 1.2, 7);
+  g.stroke();
+  const root = g.createRadialGradient(0, 0.5, 0, 0, 0.5, 5);
+  root.addColorStop(0, "rgba(0,0,0,0.35)");
+  root.addColorStop(1, "rgba(0,0,0,0)");
+  g.globalCompositeOperation = "source-atop";
+  g.fillStyle = root;
+  g.fillRect(0, -10, 6, 20);
+  return c;
+}
 type Seed = {
   x: number;
   y: number;
@@ -193,17 +301,6 @@ export default function Summer() {
         return c;
       }),
     );
-    const AMBIENT = 22;
-    const mkSeed = (w: number, h: number, init: boolean): Seed => ({
-      x: init ? Math.random() * w : -20 - Math.random() * 30,
-      y: h * (0.08 + Math.random() * 0.85),
-      vx: 14 + Math.random() * 16,
-      vy: -3 - Math.random() * 5,
-      ph: Math.random() * 6.3,
-      life: 1e9,
-      sc: Math.floor(Math.random() * 3),
-    });
-    let ambient = 0;
 
     const ensure = () => {
       if (!st) return;
@@ -218,6 +315,22 @@ export default function Summer() {
         maxG[i] = 6 + Math.random() * 3.5;
       }
     };
+    // Kesäperhoset
+    const wings = SPECIES.map((sp) => wingSprite(sp, dpr));
+    const now0 = performance.now() / 1000;
+    const flies: Fly[] = [0, 1, 2, 0].map((sp, i) => ({
+      sp,
+      x: -30,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      ph: Math.random() * 6.3,
+      state: "fly",
+      target: null,
+      until: now0 + 1 + i * 2.5,
+      wx: 0,
+      wy: 0,
+    }));
     const flat = (x: number) => !!st && x > st.inset + 2 && x < st.bw - st.inset - 2;
     const releaseSeeds = (sx: number, sy: number, n: number) => {
       for (let k = 0; k < n && seeds.length < 60; k++)
@@ -248,15 +361,6 @@ export default function Summer() {
       const onBar = !!rect && rect.width > 80 && !!st;
       const wind = Math.sin(t * 0.7) * 0.6 + Math.sin(t * 1.9) * 0.4;
 
-      // Haituvia leijuu jatkuvasti koko näytöllä tuulen mukana
-      if (ambient < AMBIENT && w > 0) {
-        const init = ambient === 0;
-        while (ambient < AMBIENT) {
-          seeds.push(mkSeed(w, h, init));
-          ambient++;
-        }
-      }
-
       if (onBar && rect && st && st.begin()) {
         ensure();
         const lc = st.lc;
@@ -278,6 +382,8 @@ export default function Summer() {
               x: st.inset + 10 + Math.random() * (st.bw - 2 * st.inset - 20),
               h: 0,
               age: 0,
+              hx: 0,
+              hy: 0,
             });
         }
         if (!mower && cnt && sum / cnt > MOW_AT) {
@@ -374,6 +480,8 @@ export default function Summer() {
           const x = SIDE + fl.x;
           const tx = x + sw;
           const ty = UP - fl.h;
+          fl.hx = tx - SIDE;
+          fl.hy = ty - UP;
           lc.strokeStyle = "#4d8f2f";
           lc.lineWidth = 0.9;
           lc.beginPath();
@@ -466,10 +574,8 @@ export default function Summer() {
         s.vy += (-4 - s.vy) * 0.4 * dt;
         s.x += (s.vx + Math.sin(t * 1.3 + s.ph) * 9) * dt;
         s.y += (s.vy + Math.cos(t * 1.1 + s.ph) * 7) * dt;
-        const amb = s.life > 1e8;
         if (s.life <= 0 || s.x > w + 30 || s.y < -30) {
           seeds.splice(i, 1);
-          if (amb) ambient--;
           continue;
         }
         ctx.globalAlpha = Math.min(1, s.life / 1.5) * (0.6 + 0.15 * s.sc);
@@ -478,8 +584,95 @@ export default function Summer() {
         const img = variants[s.sc][k];
         ctx.drawImage(img, Math.round(s.x * dpr - img.width / 2), Math.round(s.y * dpr - img.height * 0.34));
       }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
+
+      // Kesäperhoset: lepattavat näytöllä ja käyvät istumassa palkin keltaisissa voikukissa
+      const bloom = (fl: Flower | null) => !!fl && flowers.includes(fl) && fl.age > 4 && fl.age < 16;
+      for (const f of flies) {
+        if (f.state === "fly" && f.x < -20) {
+          if (t < f.until || w === 0) continue;
+          f.x = Math.random() < 0.5 ? -15 : w + 15;
+          f.y = h * (0.2 + Math.random() * 0.5);
+          f.wx = w * (0.15 + Math.random() * 0.7);
+          f.wy = h * (0.15 + Math.random() * 0.65);
+        }
+        if (f.state === "fly" && (Math.hypot(f.wx - f.x, f.wy - f.y) < 30 || Math.random() < 0.004)) {
+          // Uusi kohde: välillä keltainen voikukka palkilla
+          const open = flowers.filter((fl) => bloom(fl) && !flies.some((o) => o !== f && o.target === fl));
+          if (onBar && open.length && Math.random() < 0.45) {
+            f.target = open[(Math.random() * open.length) | 0];
+            f.state = "land";
+          } else {
+            f.wx = w * (0.1 + Math.random() * 0.8);
+            f.wy = h * (0.12 + Math.random() * 0.68);
+          }
+        }
+        let tx = f.wx;
+        let ty = f.wy;
+        if (f.state !== "fly") {
+          if (!rect || !bloom(f.target) || (f.state === "sit" && t > f.until)) {
+            f.state = "fly";
+            f.target = null;
+            f.vy = -40;
+            f.wx = w * (0.1 + Math.random() * 0.8);
+            f.wy = h * (0.15 + Math.random() * 0.5);
+            tx = f.wx;
+            ty = f.wy;
+          } else if (f.target) {
+            tx = rect.left + f.target.hx;
+            ty = rect.top + f.target.hy - 2.5;
+          }
+        }
+        if (f.state === "sit") {
+          f.x = tx;
+          f.y = ty;
+          f.vx = f.vy = 0;
+        } else {
+          // Lepattava lento: ohjaus kohti kohdetta ja epäsäännöllinen pomppiminen
+          const dx = tx - f.x;
+          const dy = ty - f.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const v = f.state === "land" ? Math.min(70, 20 + d) : 55;
+          f.vx += ((dx / d) * v - f.vx) * 2.2 * dt;
+          f.vy += ((dy / d) * v - f.vy) * 2.2 * dt + (f.state === "land" && d < 40 ? 0 : Math.sin(t * 7 + f.ph) * 160 * dt);
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          if (f.state === "land" && d < 3) {
+            f.state = "sit";
+            f.until = t + 3 + Math.random() * 4;
+          }
+        }
+        // Siipien asento: lennossa nopea lyönti, istuessa hidas avautuminen
+        const flap = f.state === "sit" ? 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.8 + f.ph)) : 0.15 + 0.85 * Math.abs(Math.sin(t * 13 + f.ph));
+        const ang = f.state === "sit" ? 0 : Math.atan2(f.vy, f.vx) + Math.PI / 2;
+        const img = wings[f.sp];
+        const sc = 1.05;
+        const co = Math.cos(ang) * dpr * sc;
+        const si = Math.sin(ang) * dpr * sc;
+        const W = img.width / dpr;
+        const H = img.height / dpr;
+        for (const side of [1, -1]) {
+          const k = side * flap;
+          ctx.setTransform(co * k, si * k, -si, co, f.x * dpr, f.y * dpr);
+          ctx.drawImage(img, 0, -H / 2, W, H);
+        }
+        // Ruumis ja tuntosarvet
+        const sp = SPECIES[f.sp];
+        ctx.setTransform(co, si, -si, co, f.x * dpr, f.y * dpr);
+        ctx.fillStyle = sp.body;
+        ctx.beginPath();
+        ctx.ellipse(0, 1.5, 0.9, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = sp.body;
+        ctx.lineWidth = 0.4;
+        ctx.beginPath();
+        ctx.moveTo(-0.3, -3.2);
+        ctx.lineTo(-2, -7);
+        ctx.moveTo(0.3, -3.2);
+        ctx.lineTo(2, -7);
+        ctx.stroke();
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       raf = requestAnimationFrame(frame);
     };
