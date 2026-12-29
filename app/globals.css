@@ -294,7 +294,7 @@ html.lenis body {
     position: relative;
     z-index: 1;
   }
-  ul:has(> .faq-item:hover) > .faq-item:not(:hover) {
+  :has(> .faq-item:hover) > .faq-item:not(:hover) {
     opacity: 0.55;
   }
 }

@@ -131,10 +131,10 @@ export default async function Page({ params }: PageProps<"/tietopankki/[slug]">)
                 </h2>
                 <RowReveal className="mt-8 border-t border-line">
                   {a.faq.map((f) => (
-                    <details key={f.q} className="group border-b border-line">
+                    <details key={f.q} className="faq-item group border-b border-line">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.1rem] [&::-webkit-details-marker]:hidden">
-                        {f.q}
-                        <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong">
+                        <span className="transition-colors group-hover:text-silver">{f.q}</span>
+                        <span aria-hidden className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong transition-colors group-hover:border-fg">
                           <span className="absolute h-px w-3 bg-fg" />
                           <span className="absolute h-px w-3 rotate-90 bg-fg transition-transform duration-500 group-open:rotate-0" />
                         </span>
