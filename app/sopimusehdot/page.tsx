@@ -105,6 +105,12 @@ const blocks: LegalBlock[] = [
           Asiakas voi halutessaan pyytää minkä tahansa muutoksen nähtäväkseen ennen julkaisua.
         </p>
         <p>
+          Pienet muutokset julkaistaan asiakkaan pyynnöstä, ja pyyntö katsotaan hyväksynnäksi. Yhtiön omasta aloitteestaan
+          ehdottamat sisällölliset muutokset, kuten konversio-optimointiin tai raportointiin perustuvat parannukset, julkaistaan vasta
+          asiakkaan hyväksynnän jälkeen. Sisältöön vaikuttamattomat tekniset päivitykset, kuten tietoturva- ja ohjelmistopäivitykset,
+          yhtiö tekee ilman erillistä hyväksyntää.
+        </p>
+        <p>
           Muutokset sisältyvät palvelun hintaan kohtuullisen käytön puitteissa. Laajemmat kokonaisuudet, kuten uudet sivukokonaisuudet,
           sivuston täydellinen uudistus tai paketin sisällön ylittävät ominaisuudet, sovitaan erikseen. Yhtiö kertoo aina etukäteen,
           jos pyydetty muutos ei sisälly asiakkaan pakettiin.
