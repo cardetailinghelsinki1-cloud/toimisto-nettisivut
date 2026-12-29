@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useGSAPNear } from "@/hooks/useGSAPNear";
 import { footerLinks, services, site } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import AnimatedText from "@/components/ui/AnimatedText";
@@ -34,7 +35,7 @@ export default function ContactFooter({
     setYear(new Date().getFullYear());
   }, []);
 
-  useGSAP(
+  useGSAPNear(
     () => {
       const items = gsap.utils.toArray<HTMLElement>("[data-rise]");
       if (prefersReducedMotion()) {

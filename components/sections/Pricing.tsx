@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useGSAPNear } from "@/hooks/useGSAPNear";
 import { depthCam } from "@/lib/depth";
 import { packages, yearlySaving } from "@/lib/site";
 import { motion, prefersReducedMotion } from "@/lib/motion";
@@ -32,8 +33,14 @@ export default function Pricing({ index = "03", depth = false }: Props) {
   const id = useId();
 
   // Hintojen lisätiedot vaihtuvat pienellä nousulla (itse hinta rullaa numeroina)
+  const priceShown = useRef(false);
   useGSAP(
     () => {
+      // Ensimmäisellä kerralla ei animoida: hinnat näkyvät valmiina, eikä käynnistykseen tule turhaa työtä
+      if (!priceShown.current) {
+        priceShown.current = true;
+        return;
+      }
       if (prefersReducedMotion()) return;
       gsap.fromTo("[data-price]", { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: motion.ease.out, stagger: 0.06 });
     },
@@ -41,7 +48,7 @@ export default function Pricing({ index = "03", depth = false }: Props) {
   );
 
   // Syvyys: kortit liukuvat syvältä paikoilleen, ja avaruus taustalla kääntyy samalla sivulle
-  useGSAP(
+  useGSAPNear(
     () => {
       if (!depth || prefersReducedMotion() || !root.current) return;
       const cards = gsap.utils.toArray<HTMLElement>("[data-pkg]", root.current);

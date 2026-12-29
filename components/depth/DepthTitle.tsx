@@ -4,6 +4,7 @@ import { createContext, useContext, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useGSAPNear } from "@/hooks/useGSAPNear";
 import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -19,7 +20,7 @@ export default function DepthTitle({ className, children }: { className?: string
   const mode = useContext(DepthMode);
   const el = useRef<HTMLDivElement>(null);
 
-  useGSAP(
+  useGSAPNear(
     () => {
       const t = el.current;
       if (!mode || !t || prefersReducedMotion()) return;
@@ -49,7 +50,7 @@ export default function DepthTitle({ className, children }: { className?: string
       });
       return () => mm.revert();
     },
-    { dependencies: [mode] },
+    { target: el, dependencies: [mode] },
   );
 
   return (

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useGSAPNear } from "@/hooks/useGSAPNear";
 import { prefersReducedMotion } from "@/lib/motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -88,7 +89,7 @@ function StepBox({ step, i }: { step: Step; i: number }) {
 export default function ProcessTimeline({ steps, index = "04", depth = false }: Props) {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useGSAPNear(
     () => {
       if (prefersReducedMotion()) return;
       gsap.fromTo(

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useGSAPNear } from "@/hooks/useGSAPNear";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -74,7 +75,7 @@ export default function Faq({ items, index = "05", title = "Usein kysyttyä.", i
   const extra = items.length - initial;
 
   // Kysymykset tulevat esiin rivi kerrallaan, kuten hintavertailun taulukko
-  useGSAP(
+  useGSAPNear(
     () => {
       const ul = list.current;
       if (prefersReducedMotion() || !ul) return;

@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useGSAPNear } from "@/hooks/useGSAPNear";
 import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -15,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function RowReveal({ children, className = "" }: { children: ReactNode; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
 
-  useGSAP(
+  useGSAPNear(
     () => {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
