@@ -90,6 +90,11 @@ const blocks: LegalBlock[] = [
           pääsääntöisesti saman tai seuraavan arkipäivän aikana.
         </p>
         <p>
+          Näissä ehdoissa arkipäivällä tarkoitetaan maanantaita–perjantaita klo 9–17. Arkipyhät, kuten juhlapyhät, juhannusaatto,
+          jouluaatto ja itsenäisyyspäivä, eivät ole arkipäiviä. Arkipäivän klo 17 jälkeen tai muuna päivänä saapunut pyyntö katsotaan
+          saapuneeksi seuraavana arkipäivänä.
+        </p>
+        <p>
           Maximum-paketissa asiakkaan muutospyynnöt käsitellään ensisijaisesti, ja pienet muutokset tehdään saman arkipäivän aikana,
           kun pyyntö on saapunut arkipäivänä viimeistään klo 12. Myöhemmin saapuneet pyynnöt tehdään seuraavan arkipäivän aikana.
         </p>
@@ -125,6 +130,10 @@ const blocks: LegalBlock[] = [
           henkilökuntaa sovitusti joko asiakkaan tiloissa tai muussa yhdessä sovitussa paikassa. Asiakas vastaa siitä, että kuvattaviin
           tiloihin on pääsy sovittuna aikana, ja ilmoittaa etukäteen, jos jotain tiloja, laitteita, asiakirjoja tai muuta
           luottamuksellista ei saa kuvata.
+        </p>
+        <p>
+          Asiakas huolehtii siitä, että kuvattavissa tiloissa on turvallista työskennellä. Yhtiöllä on oikeus keskeyttää kuvaus, jos
+          tiloissa on vaara kuvaajan terveydelle tai kalustolle. Uudesta ajasta sovitaan tällöin yhdessä.
         </p>
         <p>
           Yhtiöllä on oikeus muokata ja julkaista kuvaamiaan kuvia ja videoita asiakkaan sivustolla. Asiakas huolehtii siitä, että
@@ -191,8 +200,13 @@ const blocks: LegalBlock[] = [
         </p>
         <p>
           Yhtiöllä on oikeus purkaa sopimus päättymään välittömästi, jos asiakas olennaisesti rikkoo sopimusta eikä korjaa
-          laiminlyöntiään kohtuullisessa ajassa kirjallisesta huomautuksesta huolimatta, tai jos sivustolle pyydetään lainvastaista
-          sisältöä.
+          laiminlyöntiään kohtuullisessa ajassa kirjallisesta huomautuksesta huolimatta, jos sivustolle pyydetään lainvastaista
+          sisältöä tai jos asiakas uhkaa yhtiön edustajan terveyttä tai turvallisuutta.
+        </p>
+        <p>
+          Asiakkaalla on oikeus purkaa sopimus päättymään välittömästi, jos yhtiö olennaisesti rikkoo sopimusta, esimerkiksi ei
+          korjaa sivuston olennaista virhettä, eikä korjaa laiminlyöntiään kohtuullisessa ajassa kirjallisesta huomautuksesta
+          huolimatta. Tällöin yhtiö hyvittää jo maksetun laskutusjakson käyttämättä jääneen osuuden.
         </p>
       </>
     ),
@@ -282,8 +296,8 @@ const blocks: LegalBlock[] = [
           päivitystöiden tai palveluntarjoajien häiriöiden vuoksi ovat mahdollisia, eikä yhtiö takaa keskeytyksetöntä toimintaa.
         </p>
         <p>
-          Jos sivustossa on yhtiöstä johtuva virhe, asiakkaan tulee ilmoittaa siitä yhtiölle kohtuullisessa ajassa virheen
-          havaitsemisesta. Yhtiö korjaa virheen maksutta. Palvelu ei ole virheellinen, jos poikkeama johtuu asiakkaan antamista
+          Jos sivustossa on yhtiöstä johtuva virhe, asiakkaan tulee ilmoittaa siitä yhtiölle kirjallisesti viimeistään 14 päivän
+          kuluessa virheen havaitsemisesta. Yhtiö korjaa virheen maksutta. Palvelu ei ole virheellinen, jos poikkeama johtuu asiakkaan antamista
           tiedoista tai ohjeista.
         </p>
       </>

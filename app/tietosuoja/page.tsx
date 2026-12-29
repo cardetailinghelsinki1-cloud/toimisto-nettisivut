@@ -46,7 +46,21 @@ const blocks: LegalBlock[] = [
         </ul>
         <p>
           Jos otat yhteyttä puhelimitse, tekstiviestillä tai sähköpostilla, käsittelemme viestissä antamiasi tietoja samalla
-          tavalla. Emme kerää tietoja muista lähteistä.
+          tavalla.
+        </p>
+        <p>Jos yrityksesi on asiakkaamme, käsittelemme lisäksi asiakkuuden hoitamiseen tarvittavia tietoja:</p>
+        <ul>
+          <li>yhteyshenkilöiden nimet, tehtävänimikkeet, puhelinnumerot ja sähköpostiosoitteet</li>
+          <li>laskutustiedot, sopimus- ja tilaustiedot sekä maksutiedot</li>
+          <li>kanssamme käydyn viestinnän sekä muutos- ja tukipyynnöt</li>
+          <li>
+            kuvauksissa kuviin ja videoihin tallentuvat henkilöt, kuten asiakkaan henkilökunta, sovitusti ja asiakkaan huolehtiessa
+            kuvattavien luvista
+          </li>
+        </ul>
+        <p>
+          Ennen sopimuksen tekemistä voimme tarkistaa yrityksen luottotiedot luottotietopalvelusta. Muista lähteistä emme kerää
+          tietoja.
         </p>
       </>
     ),
@@ -63,7 +77,8 @@ const blocks: LegalBlock[] = [
         <p>
           Käsittelyn perusteena on toimenpiteet sopimuksen tekemiseksi pyynnöstäsi (EU:n yleinen tietosuoja-asetus, art. 6.1 b)
           sekä oikeutettu etumme vastata meille lähetettyihin viesteihin (art. 6.1 f). Asiakkuuden aikana käsittely perustuu
-          sopimukseen. Emme käytä tietojasi suoramarkkinointiin ilman suostumustasi, emmekä myy tai luovuta niitä eteenpäin
+          sopimukseen. Laskutus ja kirjanpito perustuvat lakisääteiseen velvoitteeseemme (art. 6.1 c), ja luottotietojen tarkistus
+          oikeutettuun etuumme arvioida sopimuksen riskejä. Emme käytä tietojasi suoramarkkinointiin ilman suostumustasi, emmekä myy tai luovuta niitä eteenpäin
           markkinointitarkoituksiin.
         </p>
       </>
@@ -75,7 +90,11 @@ const blocks: LegalBlock[] = [
       <p>
         Säilytämme yhteydenottojen tietoja niin kauan kuin niitä tarvitaan tarjouksen ja mahdollisen yhteistyön hoitamiseen. Jos
         yhteistyötä ei synny, poistamme tiedot viimeistään 12 kuukauden kuluttua viimeisestä yhteydenotosta.
-        Asiakkuuteen liittyviä tietoja säilytetään asiakkuuden ajan ja sen jälkeen kirjanpitolain edellyttämän ajan.
+        Asiakkuuteen liittyviä tietoja säilytetään asiakkuuden ajan ja enintään 12 kuukautta sen päättymisen jälkeen.
+        Kirjanpitoaineistoa säilytetään kirjanpitolain mukaisesti: tositteet ja laskut kuusi vuotta ja tilinpäätös kymmenen vuotta
+        tilikauden päättymisestä. Kuvauksissa syntyneitä kuvia ja videoita säilytetään niin kauan kuin niitä käytetään
+        sopimusehtojen mukaisesti, ja kuva poistetaan pyynnöstä, jos siinä esiintyvä henkilö sitä vaatii. Tarpeettomat tiedot
+        poistetaan tai anonymisoidaan.
       </p>
     ),
   },
@@ -91,7 +110,9 @@ const blocks: LegalBlock[] = [
           <li>Vercel Inc. – verkkosivuston ylläpito (hosting), evästeetön kävijäanalytiikka ja nopeusmittaus</li>
           <li>Resend, Inc. – lomakeviestien välittäminen sähköpostiimme</li>
           <li>Google (Google Workspace) – yrityksemme sähköpostipalvelu, jossa lomakeviestit ja sähköpostit vastaanotetaan</li>
+          <li>laskutus- ja kirjanpitopalvelujen tarjoajat – asiakkaiden laskutus ja kirjanpito</li>
         </ul>
+        <p>Lisäksi voimme luovuttaa tietoja viranomaisille, kun laki sitä edellyttää.</p>
         <p>
           Osa palveluntarjoajista sijaitsee Yhdysvalloissa. Tällöin siirrot perustuvat EU:n ja Yhdysvaltojen väliseen
           tietosuojakehykseen (Data Privacy Framework) tai Euroopan komission hyväksymiin vakiosopimuslausekkeisiin.
