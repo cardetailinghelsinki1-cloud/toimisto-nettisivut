@@ -38,7 +38,7 @@ export default function CrystalJourney({
   const layer = useRef<HTMLDivElement>(null);
   const state = useRef<JourneyState>({ k: 0, drift: 0, mx: 0, my: 0 });
   const { tier, reduced, webgl } = useDeviceTier();
-  const ready = useIdleMount(400);
+  const ready = useIdleMount(400, true);
   const [desktop, setDesktop] = useState(false);
   const [active, setActive] = useState(false);
   const [shown, setShown] = useState(false);
@@ -57,11 +57,11 @@ export default function CrystalJourney({
   // Latausruutu odottaa, että kristallin varjostimet on käännetty, ettei heron timantti nyi sen jälkeen
   const gateDone = useRef<(() => void) | null>(null);
   useEffect(() => {
-    if (!enabled || gateDone.current) return;
+    if (!enabled || !ready || gateDone.current) return;
     gateDone.current = loadGate.expect();
     const safety = setTimeout(() => gateDone.current?.(), 6000);
     return () => clearTimeout(safety);
-  }, [enabled]);
+  }, [enabled, ready]);
 
   useEffect(() => {
     if (!enabled || !ready) return;

@@ -32,7 +32,7 @@ export function useDeviceTier() {
   return { tier, reduced, webgl, small };
 }
 
-const INPUT_EVENTS = ["pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+const INPUT_EVENTS = ["pointerdown", "pointermove", "touchstart", "wheel", "scroll", "keydown"] as const;
 
 /**
  * Odottaa, että selain on ensin piirtänyt sivun, ja kutsuu sitten vapaa-ajalla.

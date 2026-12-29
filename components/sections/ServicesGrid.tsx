@@ -241,13 +241,14 @@ export default function ServicesGrid({
   const { tier, reduced, webgl } = useDeviceTier();
   // 3D-ikonit luodaan jo latausruudun aikana (ei vasta ensimmäisestä kosketuksesta), jotta niiden
   // valmistelu ei nyi heroa, kun kävijä alkaa vierittää
-  const idle = useIdleMount(200);
+  const idle = useIdleMount(200, true);
   const show3d = Boolean(webgl && tier && idle);
 
   // Latausruutu odottaa, että kaikki ikonit on valmisteltu
   const readyCount = useRef(0);
   const gateDone = useRef<(() => void) | null>(null);
   useEffect(() => {
+    if (!show3d) return;
     const done = loadGate.expect();
     gateDone.current = done;
     const safety = window.setTimeout(done, 7000);
@@ -255,7 +256,7 @@ export default function ServicesGrid({
       clearTimeout(safety);
       done();
     };
-  }, []);
+  }, [show3d]);
   useEffect(() => {
     // Ei 3D:tä tällä laitteella: ei odotettavaa
     if (tier && (!webgl || reduced)) gateDone.current?.();

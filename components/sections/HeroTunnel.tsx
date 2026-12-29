@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import type { TunnelState } from "@/components/three/TunnelScene";
-import { useDeviceTier } from "@/hooks/useDeviceTier";
+import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
 import { motion } from "@/lib/motion";
 import { useScrollSteps } from "@/hooks/useScrollSteps";
 import { TUNNEL, smooth } from "@/lib/tunnel";
@@ -16,11 +16,10 @@ import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
-// 3D-koodin lataus alkaa heti, kun sivun JavaScript suoritetaan (rinnakkain hydraation kanssa),
-// jotta tunneli käynnistyy mahdollisimman nopeasti. Ei SSR:ää.
-const loadScene = () => import("@/components/three/TunnelScene");
-if (typeof window !== "undefined") void loadScene();
-const TunnelScene = dynamic(loadScene, { ssr: false });
+// 3D-tunneli ladataan vasta kävijän ensimmäisestä liikkeestä (kosketus, vieritys, hiiri tai näppäin).
+// Siihen asti taustalla liikkuu kevyt tunnelikuva, jonka näytönohjain animoi: sivu on heti käytettävä
+// eikä puhelimen prosessori kuormitu latauksen aikana. Ei SSR:ää.
+const TunnelScene = dynamic(() => import("@/components/three/TunnelScene"), { ssr: false });
 
 export type Phrase = { title: string; text: string };
 
@@ -191,8 +190,9 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
     { scope: section, dependencies: [index, reduced] },
   );
 
-  // Tunneli käynnistyy heti hydraation jälkeen kaikilla laitteilla (kevyillä laitteilla kevyempänä versiona)
-  const showCanvas = webgl && tier;
+  // Tunneli käynnistyy kävijän ensimmäisestä liikkeestä kaikilla laitteilla (kevyillä laitteilla kevyempänä versiona)
+  const started = useIdleMount(0, true);
+  const showCanvas = webgl && tier && started;
   // Latausruutu odottaa, kunnes tunneli on käännetty ja sen kuvat siirretty näytönohjaimelle
   const gateDone = useRef<(() => void) | null>(null);
   useEffect(() => {
@@ -246,13 +246,17 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
     <section ref={section} aria-label="Esittely" className="relative -mb-[36vh] h-[620vh] md:-mb-[43vh] md:h-[720vh]">
       {preload}
       <div className="sticky top-0 h-dvh overflow-hidden">
-        {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu */}
-        <div aria-hidden className="hero-poster absolute inset-0" />
+        {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu.
+            Kuva hengittää hitaasti syvemmälle ja sen päällä kiertää valokeila, kunnes oikea 3D-tunneli liukuu esiin. */}
+        <div aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : ""}`}>
+          <div className={`hero-poster absolute inset-0 ${ready ? "" : "hero-poster-live"}`} />
+          <div className={`hero-poster-sweep ${ready ? "" : "hero-poster-sweep-live"}`} />
+        </div>
 
         {showCanvas && (
           <div
             aria-hidden
-            className={`absolute inset-0 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}
           >
             <TunnelScene
               state={state}
