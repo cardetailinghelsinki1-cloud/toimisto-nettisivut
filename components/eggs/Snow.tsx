@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /** Lumikerroksen sarakkeen leveys (px) */
 const COL = 3;
 /** Kun lunta on palkilla keskimäärin näin paljon (px), lumiaura lähtee liikkeelle */
-const PLOW_AT = 6;
+const PLOW_AT = 2.5;
 const PLOW_SPEED = 70;
 /** Hangen suurin kaltevuus sarakkeiden välillä (px): pieni arvo = pehmeä, tasainen kerros */
 const SLOPE = 0.45;
