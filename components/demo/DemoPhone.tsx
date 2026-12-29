@@ -570,8 +570,18 @@ const screens: Record<DemoFeature["screen"], (p: { on: boolean }) => ReactNode> 
 
 /** Puhelin: näytöt pinottuina, aktiivinen liukuu esiin alhaalta kuin sivua vierittäessä. */
 export default function DemoPhone({ features, active, live }: { features: DemoFeature[]; active: number; live: boolean }) {
+  // Puhelimen kuvat haetaan vasta, kun demo lähestyy näkymää: ne eivät kilpaile sivun alun latauksen kanssa
+  const root = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "100% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
   return (
-    <div aria-hidden className="relative aspect-[900/1838] h-full select-none">
+    <div ref={root} aria-hidden className="relative aspect-[900/1838] h-full select-none">
       <div className="absolute left-[6.22%] top-[2.8%] h-[94.4%] w-[87.56%] overflow-hidden rounded-[14.4%/6.5%] bg-[#f4ede4] [container-type:inline-size]">
         {features.map((f, i) => {
           const Screen = screens[f.screen];
@@ -588,7 +598,7 @@ export default function DemoPhone({ features, active, live }: { features: DemoFe
               }}
             >
               {/* Vain aktiivinen ja sen naapurit piirretään */}
-              {Math.abs(i - active) <= 1 && <Screen on={live && i === active} />}
+              {near && Math.abs(i - active) <= 1 && <Screen on={live && i === active} />}
             </div>
           );
         })}
@@ -596,7 +606,7 @@ export default function DemoPhone({ features, active, live }: { features: DemoFe
         <div className="pointer-events-none absolute inset-0 z-40 bg-[linear-gradient(115deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.04)_28%,transparent_42%)]" />
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/demo/puhelin.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 z-50 h-full w-full" draggable={false} />
+      {near && <img src="/demo/puhelin.webp" alt="" decoding="async" className="pointer-events-none absolute inset-0 z-50 h-full w-full" draggable={false} />}
     </div>
   );
 }

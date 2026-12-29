@@ -23,6 +23,9 @@ import {
 type Tier = "high" | "low";
 type Props = { tier: Tier; still: boolean };
 
+/** Timantin pyörimisnopeus (rad/s); sama kuin kevyessä timanttikuvassa ennen 3D:tä */
+export const GEM_SPIN = 0.32;
+
 /** Tasainen aika sekunteina: ei nollaudu, kun 3D-näkymä pysähtyy ja jatkuu (toisin kuin näkymän kello) */
 const T0 = typeof performance !== "undefined" ? performance.now() : 0;
 const now = () => (performance.now() - T0) / 1000;
@@ -369,7 +372,9 @@ function Scene({
   go,
   shatter,
   lift,
+  spinFrom,
 }: Props & {
+  spinFrom?: React.RefObject<number | null>;
   go: React.RefObject<boolean>;
   shatter: React.RefObject<(() => void) | null>;
   lift: React.RefObject<number>;
@@ -396,6 +401,7 @@ function Scene({
   const whole = useRef<Mesh>(null);
   const pieces = useRef<Group>(null);
   const shatterT = useRef(-1);
+  const synced = useRef(false);
 
   // Logon timantti 3D:nä: kahdeksan fasettia kruunussa ja paviljongissa (litteä varjostus)
   const gem = useMemo(() => {
@@ -436,7 +442,13 @@ function Scene({
     // Timantti on aina täysikokoinen ja pyörii tasaista, rauhallista vauhtia (ei kasvavaa eikä
     // nopeaa alkupyörähdystä). Esiin tulo hoidetaan pelkällä häivytyksellä kääreessä.
     r.scale.setScalar(1);
-    s.rotation.y += d * (0.32 + scroll * 1.4);
+    // Ensimmäisessä näkyvässä ruudussa timantti jatkaa kevyen timanttikuvan asennosta
+    if (go.current && !synced.current) {
+      synced.current = true;
+      const from = spinFrom?.current;
+      if (from != null) s.rotation.y = 0.6 + ((performance.now() - from) / 1000) * GEM_SPIN;
+    }
+    s.rotation.y += d * (GEM_SPIN + scroll * 1.4);
 
     // Vieritys nostaa timanttia ja kallistaa sitä; hiiri kallistaa kevyesti
     r.position.y = MathUtils.damp(
@@ -565,7 +577,9 @@ export default function HeroGlass({
   tier,
   still,
   onReady,
-}: Props & { onReady?: () => void }) {
+  onShown,
+  spinFrom,
+}: Props & { onReady?: () => void; onShown?: () => void; spinFrom?: React.RefObject<number | null> }) {
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [shown, setShown] = useState(false);
@@ -641,6 +655,7 @@ export default function HeroGlass({
   const reveal = () => {
     go.current = true;
     setShown(true);
+    onShown?.();
   };
   const warmUp = () => {
     const T = timers.current;
@@ -716,6 +731,7 @@ export default function HeroGlass({
           go={go}
           shatter={shatter}
           lift={lift}
+          spinFrom={spinFrom}
         />
       </Canvas>
     </div>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useDeviceTier, useIdleMount } from "@/hooks/useDeviceTier";
 import { loadGate } from "@/lib/loadGate";
+import GemPoster from "@/components/sections/GemPoster";
 
 const HeroGlass = dynamic(() => import("@/components/three/HeroGlass"), { ssr: false });
 
@@ -11,19 +12,27 @@ const HeroGlass = dynamic(() => import("@/components/three/HeroGlass"), { ssr: f
  * Alasivujen heron tausta ja 3D-lasitimantti:
  * ajelehtivat valoläiskät, pistekenttä timantin ympärillä, hiirtä seuraava valokeila,
  * latauksen valopyyhkäisy sekä WebGL-timantti kiertoratoineen.
+ * Raskas 3D-timantti käynnistyy vasta kävijän ensimmäisestä liikkeestä (kosketus, vieritys, hiiri); siihen asti
+ * näkyy kevyt, samaa tahtia pyörivä timanttikuva, josta 3D jatkaa saumattomasti.
  */
 export default function HeroArt() {
-  const { tier, reduced, webgl } = useDeviceTier();
-  const ready = useIdleMount(150);
+  const { tier, reduced, webgl, small } = useDeviceTier();
+  const ready = useIdleMount(150, true);
+  const [shown, setShown] = useState(false);
+  const spinFrom = useRef<number | null>(null);
+  const onSpin = useCallback((t: number | null) => {
+    spinFrom.current = t;
+  }, []);
+  const onShown = useCallback(() => setShown(true), []);
   const spot = useRef<HTMLDivElement>(null);
   const gateDone = useRef<(() => void) | null>(null);
-  // Latausruutu odottaa 3D-timantin ensimmäisiä ruutuja
+  // 3D-timantti käynnistyy vasta latausruudun jälkeen; jos latausruutu on silti vielä näkyvissä, se odottaa ensimmäisiä ruutuja
   useEffect(() => {
-    if (!tier || !webgl || gateDone.current) return;
+    if (!tier || !webgl || !ready || gateDone.current) return;
     gateDone.current = loadGate.expect();
     const safety = setTimeout(() => gateDone.current?.(), 7000);
     return () => clearTimeout(safety);
-  }, [tier, webgl]);
+  }, [tier, webgl, ready]);
 
   // Hiirtä seuraava valokeila: päivitetään CSS-muuttujia suoraan ilman uudelleenpiirtoa
   useEffect(() => {
@@ -63,12 +72,13 @@ export default function HeroArt() {
         style={{ opacity: 0 }}
         className="pointer-events-none absolute inset-0 transition-opacity duration-700 [background:radial-gradient(520px_circle_at_var(--mx,70%)_var(--my,40%),rgba(255,255,255,0.06),transparent_60%)]"
       />
-      {tier && webgl && ready && (
+      {tier && (
         <div
           aria-hidden
           className="pointer-events-none absolute isolate will-change-transform right-[-22vw] top-[calc(var(--nav-h)-6vh)] h-[92vw] w-[92vw] opacity-70 md:right-[-6vw] md:top-[calc(var(--nav-h)-10vh)] md:h-[min(64vw,58rem)] md:w-[min(64vw,58rem)] md:opacity-100"
         >
-          <HeroGlass tier={tier} still={reduced} onReady={() => gateDone.current?.()} />
+          <GemPoster small={small} still={reduced} hidden={shown} onSpin={onSpin} />
+          {webgl && ready && <HeroGlass tier={tier} still={reduced} spinFrom={spinFrom} onShown={onShown} onReady={() => gateDone.current?.()} />}
         </div>
       )}
       {/* Pehmeä häivytys heron alareunaan, jottei valo ja 3D katkea terävästi seuraavaan osioon */}
