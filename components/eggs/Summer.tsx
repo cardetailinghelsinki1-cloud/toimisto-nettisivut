@@ -6,7 +6,7 @@ import { createStage, drawWheel, fullCanvas, lin, SIDE, UP, DOWN } from "./barSt
 /**
  * Kesä: alapalkin päälle kasvaa nurmikkoa ja voikukkia. Kun ruoho on tarpeeksi pitkää, robottiruohonleikkuri
  * ajaa palkin päästä päähän pyöristettyjä reunoja pitkin. Leikattu ruoho lentää silppuna, ja voikukkien
- * haituvat irtoavat leijumaan. Iltaisin palkin yllä lentää tulikärpäsiä.
+ * haituvat irtoavat leijumaan. Näytöllä leijailee välähteleviä tulikärpäsiä.
  */
 
 const COL = 3;
@@ -36,7 +36,7 @@ type Seed = {
   ph: number;
   life: number;
 };
-type Fly = { x: number; y: number; vx: number; vy: number; ph: number };
+type Fly = { x: number; y: number; a: number; sp: number; on: number; next: number; dur: number };
 type Mower = { u: number; dir: 1 | -1 };
 
 /** Robottileikkuri: etupää (0,0), katse +x */
@@ -128,17 +128,30 @@ export default function Summer() {
     let nextDir: 1 | -1 = 1;
     let nextFlower = 3;
     let nextSeed = 2;
-    const hr = new Date().getHours();
-    const nightMode = hr >= 21 || hr < 5 || new URLSearchParams(window.location.search).has("yo");
-    const flies: Fly[] = nightMode
-      ? Array.from({ length: 10 }, () => ({
-          x: Math.random(),
-          y: 0.55 + Math.random() * 0.35,
-          vx: 0,
-          vy: 0,
-          ph: Math.random() * 6,
-        }))
-      : [];
+    // Tulikärpäset: leijailevat koko näytöllä ja välähtävät omaan tahtiinsa
+    const flies: Fly[] = Array.from({ length: 22 }, () => ({
+      x: Math.random(),
+      y: 0.12 + Math.random() * 0.8,
+      a: Math.random() * 6.3,
+      sp: 8 + Math.random() * 10,
+      on: 0,
+      next: performance.now() / 1000 + Math.random() * 3,
+      dur: 0.7,
+    }));
+    const glow = document.createElement("canvas");
+    glow.width = glow.height = 48;
+    {
+      const g = glow.getContext("2d");
+      if (g) {
+        const r = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+        r.addColorStop(0, "rgba(250,255,200,1)");
+        r.addColorStop(0.12, "rgba(225,255,130,0.95)");
+        r.addColorStop(0.35, "rgba(190,250,90,0.3)");
+        r.addColorStop(1, "rgba(180,240,80,0)");
+        g.fillStyle = r;
+        g.fillRect(0, 0, 48, 48);
+      }
+    }
 
     const ensure = () => {
       if (!st) return;
@@ -428,27 +441,28 @@ export default function Summer() {
       }
       ctx.globalAlpha = 1;
 
-      // Tulikärpäset iltaisin
+      // Tulikärpäset
       for (const f of flies) {
-        f.vx += (Math.random() - 0.5) * 0.08 * dt;
-        f.vy += (Math.random() - 0.5) * 0.08 * dt;
-        f.vx *= 0.98;
-        f.vy *= 0.98;
-        f.x = (f.x + f.vx * dt + 1) % 1;
-        f.y = Math.min(0.92, Math.max(0.45, f.y + f.vy * dt));
-        const b = Math.max(0, Math.sin(t * 1.4 + f.ph * 3)) ** 3;
-        if (b < 0.02) continue;
-        const x = f.x * w;
-        const y = f.y * h;
-        const g = ctx.createRadialGradient(x, y, 0, x, y, 7);
-        g.addColorStop(0, `rgba(230,255,140,${0.9 * b})`);
-        g.addColorStop(0.3, `rgba(200,255,90,${0.35 * b})`);
-        g.addColorStop(1, "rgba(200,255,90,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, 7, 0, 6.283);
-        ctx.fill();
+        f.a += (Math.random() - 0.5) * 3 * dt;
+        f.x += (Math.cos(f.a) * f.sp * dt) / w;
+        f.y += (Math.sin(f.a) * f.sp * 0.6 * dt) / h;
+        if (f.x < -0.03) f.x = 1.03;
+        if (f.x > 1.03) f.x = -0.03;
+        if (f.y < 0.1 || f.y > 0.93) f.a = -f.a;
+        f.y = Math.min(0.93, Math.max(0.1, f.y));
+        if (t > f.next) {
+          f.on = t;
+          f.dur = 0.5 + Math.random() * 0.5;
+          f.next = t + f.dur + 0.8 + Math.random() * 1.8;
+        }
+        const k = (t - f.on) / f.dur;
+        if (k < 0 || k > 1) continue;
+        const b = Math.sin(k * Math.PI) ** 2;
+        const s = 9 + b * 9;
+        ctx.globalAlpha = b;
+        ctx.drawImage(glow, f.x * w - s / 2, f.y * h - s / 2, s, s);
       }
+      ctx.globalAlpha = 1;
 
       raf = requestAnimationFrame(frame);
     };
