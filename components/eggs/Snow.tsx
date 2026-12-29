@@ -5,7 +5,9 @@ import { useEffect, useRef } from "react";
 /** Lumikerroksen sarakkeen leveys (px) */
 const COL = 3;
 /** Kun lunta on palkilla keskimäärin näin paljon (px), lumiaura lähtee liikkeelle */
-const PLOW_AT = 7;
+const PLOW_AT = 6;
+/** Lumiauran 3D-renderöity kuvasarja: 8 pyörän asentoa majakka pois + 8 majakka päällä */
+const SPRITE = { src: "/media/aura.webp", fw: 152, fh: 120, frames: 8, ground: 115, blade: 146, beacon: [58, 3] as const, h: 40 };
 const PLOW_SPEED = 70;
 /** Hangen suurin kaltevuus sarakkeiden välillä (px): pieni arvo = pehmeä, tasainen kerros */
 const SLOPE = 0.45;
@@ -19,7 +21,7 @@ const WTS = (() => {
 type Flake = { x: number; y: number; r: number; vy: number; sw: number; ph: number; a: number };
 type Chunk = { x: number; y: number; vx: number; vy: number; r: number };
 type Bar = { l: number; r: number; top: number; R: number };
-type Plow = { x: number; dir: 1 | -1; carry: number; dumped: boolean };
+type Plow = { x: number; dir: 1 | -1; carry: number; dumped: boolean; dist: number };
 
 /**
  * Hiljainen lumisade (joulu). Puhelimella lumi kertyy alapalkin päälle kerrokseksi, joka valuu reunoilta.
@@ -140,9 +142,15 @@ export default function Snow() {
     let nextDir: 1 | -1 = 1;
     const startPlow = () => {
       if (!bar) return;
-      plow = { x: nextDir > 0 ? -40 : w + 40, dir: nextDir, carry: 0, dumped: false };
+      plow = { x: nextDir > 0 ? -12 : w + 12, dir: nextDir, carry: 0, dumped: false, dist: 0 };
       nextDir = nextDir > 0 ? -1 : 1;
     };
+    const sprite = new Image();
+    sprite.decoding = "async";
+    sprite.src = SPRITE.src;
+    const sc = SPRITE.h / SPRITE.fh;
+    const plowLen = SPRITE.fw * sc;
+    // Piirretään auran terän etureunan alakulmasta (p.x, palkin yläreuna); vasemmalle ajettaessa peilikuvana
     const drawPlow = (p: Plow, t: number) => {
       if (!bar) return;
       const pile = Math.min(16, Math.sqrt(p.carry) * 0.55);
@@ -150,60 +158,33 @@ export default function Snow() {
       ctx.save();
       ctx.translate(p.x, bar.top);
       ctx.scale(p.dir, 1);
-      ctx.globalAlpha = 1;
-      // Lumikasa auran edessä
+      // Lumikasa terän edessä
       if (pile > 0.5) {
         ctx.fillStyle = "#eef3f9";
         ctx.beginPath();
-        ctx.moveTo(15, 0);
-        ctx.quadraticCurveTo(15 + pileW * 0.2, -pile * 1.6, 15 + pileW, 0);
+        ctx.moveTo(-2, 0);
+        ctx.quadraticCurveTo(pileW * 0.15, -pile * 1.7, pileW, 0);
         ctx.closePath();
         ctx.fill();
       }
-      // Pyörät
-      ctx.fillStyle = "#17171b";
-      for (const wx of [-9, 4]) {
-        ctx.beginPath();
-        ctx.arc(wx, -3.5, 3.5, 0, 6.283);
-        ctx.fill();
+      const on = Math.floor(t / 0.32) % 2 === 1;
+      if (sprite.complete && sprite.naturalWidth) {
+        const wheel = Math.floor(p.dist / 0.6) % SPRITE.frames;
+        const f = (on ? SPRITE.frames : 0) + wheel;
+        ctx.drawImage(sprite, f * SPRITE.fw, 0, SPRITE.fw, SPRITE.fh, -SPRITE.blade * sc, -SPRITE.ground * sc, SPRITE.fw * sc, SPRITE.fh * sc);
+        // Majakan hehku
+        if (on) {
+          const bx = (SPRITE.beacon[0] - SPRITE.blade) * sc;
+          const by = (SPRITE.beacon[1] - SPRITE.ground) * sc;
+          const g = ctx.createRadialGradient(bx, by, 0, bx, by, 9);
+          g.addColorStop(0, "rgba(255,140,20,0.55)");
+          g.addColorStop(1, "rgba(255,120,0,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(bx, by, 9, 0, 6.283);
+          ctx.fill();
+        }
       }
-      ctx.fillStyle = "#8a8f98";
-      for (const wx of [-9, 4]) {
-        ctx.beginPath();
-        ctx.arc(wx, -3.5, 1.2, 0, 6.283);
-        ctx.fill();
-      }
-      // Runko ja ohjaamo
-      ctx.fillStyle = "#f2b233";
-      ctx.beginPath();
-      ctx.roundRect(-14, -12, 22, 7, 1.5);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.roundRect(-13, -20, 12, 9, 1.5);
-      ctx.fill();
-      ctx.fillStyle = "rgba(170,215,255,0.9)";
-      ctx.fillRect(-10, -18, 7, 5);
-      // Vilkkuva majakka katolla
-      const on = Math.sin(t * 11) > 0;
-      ctx.fillStyle = on ? "#ffb020" : "#8a5a10";
-      ctx.fillRect(-9, -22.5, 4, 2.5);
-      if (on) {
-        ctx.fillStyle = "rgba(255,176,32,0.28)";
-        ctx.beginPath();
-        ctx.arc(-7, -21.5, 6, 0, 6.283);
-        ctx.fill();
-      }
-      // Aura
-      ctx.fillStyle = "#4a4f58";
-      ctx.fillRect(8, -8.5, 4, 2);
-      ctx.fillStyle = "#cfd4dc";
-      ctx.beginPath();
-      ctx.moveTo(11, -13);
-      ctx.lineTo(16, -14.5);
-      ctx.lineTo(17, -0.5);
-      ctx.lineTo(11, -2);
-      ctx.closePath();
-      ctx.fill();
       ctx.restore();
     };
 
@@ -224,7 +205,7 @@ export default function Snow() {
         if (bar && x > bar.l && x < bar.r) {
           const c = Math.max(0, Math.min(snow.length - 1, Math.floor((x - bar.l) / COL)));
           if (f.y >= bar.top + base[c] - snow[c] && f.y < bar.top + bar.R) {
-            deposit(x, 14 + f.r * 10);
+            deposit(x, 20 + f.r * 14);
             flakes[i] = make(true);
             continue;
           }
@@ -244,9 +225,10 @@ export default function Snow() {
         if (!plow && avg() > PLOW_AT) startPlow();
         const p = plow as Plow | null;
         if (p) {
-          const front = p.x + p.dir * 17;
+          const front = p.x;
           p.x += p.dir * PLOW_SPEED * dt;
-          const nf = p.x + p.dir * 17;
+          p.dist += PLOW_SPEED * dt;
+          const nf = p.x;
           // Auran edestä lumi siirtyy kasaan
           const a = Math.floor((Math.min(front, nf) - bar.l) / COL);
           const b = Math.ceil((Math.max(front, nf) - bar.l) / COL);
@@ -270,7 +252,7 @@ export default function Snow() {
             }
             p.carry = 0;
           }
-          if (p.dir > 0 ? p.x > w + 50 : p.x < -50) plow = null;
+          if (p.dir > 0 ? p.x - plowLen > w + 10 : p.x + plowLen < -10) plow = null;
         }
 
         // Lumikerros
