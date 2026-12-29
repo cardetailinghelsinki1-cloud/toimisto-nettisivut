@@ -44,6 +44,9 @@ html {
   background: var(--color-ink);
   color: var(--color-fg);
   -webkit-text-size-adjust: 100%;
+  /* Ei tuplanapautuszoomausta (nipistyszoomaus toimii): nopeat napautukset, kuten heron timantin
+     kolmoisnapautus, eivät suurenna sivua */
+  touch-action: manipulation;
 }
 
 body {
@@ -600,4 +603,14 @@ html:not([data-navigated]) .page-enter {
 @keyframes demo-card-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Easter eggit: lepakon siivenisku (halloween) */
+.bat-flap {
+  animation: bat-flap 0.22s ease-in-out infinite alternate;
+  transform-origin: 50% 40%;
+}
+@keyframes bat-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.35); }
 }

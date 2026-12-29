@@ -7,6 +7,7 @@ import BoxReveal from "@/components/providers/BoxReveal";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ClickTracking from "@/components/layout/ClickTracking";
+import EasterEggs from "@/components/eggs/EasterEggs";
 import Grain from "@/components/ui/Grain";
 import Navbar from "@/components/layout/Navbar";
 import TabBar from "@/components/layout/TabBar";
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <BoxReveal />
           <ContactFooter />
           <TabBar />
+          <EasterEggs />
         </SmoothScroll>
         {/* Evästeetön kävijäanalytiikka (Vercel Web Analytics) – ei vaadi suostumusta */}
         <Analytics />
