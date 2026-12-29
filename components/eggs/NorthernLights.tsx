@@ -93,7 +93,7 @@ export default function NorthernLights() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[39] h-[120px] overflow-hidden opacity-0 mix-blend-screen md:h-[150px]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[39] h-[120px] overflow-hidden opacity-0 md:h-[150px]"
       style={{
         maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, #000 45%, transparent 100%)",
         WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, #000 45%, transparent 100%)",
