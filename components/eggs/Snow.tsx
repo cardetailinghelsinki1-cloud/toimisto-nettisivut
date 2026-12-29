@@ -6,8 +6,6 @@ import { useEffect, useRef } from "react";
 const COL = 3;
 /** Kun lunta on palkilla keskimäärin näin paljon (px), lumiaura lähtee liikkeelle */
 const PLOW_AT = 6;
-/** Lumiauran 3D-renderöity kuvasarja: 8 pyörän asentoa majakka pois + 8 majakka päällä */
-const SPRITE = { src: "/media/aura.webp", fw: 152, fh: 120, frames: 8, ground: 115, blade: 146, beacon: [58, 3] as const, h: 40 };
 const PLOW_SPEED = 70;
 /** Hangen suurin kaltevuus sarakkeiden välillä (px): pieni arvo = pehmeä, tasainen kerros */
 const SLOPE = 0.45;
@@ -17,16 +15,245 @@ const WTS = (() => {
   const sum = w.reduce((a, b) => a + b, 0);
   return w.map((v) => v / sum);
 })();
+/** Lumikerroksen piirtopinta palkin sisällä: tilaa palkin yläpuolella, sivuilla ja alapuolella */
+const UP = 60;
+const SIDE = 70;
+const DOWN = 40;
+/** Auran mittakaava (piirrosyksikkö -> px) */
+const S = 0.9;
 
 type Flake = { x: number; y: number; r: number; vy: number; sw: number; ph: number; a: number };
 type Chunk = { x: number; y: number; vx: number; vy: number; r: number };
-type Bar = { l: number; r: number; top: number; R: number };
 type Plow = { x: number; dir: 1 | -1; carry: number; dumped: boolean; dist: number };
 
+/** Auran runko piirrosyksiköissä: etu oikealla, terän etureunan alakulma (0,0), maa y = 0 */
+function drawBody(c: CanvasRenderingContext2D) {
+  const lg = (x0: number, y0: number, x1: number, y1: number, stops: [number, string][]) => {
+    const g = c.createLinearGradient(x0, y0, x1, y1);
+    stops.forEach(([o, col]) => g.addColorStop(o, col));
+    return g;
+  };
+  const rr = (x: number, y: number, w: number, h: number, r: number) => {
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+  };
+  const paint = (y0: number, y1: number) =>
+    lg(0, y0, 0, y1, [
+      [0, "#ffb347"],
+      [0.35, "#f08a12"],
+      [1, "#b85a00"],
+    ]);
+
+  // Varjo maassa
+  const sh = c.createRadialGradient(-28, 0, 0, -28, 0, 30);
+  sh.addColorStop(0, "rgba(0,0,0,0.45)");
+  sh.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = sh;
+  c.beginPath();
+  c.ellipse(-28, 0, 30, 2.6, 0, 0, Math.PI * 2);
+  c.fill();
+
+  // Runko ja työntökehys
+  c.fillStyle = lg(0, -13, 0, -7, [
+    [0, "#3a3e46"],
+    [1, "#17191d"],
+  ]);
+  rr(-52, -13, 42, 5.5, 1.2);
+  c.fill();
+  c.strokeStyle = "#1c1e22";
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(-14, -9);
+  c.lineTo(-5, -5);
+  c.stroke();
+
+  // Pakoputki
+  c.fillStyle = lg(-50, 0, -48, 0, [
+    [0, "#8d939b"],
+    [0.5, "#f2f4f7"],
+    [1, "#6f757d"],
+  ]);
+  rr(-50.2, -31, 1.8, 10, 0.6);
+  c.fill();
+  c.fillStyle = "#2a2c30";
+  rr(-50.6, -31.8, 2.6, 1.4, 0.5);
+  c.fill();
+
+  // Moottoritila takana
+  c.fillStyle = paint(-23, -11);
+  rr(-55, -23, 19, 12, 2.4);
+  c.fill();
+  c.fillStyle = "rgba(0,0,0,0.35)";
+  for (let i = 0; i < 4; i++) c.fillRect(-53 + i * 3.2, -20, 1.6, 5);
+
+  // Ohjaamo
+  c.fillStyle = paint(-38, -17);
+  rr(-41, -38, 18, 21, 3);
+  c.fill();
+  // Ikkuna: taivaan heijastus ylhäällä, tummuu alaspäin
+  c.fillStyle = lg(-39, -36, -27, -21, [
+    [0, "#cfe6f7"],
+    [0.45, "#5f88a8"],
+    [1, "#1b2a3a"],
+  ]);
+  c.beginPath();
+  c.moveTo(-39, -36);
+  c.lineTo(-28, -36);
+  c.quadraticCurveTo(-25.4, -36, -25.2, -33);
+  c.lineTo(-24.8, -21.5);
+  c.lineTo(-39, -21.5);
+  c.closePath();
+  c.fill();
+  // Heijastusjuova lasissa
+  c.fillStyle = "rgba(255,255,255,0.32)";
+  c.beginPath();
+  c.moveTo(-36, -36);
+  c.lineTo(-33.2, -36);
+  c.lineTo(-38.4, -25);
+  c.lineTo(-39, -27.5);
+  c.closePath();
+  c.fill();
+  // Ovenkarmi ja kahva
+  c.fillStyle = "#1d2026";
+  c.fillRect(-32.4, -36, 0.9, 14.5);
+  c.fillRect(-30, -19.6, 3, 0.9);
+  // Katto
+  c.fillStyle = lg(0, -40, 0, -37, [
+    [0, "#3b3f47"],
+    [1, "#15171b"],
+  ]);
+  rr(-42.2, -40, 20.4, 2.6, 1.2);
+  c.fill();
+  // Peili
+  c.fillStyle = "#1d2026";
+  c.fillRect(-23.2, -31, 2.6, 0.8);
+  rr(-21.2, -33.4, 1.6, 4.2, 0.6);
+  c.fill();
+
+  // Konepelti
+  c.fillStyle = paint(-21, -11);
+  rr(-31, -20.5, 20, 9.5, 2.6);
+  c.fill();
+  // Pellin valoheijastus
+  c.fillStyle = "rgba(255,240,210,0.35)";
+  rr(-29.5, -19.8, 15, 1.1, 0.5);
+  c.fill();
+  // Säleikkö ja ajovalo
+  c.fillStyle = "#1a1c20";
+  rr(-12.6, -18.6, 1.8, 7, 0.6);
+  c.fill();
+  c.fillStyle = "#fffbe8";
+  rr(-12.9, -19.2, 2.2, 2.2, 0.7);
+  c.fill();
+  const hl = c.createRadialGradient(-11.6, -18.1, 0, -11.6, -18.1, 6);
+  hl.addColorStop(0, "rgba(255,250,225,0.7)");
+  hl.addColorStop(1, "rgba(255,250,225,0)");
+  c.fillStyle = hl;
+  c.beginPath();
+  c.arc(-11.6, -18.1, 6, 0, Math.PI * 2);
+  c.fill();
+
+  // Hydrauliikka: tumma sylinteri ja kromattu mäntä
+  c.lineCap = "round";
+  c.strokeStyle = "#202227";
+  c.lineWidth = 2.4;
+  c.beginPath();
+  c.moveTo(-13, -13);
+  c.lineTo(-9, -11);
+  c.stroke();
+  c.strokeStyle = "#e6e9ee";
+  c.lineWidth = 1.2;
+  c.beginPath();
+  c.moveTo(-9.5, -11.2);
+  c.lineTo(-5.5, -9.6);
+  c.stroke();
+
+  // Aurausterä: kaareva levy
+  c.fillStyle = lg(-9, -18, 0, 0, [
+    [0, "#ffbf5a"],
+    [0.5, "#ef860f"],
+    [1, "#a85000"],
+  ]);
+  c.beginPath();
+  c.moveTo(0.6, 0);
+  c.quadraticCurveTo(-7.5, -8.5, -0.6, -18);
+  c.lineTo(-3.6, -18.6);
+  c.quadraticCurveTo(-10.8, -8.5, -4, 0);
+  c.closePath();
+  c.fill();
+  // Varoitusraidat terän yläreunassa
+  c.save();
+  c.beginPath();
+  c.moveTo(-0.6, -18);
+  c.lineTo(-3.6, -18.6);
+  c.lineTo(-4.6, -15.6);
+  c.lineTo(-1.8, -15.2);
+  c.closePath();
+  c.clip();
+  c.fillStyle = "#16171a";
+  for (let i = -3; i < 3; i++) {
+    c.beginPath();
+    c.moveTo(-6 + i * 2.4, -15);
+    c.lineTo(-4.8 + i * 2.4, -15);
+    c.lineTo(-2.4 + i * 2.4, -19);
+    c.lineTo(-3.6 + i * 2.4, -19);
+    c.fill();
+  }
+  c.restore();
+  // Teräksinen leikkuuterä
+  c.fillStyle = lg(0, -1.6, 0, 0, [
+    [0, "#d9dde3"],
+    [1, "#6b7179"],
+  ]);
+  rr(-4.6, -1.6, 6, 1.6, 0.4);
+  c.fill();
+}
+
+/** Pyörä (pyörii ajomatkan mukaan) */
+function drawWheel(c: CanvasRenderingContext2D, x: number, a: number) {
+  const y = -7;
+  const t = c.createRadialGradient(x - 1.5, y - 1.5, 1, x, y, 7.4);
+  t.addColorStop(0, "#3a3b40");
+  t.addColorStop(1, "#0c0c0e");
+  c.fillStyle = t;
+  c.beginPath();
+  c.arc(x, y, 7.2, 0, Math.PI * 2);
+  c.fill();
+  // Renkaan kuviointi
+  c.fillStyle = "#050506";
+  for (let i = 0; i < 14; i++) {
+    const k = a + (i / 14) * Math.PI * 2;
+    c.save();
+    c.translate(x + Math.cos(k) * 7, y + Math.sin(k) * 7);
+    c.rotate(k);
+    c.fillRect(-0.7, -0.9, 1.4, 1.8);
+    c.restore();
+  }
+  // Vanne
+  const r = c.createLinearGradient(x, y - 4, x, y + 4);
+  r.addColorStop(0, "#e3e6ea");
+  r.addColorStop(1, "#7b818a");
+  c.fillStyle = r;
+  c.beginPath();
+  c.arc(x, y, 4, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = "#3b3e44";
+  for (let i = 0; i < 5; i++) {
+    const k = a + (i / 5) * Math.PI * 2;
+    c.beginPath();
+    c.arc(x + Math.cos(k) * 2.4, y + Math.sin(k) * 2.4, 0.55, 0, Math.PI * 2);
+    c.fill();
+  }
+  c.fillStyle = "#2a2c31";
+  c.beginPath();
+  c.arc(x, y, 1.1, 0, Math.PI * 2);
+  c.fill();
+}
+
 /**
- * Hiljainen lumisade (joulu). Puhelimella lumi kertyy alapalkin päälle kerrokseksi, joka valuu reunoilta.
- * Kun kerros on tarpeeksi paksu, pieni lumiaura ajaa palkin yli ja puskee lumen reunalta alas.
- * Kevyt 2D-piirto; pysähtyy, kun välilehti ei ole näkyvissä.
+ * Hiljainen lumisade (joulu). Puhelimella lumi kertyy alapalkin päälle kerrokseksi; palkin pyöristetyltä
+ * reunalta lumi putoaa heti alas. Kun kerros on tarpeeksi paksu, pieni lumiaura puskee lumen palkilta.
+ * Lumikerros ja aura piirretään omalle pinnalleen alapalkin sisään, joten ne liikkuvat aina palkin mukana.
  */
 export default function Snow() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -38,7 +265,6 @@ export default function Snow() {
     let w = 0;
     let h = 0;
     let flakes: Flake[] = [];
-    const chunks: Chunk[] = [];
 
     const make = (top: boolean): Flake => ({
       x: Math.random() * w,
@@ -65,43 +291,68 @@ export default function Snow() {
     size();
     window.addEventListener("resize", size);
 
-    // --- Lumikerros alapalkin päällä ---
-    let bar: Bar | null = null;
-    let snow = new Float32Array(0); // lumen korkeus sarakkeittain (px)
-    let base = new Float32Array(0); // palkin pyöreiden päiden kaarevuus (px alaspäin yläreunasta)
-    let spill = 0;
-    const readBar = () => {
-      const el = document.querySelector<HTMLElement>(".tabbar");
-      const r = el?.getBoundingClientRect();
-      if (!r || r.width < 80 || r.height < 20) {
-        bar = null;
-        return;
-      }
-      const n = Math.floor(r.width / COL);
-      if (!bar || n !== snow.length) {
-        snow = new Float32Array(n);
-        base = new Float32Array(n);
-      }
-      const R = r.height / 2;
+    // --- Lumikerros alapalkin sisällä ---
+    const host = document.querySelector<HTMLElement>(".tabbar");
+    const layer = host ? document.createElement("canvas") : null;
+    const lc = layer?.getContext("2d") ?? null;
+    let bw = 0;
+    let bh = 0;
+    let R = 0;
+    let snow = new Float32Array(0);
+    let base = new Float32Array(0);
+    let flatA = 0;
+    let flatB = 0;
+    const chunks: Chunk[] = [];
+    const spill = [0, 0];
+    const fit = () => {
+      if (!host || !layer || !lc) return;
+      const nw = host.offsetWidth;
+      const nh = host.offsetHeight;
+      if (nw === bw && nh === bh) return;
+      bw = nw;
+      bh = nh;
+      R = bh / 2;
+      // Palkilla on 1 px reunus: piirtopinnan origo asetetaan palkin ulkoreunan kohdalle
+      Object.assign(layer.style, {
+        position: "absolute",
+        left: `${-SIDE - 1}px`,
+        top: `${-UP - 1}px`,
+        width: `${bw + SIDE * 2}px`,
+        height: `${UP + bh + DOWN}px`,
+        pointerEvents: "none",
+        zIndex: "2",
+      });
+      layer.width = Math.round((bw + SIDE * 2) * dpr);
+      layer.height = Math.round((UP + bh + DOWN) * dpr);
+      const n = Math.max(0, Math.floor(bw / COL));
+      snow = new Float32Array(n);
+      base = new Float32Array(n);
       for (let i = 0; i < n; i++) {
-        const dx = Math.min(i * COL + COL / 2, r.width - i * COL - COL / 2);
+        const dx = Math.min(i * COL + COL / 2, bw - i * COL - COL / 2);
         base[i] = dx < R ? R - Math.sqrt(Math.max(0, R * R - (R - dx) ** 2)) : 0;
       }
-      bar = { l: r.left, r: r.right, top: r.top, R };
+      // Tasainen osa: kaarevalla reunalla lumi ei pysy, vaan putoaa
+      flatA = 0;
+      while (flatA < n && base[flatA] > 0.6) flatA++;
+      flatB = n - 1;
+      while (flatB > 0 && base[flatB] > 0.6) flatB--;
     };
-    readBar();
-    const barTimer = window.setInterval(readBar, 1000);
+    if (host && layer) {
+      layer.setAttribute("aria-hidden", "true");
+      host.appendChild(layer);
+      fit();
+    }
+    const ro = host ? new ResizeObserver(fit) : null;
+    if (host) ro?.observe(host);
 
-    const deposit = (x: number, area: number) => {
-      if (!bar) return;
+    const deposit = (lx: number, area: number) => {
       // Hiutale levitetään leveälle alueelle, jolloin kerros kasvaa tasaisena hankena eikä piikkeinä
-      const c = Math.round((x - bar.l) / COL);
+      const c = Math.round(lx / COL);
       for (let k = -SPREAD; k <= SPREAD; k++) {
         const i = c + k;
         if (i >= 0 && i < snow.length) snow[i] += (area * WTS[k + SPREAD]) / COL;
       }
     };
-    // Lumi valuu, jos rinne on liian jyrkkä; palkin päistä se putoaa alas
     const relax = () => {
       const n = snow.length;
       for (let i = 0; i < n - 1; i++) {
@@ -118,74 +369,89 @@ export default function Snow() {
           snow[i] += m;
         }
       }
-      for (const i of [0, n - 1]) {
-        if (snow[i] > 0.4) {
-          spill += snow[i] * COL;
-          snow[i] = 0;
-          if (spill > 14 && bar) {
-            spill = 0;
-            const left = i === 0;
-            chunks.push({ x: left ? bar.l + 1 : bar.r - 1, y: bar.top + bar.R * 0.9, vx: (left ? -1 : 1) * (8 + Math.random() * 14), vy: 10, r: 1.4 + Math.random() * 1.2 });
-          }
+    };
+    /** Kaarevalle reunalle valunut lumi putoaa painovoiman mukana alas */
+    const dropEdges = () => {
+      const n = snow.length;
+      for (let i = 0; i < n; i++) {
+        if (i >= flatA && i <= flatB) continue;
+        if (snow[i] <= 0.05) continue;
+        const left = i < flatA;
+        const s = left ? 0 : 1;
+        spill[s] += snow[i] * COL;
+        const x = i * COL + COL / 2;
+        const y = base[i] - snow[i];
+        snow[i] = 0;
+        while (spill[s] > 5) {
+          spill[s] -= 5;
+          chunks.push({ x, y, vx: (left ? -1 : 1) * (14 + Math.random() * 22), vy: 4 + Math.random() * 10, r: 1 + Math.random() * 1.3 });
         }
       }
     };
     const avg = () => {
-      if (!snow.length) return 0;
       let s = 0;
-      for (let i = 0; i < snow.length; i++) s += snow[i];
-      return s / snow.length;
+      for (let i = flatA; i <= flatB; i++) s += snow[i];
+      return flatB > flatA ? s / (flatB - flatA + 1) : 0;
     };
 
     // --- Lumiaura ---
     let plow: Plow | null = null;
     let nextDir: 1 | -1 = 1;
-    const startPlow = () => {
-      if (!bar) return;
-      plow = { x: nextDir > 0 ? -12 : w + 12, dir: nextDir, carry: 0, dumped: false, dist: 0 };
-      nextDir = nextDir > 0 ? -1 : 1;
-    };
-    const sprite = new Image();
-    sprite.decoding = "async";
-    sprite.src = SPRITE.src;
-    const sc = SPRITE.h / SPRITE.fh;
-    const plowLen = SPRITE.fw * sc;
-    // Piirretään auran terän etureunan alakulmasta (p.x, palkin yläreuna); vasemmalle ajettaessa peilikuvana
-    const drawPlow = (p: Plow, t: number) => {
-      if (!bar) return;
+    const plowLen = 56 * S;
+    // Runko piirretään kerran valmiiksi, joka ruudussa vain pyörät ja majakka
+    const body = document.createElement("canvas");
+    {
+      const bc = body.getContext("2d");
+      body.width = Math.ceil(64 * S * dpr);
+      body.height = Math.ceil(46 * S * dpr);
+      if (bc) {
+        bc.setTransform(S * dpr, 0, 0, S * dpr, 58 * S * dpr, 43 * S * dpr);
+        drawBody(bc);
+      }
+    }
+    const drawPlow = (c: CanvasRenderingContext2D, p: Plow, t: number) => {
       const pile = Math.min(16, Math.sqrt(p.carry) * 0.55);
       const pileW = Math.min(30, 5 + Math.sqrt(p.carry) * 0.9);
-      ctx.save();
-      ctx.translate(p.x, bar.top);
-      ctx.scale(p.dir, 1);
-      // Lumikasa terän edessä
+      c.save();
+      c.translate(SIDE + p.x, UP);
+      c.scale(p.dir, 1);
       if (pile > 0.5) {
-        ctx.fillStyle = "#eef3f9";
-        ctx.beginPath();
-        ctx.moveTo(-2, 0);
-        ctx.quadraticCurveTo(pileW * 0.15, -pile * 1.7, pileW, 0);
-        ctx.closePath();
-        ctx.fill();
+        c.fillStyle = "#eef3f9";
+        c.beginPath();
+        c.moveTo(-2, 0);
+        c.quadraticCurveTo(pileW * 0.15, -pile * 1.7, pileW, 0);
+        c.closePath();
+        c.fill();
       }
+      c.drawImage(body, -58 * S, -43 * S, body.width / dpr, body.height / dpr);
+      c.scale(S, S);
+      const a = p.dist / (7.2 * S);
+      drawWheel(c, -44, a);
+      drawWheel(c, -19, a);
+      // Lokasuojat
+      c.strokeStyle = "#121316";
+      c.lineWidth = 1.8;
+      for (const x of [-44, -19]) {
+        c.beginPath();
+        c.arc(x, -7, 8.8, Math.PI * 1.08, Math.PI * 1.92);
+        c.stroke();
+      }
+      // Majakka: vilkkuu ja hehkuu
       const on = Math.floor(t / 0.32) % 2 === 1;
-      if (sprite.complete && sprite.naturalWidth) {
-        const wheel = Math.floor(p.dist / 0.6) % SPRITE.frames;
-        const f = (on ? SPRITE.frames : 0) + wheel;
-        ctx.drawImage(sprite, f * SPRITE.fw, 0, SPRITE.fw, SPRITE.fh, -SPRITE.blade * sc, -SPRITE.ground * sc, SPRITE.fw * sc, SPRITE.fh * sc);
-        // Majakan hehku
-        if (on) {
-          const bx = (SPRITE.beacon[0] - SPRITE.blade) * sc;
-          const by = (SPRITE.beacon[1] - SPRITE.ground) * sc;
-          const g = ctx.createRadialGradient(bx, by, 0, bx, by, 9);
-          g.addColorStop(0, "rgba(255,140,20,0.55)");
-          g.addColorStop(1, "rgba(255,120,0,0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(bx, by, 9, 0, 6.283);
-          ctx.fill();
-        }
+      c.fillStyle = on ? "#ff9d1a" : "#7a4a0c";
+      c.beginPath();
+      c.roundRect(-36, -42.6, 7, 2.8, 1);
+      c.fill();
+      if (on) {
+        const g = c.createRadialGradient(-32.5, -41.2, 0, -32.5, -41.2, 10);
+        g.addColorStop(0, "rgba(255,150,30,0.6)");
+        g.addColorStop(1, "rgba(255,120,0,0)");
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(-32.5, -41.2, 10, 0, Math.PI * 2);
+        c.fill();
       }
-      ctx.restore();
+      c.restore();
     };
 
     let prev = performance.now();
@@ -195,6 +461,9 @@ export default function Snow() {
       prev = now;
       const t = now / 1000;
       ctx.clearRect(0, 0, w, h);
+      // Palkin sijainti luetaan joka ruudussa, joten laskeutuminen osuu oikeaan kohtaan vierittäessäkin
+      const rect = host && bw > 80 ? host.getBoundingClientRect() : null;
+      const onBar = !!rect && rect.width > 80;
 
       // Hiutaleet
       ctx.fillStyle = "#fff";
@@ -202,10 +471,11 @@ export default function Snow() {
         const f = flakes[i];
         f.y += f.vy * dt * (0.6 + f.r * 0.25);
         const x = f.x + Math.sin(t * 0.6 + f.ph) * f.sw;
-        if (bar && x > bar.l && x < bar.r) {
-          const c = Math.max(0, Math.min(snow.length - 1, Math.floor((x - bar.l) / COL)));
-          if (f.y >= bar.top + base[c] - snow[c] && f.y < bar.top + bar.R) {
-            deposit(x, 20 + f.r * 14);
+        if (onBar && rect) {
+          const lx = x - rect.left;
+          const c = Math.floor(lx / COL);
+          if (c >= flatA && c <= flatB && f.y >= rect.top - snow[c] && f.y < rect.top + R) {
+            deposit(lx, 20 + f.r * 14);
             flakes[i] = make(true);
             continue;
           }
@@ -218,87 +488,91 @@ export default function Snow() {
       }
       ctx.globalAlpha = 1;
 
-      if (bar) {
+      if (lc && layer && onBar) {
         for (let k = 0; k < 4; k++) relax();
+        dropEdges();
 
-        // Aura lähtee, kun lunta on kertynyt tarpeeksi
-        if (!plow && avg() > PLOW_AT) startPlow();
+        if (!plow && avg() > PLOW_AT) {
+          plow = { x: nextDir > 0 ? -12 : bw + 12, dir: nextDir, carry: 0, dumped: false, dist: 0 };
+          nextDir = nextDir > 0 ? -1 : 1;
+        }
         const p = plow as Plow | null;
         if (p) {
           const front = p.x;
           p.x += p.dir * PLOW_SPEED * dt;
           p.dist += PLOW_SPEED * dt;
-          const nf = p.x;
-          // Auran edestä lumi siirtyy kasaan
-          const a = Math.floor((Math.min(front, nf) - bar.l) / COL);
-          const b = Math.ceil((Math.max(front, nf) - bar.l) / COL);
-          for (let i = Math.max(0, a); i <= Math.min(snow.length - 1, b); i++) {
+          const a = Math.floor(Math.min(front, p.x) / COL);
+          const b = Math.ceil(Math.max(front, p.x) / COL);
+          for (let i = Math.max(flatA, a); i <= Math.min(flatB, b); i++) {
             p.carry += snow[i] * COL;
             snow[i] = 0;
           }
-          // Palkin päässä kasa putoaa alas
-          const past = p.dir > 0 ? nf > bar.r : nf < bar.l;
-          if (past && !p.dumped) {
+          // Kun terä tulee palkin pyöristetylle reunalle, kasa putoaa painovoiman mukana alas
+          const edge = p.dir > 0 ? (flatB + 1) * COL : flatA * COL;
+          if (!p.dumped && (p.dir > 0 ? p.x >= edge : p.x <= edge)) {
             p.dumped = true;
-            const n = Math.min(45, Math.round(p.carry / 18));
+            const n = Math.min(45, Math.round(p.carry / 16));
             for (let k = 0; k < n; k++) {
               chunks.push({
-                x: (p.dir > 0 ? bar.r : bar.l) + p.dir * Math.random() * 10,
-                y: bar.top - Math.random() * 12,
-                vx: p.dir * (25 + Math.random() * 55),
-                vy: -10 - Math.random() * 40,
-                r: 1.2 + Math.random() * 2.4,
+                x: edge + p.dir * Math.random() * 8,
+                y: -Math.random() * 12,
+                vx: p.dir * (25 + Math.random() * 50),
+                vy: -8 - Math.random() * 30,
+                r: 1.2 + Math.random() * 2.2,
               });
             }
             p.carry = 0;
           }
-          if (p.dir > 0 ? p.x - plowLen > w + 10 : p.x + plowLen < -10) plow = null;
+          if (p.dir > 0 ? p.x - plowLen > bw + SIDE : p.x + plowLen < -SIDE) plow = null;
         }
 
-        // Lumikerros
+        // Piirto palkin omalle pinnalle (origo: palkin vasen yläkulma siirrettynä reunavarojen verran)
+        lc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        lc.clearRect(0, 0, bw + SIDE * 2, UP + bh + DOWN);
         const n = snow.length;
         let any = false;
-        for (let i = 0; i < n; i++) if (snow[i] > 0.3) any = true;
+        for (let i = flatA; i <= flatB; i++) if (snow[i] > 0.3) any = true;
         if (any) {
-          const g = ctx.createLinearGradient(0, bar.top - 18, 0, bar.top);
+          const g = lc.createLinearGradient(0, UP - 18, 0, UP);
           g.addColorStop(0, "#ffffff");
           g.addColorStop(1, "#dbe4ef");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.moveTo(bar.l, bar.top + base[0]);
-          let px = bar.l;
-          let py = bar.top + base[0] - snow[0];
-          ctx.lineTo(px, py);
+          lc.fillStyle = g;
+          lc.beginPath();
+          const X = (i: number) => SIDE + i * COL + COL / 2;
+          lc.moveTo(X(0), UP + base[0]);
+          let px = X(0);
+          let py = UP + base[0] - snow[0];
+          lc.lineTo(px, py);
           for (let i = 1; i < n; i++) {
-            const x = bar.l + i * COL + COL / 2;
-            const y = bar.top + base[i] - snow[i];
-            ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
+            const x = X(i);
+            const y = UP + base[i] - snow[i];
+            lc.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
             px = x;
             py = y;
           }
-          ctx.lineTo(bar.l + n * COL, bar.top + base[n - 1]);
-          for (let i = n - 1; i >= 0; i--) ctx.lineTo(bar.l + i * COL + COL / 2, bar.top + base[i]);
-          ctx.closePath();
-          ctx.fill();
+          lc.lineTo(X(n - 1), UP + base[n - 1]);
+          for (let i = n - 1; i >= 0; i--) lc.lineTo(X(i), UP + base[i]);
+          lc.closePath();
+          lc.fill();
         }
-        if (plow) drawPlow(plow, t);
-      }
+        if (plow) drawPlow(lc, plow, t);
 
-      // Palkilta putoavat lumipaakut
-      if (chunks.length) {
-        ctx.fillStyle = "#eef3f9";
-        for (let i = chunks.length - 1; i >= 0; i--) {
-          const c = chunks[i];
-          c.vy += 520 * dt;
-          c.x += c.vx * dt;
-          c.y += c.vy * dt;
-          if (c.y > h + 10) {
-            chunks.splice(i, 1);
-            continue;
+        // Putoavat lumipaakut
+        if (chunks.length) {
+          lc.fillStyle = "#eef3f9";
+          for (let i = chunks.length - 1; i >= 0; i--) {
+            const c = chunks[i];
+            c.vy += 520 * dt;
+            c.x += c.vx * dt;
+            c.y += c.vy * dt;
+            if (c.y > bh + DOWN) {
+              chunks.splice(i, 1);
+              continue;
+            }
+            lc.beginPath();
+            lc.arc(SIDE + c.x, UP + c.y, c.r, 0, 6.283);
+            lc.fill();
           }
-          ctx.beginPath();
-          ctx.arc(c.x, c.y, c.r, 0, 6.283);
-          ctx.fill();
         }
       }
       raf = requestAnimationFrame(frame);
@@ -306,7 +580,8 @@ export default function Snow() {
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      clearInterval(barTimer);
+      ro?.disconnect();
+      layer?.remove();
       window.removeEventListener("resize", size);
     };
   }, []);
