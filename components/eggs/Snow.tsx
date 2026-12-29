@@ -252,7 +252,7 @@ function drawWheel(c: CanvasRenderingContext2D, x: number, a: number) {
 }
 
 /**
- * Hiljainen lumisade (joulu). Puhelimella lumi kertyy alapalkin päälle kerrokseksi; palkin pyöristetyltä
+ * Talvi: hiljainen lumisade. Puhelimella lumi kertyy alapalkin päälle kerrokseksi; palkin pyöristetyltä
  * reunalta lumi putoaa heti alas. Kun kerros on tarpeeksi paksu, pieni lumiaura puskee lumen palkilta.
  * Lumikerros ja aura piirretään omalle pinnalleen alapalkin sisään, joten ne liikkuvat aina palkin mukana.
  */

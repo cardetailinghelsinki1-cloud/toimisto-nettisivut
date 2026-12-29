@@ -1,0 +1,463 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { createStage, drawWheel, fullCanvas, lin, SIDE, UP, DOWN } from "./barStage";
+
+/**
+ * Kesä: alapalkin päälle kasvaa nurmikkoa ja voikukkia. Kun ruoho on tarpeeksi pitkää, robottiruohonleikkuri
+ * ajaa palkin päästä päähän pyöristettyjä reunoja pitkin. Leikattu ruoho lentää silppuna, ja voikukkien
+ * haituvat irtoavat leijumaan. Iltaisin palkin yllä lentää tulikärpäsiä.
+ */
+
+const COL = 3;
+const MOW_AT = 3.8;
+const SPEED = 46;
+const REAR = 22;
+const FRONT = 5;
+/** Leikkurin koko */
+const K = 1.35;
+
+type Clip = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  col: string;
+  life: number;
+  rest: boolean;
+};
+type Flower = { x: number; h: number; age: number };
+type Seed = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  ph: number;
+  life: number;
+};
+type Fly = { x: number; y: number; vx: number; vy: number; ph: number };
+type Mower = { u: number; dir: 1 | -1 };
+
+/** Robottileikkuri: etupää (0,0), katse +x */
+function drawMower(c: CanvasRenderingContext2D, a: number, t: number) {
+  const sh = c.createRadialGradient(-14, 0, 0, -14, 0, 18);
+  sh.addColorStop(0, "rgba(0,0,0,0.45)");
+  sh.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = sh;
+  c.beginPath();
+  c.ellipse(-14, 0, 18, 2, 0, 0, Math.PI * 2);
+  c.fill();
+  // Helma
+  c.fillStyle = "#1c1f24";
+  c.beginPath();
+  c.roundRect(-29, -4.6, 28.5, 2.6, 1);
+  c.fill();
+  // Kuori: matala, virtaviivainen
+  c.fillStyle = lin(c, 0, -12, 0, -3, [
+    [0, "#ffffff"],
+    [0.45, "#e7eaee"],
+    [1, "#9aa3ad"],
+  ]);
+  c.beginPath();
+  c.moveTo(-29.5, -3.6);
+  c.quadraticCurveTo(-30, -9.5, -23, -11);
+  c.lineTo(-10, -11.4);
+  c.quadraticCurveTo(-3.5, -11.2, -0.6, -6.2);
+  c.lineTo(0, -3.6);
+  c.closePath();
+  c.fill();
+  // Kiiltoheijastus
+  c.fillStyle = "rgba(255,255,255,0.7)";
+  c.beginPath();
+  c.moveTo(-24, -10.2);
+  c.quadraticCurveTo(-16, -11.2, -9, -10.6);
+  c.lineTo(-10, -9.8);
+  c.quadraticCurveTo(-17, -10.3, -24, -9.4);
+  c.closePath();
+  c.fill();
+  // Lime-raita
+  c.strokeStyle = "#8fdc3c";
+  c.lineWidth = 1;
+  c.beginPath();
+  c.moveTo(-28.8, -5.6);
+  c.lineTo(-1.2, -5.6);
+  c.stroke();
+  // Kansi-ikkuna, LED-palkki ja stop-painike
+  c.fillStyle = "#23272e";
+  c.beginPath();
+  c.roundRect(-20, -12.6, 9, 1.8, 0.9);
+  c.fill();
+  const on = 0.6 + 0.4 * Math.sin(t * 3);
+  c.fillStyle = `rgba(80,255,170,${on})`;
+  c.beginPath();
+  c.roundRect(-19, -12.2, 7 * (0.4 + 0.6 * ((t * 0.5) % 1)), 1, 0.5);
+  c.fill();
+  c.fillStyle = "#e5322d";
+  c.beginPath();
+  c.arc(-7.5, -11, 1.3, 0, Math.PI * 2);
+  c.fill();
+  // Etutunnistin
+  c.fillStyle = "#14171b";
+  c.beginPath();
+  c.roundRect(-2.6, -8, 1.6, 2.6, 0.6);
+  c.fill();
+  // Pyörät: iso taka, pieni etu
+  drawWheel(c, -REAR, 4.4, a, "#9aa3ad");
+  drawWheel(c, -FRONT, 2.4, a * 1.8, "#9aa3ad");
+}
+
+export default function Summer() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const full = fullCanvas(cv, ctx, dpr);
+    const st = createStage(dpr);
+
+    let grass = new Float32Array(0);
+    let rate = new Float32Array(0);
+    let maxG = new Float32Array(0);
+    let cols = 0;
+    const flowers: Flower[] = [];
+    const clips: Clip[] = [];
+    const seeds: Seed[] = [];
+    let mower: Mower | null = null;
+    let nextDir: 1 | -1 = 1;
+    let nextFlower = 3;
+    let nextSeed = 2;
+    const hr = new Date().getHours();
+    const nightMode = hr >= 21 || hr < 5 || new URLSearchParams(window.location.search).has("yo");
+    const flies: Fly[] = nightMode
+      ? Array.from({ length: 10 }, () => ({
+          x: Math.random(),
+          y: 0.55 + Math.random() * 0.35,
+          vx: 0,
+          vy: 0,
+          ph: Math.random() * 6,
+        }))
+      : [];
+
+    const ensure = () => {
+      if (!st) return;
+      const n = Math.max(0, Math.floor(st.bw / COL));
+      if (n === cols) return;
+      cols = n;
+      grass = new Float32Array(n);
+      rate = new Float32Array(n);
+      maxG = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        rate[i] = 0.25 + Math.random() * 0.4;
+        maxG[i] = 6 + Math.random() * 3.5;
+      }
+    };
+    const flat = (x: number) => !!st && x > st.inset + 2 && x < st.bw - st.inset - 2;
+    const releaseSeeds = (sx: number, sy: number, n: number) => {
+      for (let k = 0; k < n && seeds.length < 60; k++)
+        seeds.push({
+          x: sx,
+          y: sy,
+          vx: 10 + Math.random() * 25,
+          vy: -10 - Math.random() * 18,
+          ph: Math.random() * 6,
+          life: 7 + Math.random() * 4,
+        });
+    };
+
+    // Ruoho piirretään omalle pinnalleen joka toisessa ruudussa (huojunta näyttää silti sulavalta)
+    const gcv = document.createElement("canvas");
+    const gc = gcv.getContext("2d");
+    let fn = 0;
+    let prev = performance.now();
+    let raf = 0;
+    const frame = (nowMs: number) => {
+      const dt = Math.min(0.05, (nowMs - prev) / 1000);
+      prev = nowMs;
+      const t = nowMs / 1000;
+      const { w, h } = full.s;
+      ctx.clearRect(0, 0, w, h);
+      const rect = st && st.bw > 80 ? st.host.getBoundingClientRect() : null;
+      const onBar = !!rect && rect.width > 80 && !!st;
+      const wind = Math.sin(t * 0.7) * 0.6 + Math.sin(t * 1.9) * 0.4;
+
+      // Haituvia leijuu ajoittain myös ilman palkkia
+      nextSeed -= dt;
+      if (nextSeed <= 0) {
+        nextSeed = 3 + Math.random() * 4;
+        if (seeds.length < 60)
+          seeds.push({
+            x: -10,
+            y: h * (0.3 + Math.random() * 0.5),
+            vx: 18 + Math.random() * 18,
+            vy: -4 - Math.random() * 6,
+            ph: Math.random() * 6,
+            life: 30,
+          });
+      }
+
+      if (onBar && rect && st && st.begin()) {
+        ensure();
+        const lc = st.lc;
+        // Kasvu
+        let sum = 0;
+        let cnt = 0;
+        for (let i = 0; i < cols; i++) {
+          const x = i * COL + COL / 2;
+          if (!flat(x)) continue;
+          grass[i] = Math.min(maxG[i], grass[i] + rate[i] * dt);
+          sum += grass[i];
+          cnt++;
+        }
+        nextFlower -= dt;
+        if (nextFlower <= 0) {
+          nextFlower = 5 + Math.random() * 4;
+          if (flowers.length < 3)
+            flowers.push({
+              x: st.inset + 10 + Math.random() * (st.bw - 2 * st.inset - 20),
+              h: 0,
+              age: 0,
+            });
+        }
+        if (!mower && cnt && sum / cnt > MOW_AT) {
+          mower = { u: REAR * K, dir: nextDir };
+          nextDir = nextDir > 0 ? -1 : 1;
+        }
+
+        // Leikkuri
+        const m = mower as Mower | null;
+        if (m) {
+          m.u += SPEED * dt;
+          const { ox, oy } = st.pose(m.u, REAR * K, FRONT * K);
+          if (oy < 0.6) {
+            const a = ox - 27 * K;
+            const b = ox;
+            const r0 = m.dir > 0 ? a : st.bw - b;
+            const r1 = m.dir > 0 ? b : st.bw - a;
+            for (let i = Math.max(0, Math.floor(r0 / COL)); i <= Math.min(cols - 1, Math.ceil(r1 / COL)); i++) {
+              const cut = grass[i] - 0.7;
+              if (cut <= 0) continue;
+              grass[i] = 0.7;
+              const x = i * COL + COL / 2;
+              if (Math.random() < cut * 0.35 && clips.length < 160) {
+                clips.push({
+                  x,
+                  y: -2,
+                  vx: -m.dir * (15 + Math.random() * 45) + (Math.random() - 0.5) * 20,
+                  vy: -45 - Math.random() * 55,
+                  r: 0.6 + Math.random() * 0.6,
+                  col: ["#5aa845", "#3f8f3a", "#7cc456"][(Math.random() * 3) | 0],
+                  life: 1.4,
+                  rest: false,
+                });
+              }
+            }
+            for (let k = flowers.length - 1; k >= 0; k--) {
+              const fl = flowers[k];
+              if (fl.x < r0 - 1 || fl.x > r1 + 1) continue;
+              if (fl.age > 16) releaseSeeds(rect.left + fl.x, rect.top - fl.h, 12);
+              else if (fl.age > 4)
+                for (let q = 0; q < 6; q++)
+                  clips.push({
+                    x: fl.x,
+                    y: -fl.h * 0.6,
+                    vx: (Math.random() - 0.5) * 60,
+                    vy: -40 - Math.random() * 40,
+                    r: 0.8,
+                    col: "#ffd21f",
+                    life: 1.4,
+                    rest: false,
+                  });
+              flowers.splice(k, 1);
+            }
+          }
+          if (m.u - FRONT * K > st.total()) mower = null;
+        }
+
+        // Ruoho: kolme sävyä, korret huojuvat tuulessa
+        const gw = (st.bw + SIDE * 2) * dpr;
+        const gh = (UP + 2) * dpr;
+        if (gc && (gcv.width !== Math.round(gw) || gcv.height !== Math.round(gh))) {
+          gcv.width = Math.round(gw);
+          gcv.height = Math.round(gh);
+          fn = 0;
+        }
+        if (gc && fn++ % 2 === 0) {
+          gc.setTransform(dpr, 0, 0, dpr, 0, 0);
+          gc.clearRect(0, 0, st.bw + SIDE * 2, UP + 2);
+          const shades = ["#3d8a37", "#57a443", "#2e7230"];
+          gc.lineWidth = 1.2;
+          for (let s = 0; s < 3; s++) {
+            gc.strokeStyle = shades[s];
+            gc.beginPath();
+            for (let i = s; i < cols; i += 3) {
+              const g = grass[i];
+              if (g < 0.4) continue;
+              const x = SIDE + i * COL + COL / 2;
+              const sw = (Math.sin(t * 1.6 + i * 0.35) * 0.6 + wind) * g * 0.18;
+              gc.moveTo(x, UP);
+              gc.lineTo(x + sw, UP - g);
+              gc.moveTo(x + 1.4, UP);
+              gc.lineTo(x + 1.4 + sw * 0.8, UP - g * 0.75);
+            }
+            gc.stroke();
+          }
+        }
+        if (gc) lc.drawImage(gcv, 0, 0, st.bw + SIDE * 2, UP + 2);
+        // Voikukat: nuppu → keltainen kukka → haituvapallo
+        for (let k = flowers.length - 1; k >= 0; k--) {
+          const fl = flowers[k];
+          fl.age += dt;
+          fl.h = Math.min(12 + (k % 3), fl.h + dt * 5);
+          const sw = wind * 1.2 + Math.sin(t * 1.3 + fl.x) * 0.5;
+          const x = SIDE + fl.x;
+          const tx = x + sw;
+          const ty = UP - fl.h;
+          lc.strokeStyle = "#4d8f2f";
+          lc.lineWidth = 0.9;
+          lc.beginPath();
+          lc.moveTo(x, UP);
+          lc.quadraticCurveTo(x, UP - fl.h * 0.5, tx, ty);
+          lc.stroke();
+          if (fl.age < 4) {
+            lc.fillStyle = "#5c9c34";
+            lc.beginPath();
+            lc.ellipse(tx, ty, 1.3, 2, 0, 0, Math.PI * 2);
+            lc.fill();
+          } else if (fl.age < 16) {
+            const g = lc.createRadialGradient(tx, ty, 0, tx, ty, 2.9);
+            g.addColorStop(0, "#f0a000");
+            g.addColorStop(0.5, "#ffcc14");
+            g.addColorStop(1, "#ffe066");
+            lc.fillStyle = g;
+            lc.beginPath();
+            for (let p = 0; p < 12; p++) {
+              const an = (p / 12) * Math.PI * 2;
+              const rr = p % 2 ? 2.2 : 2.9;
+              lc.lineTo(tx + Math.cos(an) * rr, ty + Math.sin(an) * rr);
+            }
+            lc.closePath();
+            lc.fill();
+          } else {
+            lc.strokeStyle = "rgba(255,255,255,0.75)";
+            lc.lineWidth = 0.4;
+            lc.beginPath();
+            for (let p = 0; p < 14; p++) {
+              const an = (p / 14) * Math.PI * 2;
+              lc.moveTo(tx, ty);
+              lc.lineTo(tx + Math.cos(an) * 3.4, ty + Math.sin(an) * 3.4);
+            }
+            lc.stroke();
+            lc.fillStyle = "rgba(255,255,255,0.35)";
+            lc.beginPath();
+            lc.arc(tx, ty, 3.4, 0, Math.PI * 2);
+            lc.fill();
+            // Tuuli irrottaa haituvat lopulta itsestään
+            if (fl.age > 26) {
+              releaseSeeds(rect.left + fl.x, rect.top - fl.h, 12);
+              flowers.splice(k, 1);
+            }
+          }
+        }
+        // Leikkuri ruohon edessä
+        if (m && mower) {
+          const { ox, oy, ang } = st.pose(m.u, REAR * K, FRONT * K);
+          const fade = Math.max(0, Math.min(1, Math.min(m.u - REAR * K, st.total() - (m.u - FRONT * K)) / 16));
+          lc.save();
+          lc.globalAlpha = fade;
+          lc.translate(SIDE + (m.dir > 0 ? 0 : st.bw), UP);
+          lc.scale(m.dir, 1);
+          lc.translate(ox, oy);
+          lc.rotate(ang);
+          lc.scale(K, K);
+          drawMower(lc, m.u / (4.4 * K), t);
+          lc.restore();
+        }
+        // Silppu: lentää, laskeutuu nurmelle ja haalistuu; reunoilta putoaa alas
+        for (let i = clips.length - 1; i >= 0; i--) {
+          const c = clips[i];
+          if (!c.rest) {
+            c.vy += 380 * dt;
+            c.x += c.vx * dt;
+            c.y += c.vy * dt;
+            if (c.vy > 0 && c.y >= 0 && flat(c.x)) {
+              c.y = 0;
+              c.rest = true;
+            }
+          } else c.life -= dt;
+          if (c.life <= 0 || c.y > st.bh + DOWN) {
+            clips.splice(i, 1);
+            continue;
+          }
+          lc.globalAlpha = Math.min(1, c.life);
+          lc.fillStyle = c.col;
+          lc.fillRect(SIDE + c.x - c.r, UP + c.y - c.r * 0.5, c.r * 2, c.r);
+        }
+        lc.globalAlpha = 1;
+      }
+
+      // Haituvat (koko näytöllä)
+      ctx.strokeStyle = "rgba(255,255,255,0.7)";
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.lineWidth = 0.5;
+      for (let i = seeds.length - 1; i >= 0; i--) {
+        const s = seeds[i];
+        s.life -= dt;
+        s.vx += (wind * 14 - (s.vx - 20) * 0.3) * dt;
+        s.vy += (-6 - s.vy) * 0.4 * dt;
+        s.x += (s.vx + Math.sin(t * 2 + s.ph) * 8) * dt;
+        s.y += (s.vy + Math.cos(t * 1.7 + s.ph) * 6) * dt;
+        if (s.life <= 0 || s.x > w + 20 || s.y < -20) {
+          seeds.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.min(1, s.life / 1.5) * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x, s.y + 3);
+        for (let p = 0; p < 6; p++) {
+          const an = -Math.PI / 2 + (p - 2.5) * 0.35;
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + Math.cos(an) * 2.6, s.y + Math.sin(an) * 2.6);
+        }
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(s.x, s.y + 3.2, 0.6, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Tulikärpäset iltaisin
+      for (const f of flies) {
+        f.vx += (Math.random() - 0.5) * 0.08 * dt;
+        f.vy += (Math.random() - 0.5) * 0.08 * dt;
+        f.vx *= 0.98;
+        f.vy *= 0.98;
+        f.x = (f.x + f.vx * dt + 1) % 1;
+        f.y = Math.min(0.92, Math.max(0.45, f.y + f.vy * dt));
+        const b = Math.max(0, Math.sin(t * 1.4 + f.ph * 3)) ** 3;
+        if (b < 0.02) continue;
+        const x = f.x * w;
+        const y = f.y * h;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 7);
+        g.addColorStop(0, `rgba(230,255,140,${0.9 * b})`);
+        g.addColorStop(0.3, `rgba(200,255,90,${0.35 * b})`);
+        g.addColorStop(1, "rgba(200,255,90,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, 7, 0, 6.283);
+        ctx.fill();
+      }
+
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      st?.dispose();
+      full.dispose();
+    };
+  }, []);
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-40 h-full w-full" />;
+}

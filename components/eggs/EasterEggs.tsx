@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { currentSeason, type Season } from "@/lib/season";
+import { currentTheme, type Base, type Holiday, type Theme } from "@/lib/season";
 import { preloaderBusy } from "@/lib/preloaderState";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -10,14 +10,24 @@ import { prefersReducedMotion } from "@/lib/motion";
 const ShootingStar = dynamic(() => import("./ShootingStar"), { ssr: false });
 const Aurora = dynamic(() => import("./Aurora"), { ssr: false });
 const Snow = dynamic(() => import("./Snow"), { ssr: false });
+const Spring = dynamic(() => import("./Spring"), { ssr: false });
+const Summer = dynamic(() => import("./Summer"), { ssr: false });
+const Autumn = dynamic(() => import("./Autumn"), { ssr: false });
 const Fireworks = dynamic(() => import("./Fireworks"), { ssr: false });
 const Bats = dynamic(() => import("./Bats"), { ssr: false });
 
 const IDLE_MS = 30000;
 const WORD = "revontulet";
 
-/** Juhlapäivien hehku taivaan yläosassa (staattinen liukuväri, ei suodattimia) */
-const glow: Partial<Record<Season, string>> = {
+/** Vuodenaikojen hienovarainen hehku taivaan yläosassa (staattinen liukuväri, ei suodattimia) */
+const baseGlow: Record<Base, string> = {
+  talvi: "radial-gradient(110% 60% at 50% -10%, rgba(170,200,255,0.07), transparent 72%)",
+  kevat: "radial-gradient(110% 60% at 50% -10%, rgba(175,235,185,0.065), transparent 72%)",
+  kesa: "radial-gradient(110% 60% at 50% -10%, rgba(255,215,150,0.075), transparent 72%)",
+  syksy: "radial-gradient(110% 60% at 50% -10%, rgba(255,150,70,0.075), transparent 72%)",
+};
+/** Juhlapäivien hehku ohittaa vuodenajan hehkun */
+const glow: Partial<Record<Holiday, string>> = {
   juhannus: "radial-gradient(120% 70% at 50% -10%, rgba(255,205,150,0.13), rgba(255,190,140,0.05) 45%, transparent 75%)",
   halloween: "radial-gradient(60% 45% at 85% 0%, rgba(255,130,40,0.14), rgba(255,110,30,0.04) 50%, transparent 80%)",
   itsenaisyys: "radial-gradient(110% 60% at 50% -10%, rgba(120,165,255,0.14), rgba(200,220,255,0.05) 45%, transparent 75%)",
@@ -29,16 +39,16 @@ let nightShown = false;
 
 /** Sivuston piilotetut yllätykset: tähdenlento, revontulet, juhlapäivien teemat ja yöviesti. */
 export default function EasterEggs() {
-  const [season, setSeason] = useState<Season | null>(null);
+  const [theme, setTheme] = useState<Theme | null>(null);
   const [star, setStar] = useState(0);
   const [aurora, setAurora] = useState(false);
   const [night, setNight] = useState(false);
   const busy = useRef({ star: false, aurora: false });
 
-  // Juhlapäivän teema
+  // Vuodenaika ja juhlapäivä
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- päivämäärä luetaan vain selaimessa
-    setSeason(currentSeason());
+    setTheme(currentTheme());
   }, []);
 
   // Tähdenlento, kun kävijä on ollut 30 s koskematta sivuun
@@ -95,10 +105,21 @@ export default function EasterEggs() {
   const moving = !prefersReducedMotion();
   return (
     <>
-      {season && glow[season] && <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-40 h-[70vh]" style={{ background: glow[season] }} />}
-      {moving && season === "joulu" && <Snow />}
-      {moving && season === "uusivuosi" && <Fireworks />}
-      {moving && season === "halloween" && <Bats />}
+      {theme && (
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-x-0 top-0 z-40 h-[70vh]"
+          style={{
+            background: (theme.holiday && glow[theme.holiday]) || baseGlow[theme.base],
+          }}
+        />
+      )}
+      {moving && theme?.base === "talvi" && <Snow />}
+      {moving && theme?.base === "kevat" && <Spring />}
+      {moving && theme?.base === "kesa" && <Summer />}
+      {moving && theme?.base === "syksy" && <Autumn />}
+      {moving && theme?.holiday === "uusivuosi" && <Fireworks />}
+      {moving && theme?.holiday === "halloween" && <Bats />}
       {star > 0 && (
         <ShootingStar
           key={star}

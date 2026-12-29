@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Edges, Environment, Lightformer, Sparkles } from "@react-three/drei";
 import { preloaderBusy } from "@/lib/preloaderState";
-import { currentSeason, seasonTint } from "@/lib/season";
+import { currentTheme, themeTint } from "@/lib/season";
 import {
   AdditiveBlending,
   BufferGeometry,
@@ -379,10 +379,7 @@ function Scene({
   const spin = useRef<Group>(null);
   const age = useRef(0);
   const input = useInput();
-  const tint = useMemo(() => {
-    const sz = currentSeason();
-    return sz ? seasonTint[sz] : { gem: "#ffffff", spark: "#ffffff" };
-  }, []);
+  const tint = useMemo(() => themeTint(currentTheme()), []);
   // Sama materiaali timantille ja sen sirpaleille: särkyminen ei vaadi uusien varjostimien kääntämistä
   const mat = useMemo(
     () =>
