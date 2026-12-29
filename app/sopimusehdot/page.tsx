@@ -99,6 +99,12 @@ const blocks: LegalBlock[] = [
           kun pyyntö on saapunut arkipäivänä viimeistään klo 12. Myöhemmin saapuneet pyynnöt tehdään seuraavan arkipäivän aikana.
         </p>
         <p>
+          Muutokset tehdään ensin erilliseen esikatseluversioon, eikä julkaistu sivusto muutu ennen kuin muutos on tarkistettu.
+          Pienet muutokset, kuten aukioloaikojen, hintojen, tekstien ja kuvien päivitykset, yhtiö tarkistaa itse ja julkaisee.
+          Laajemmat muutokset, kuten uudet sivut tai ulkoasun muutokset, asiakas hyväksyy esikatselulinkin kautta ennen julkaisua.
+          Asiakas voi halutessaan pyytää minkä tahansa muutoksen nähtäväkseen ennen julkaisua.
+        </p>
+        <p>
           Muutokset sisältyvät palvelun hintaan kohtuullisen käytön puitteissa. Laajemmat kokonaisuudet, kuten uudet sivukokonaisuudet,
           sivuston täydellinen uudistus tai paketin sisällön ylittävät ominaisuudet, sovitaan erikseen. Yhtiö kertoo aina etukäteen,
           jos pyydetty muutos ei sisälly asiakkaan pakettiin.
@@ -292,8 +298,10 @@ const blocks: LegalBlock[] = [
     body: (
       <>
         <p>
-          Yhtiö pyrkii pitämään sivuston jatkuvasti saatavilla ja korjaa havaitut virheet viipymättä. Lyhyet katkokset huolto- ja
-          päivitystöiden tai palveluntarjoajien häiriöiden vuoksi ovat mahdollisia, eikä yhtiö takaa keskeytyksetöntä toimintaa.
+          Yhtiö tekee muutokset ensin erilliseen esikatseluversioon, ja ne julkaistaan oikealle sivustolle vasta tarkistuksen
+          jälkeen, joten päivitykset eivät katkaise sivuston toimintaa. Sivuston saatavuus riippuu kuitenkin myös palveluntarjoajista,
+          kuten palvelin-, nimipalvelu- ja verkkotunnuspalveluista. Yhtiö ei vastaa niiden häiriöistä eikä takaa keskeytyksetöntä
+          toimintaa, mutta seuraa sivuston toimintaa ja korjaa yhtiöstä johtuvat virheet viipymättä.
         </p>
         <p>
           Jos sivustossa on yhtiöstä johtuva virhe, asiakkaan tulee ilmoittaa siitä yhtiölle kirjallisesti viimeistään 14 päivän
