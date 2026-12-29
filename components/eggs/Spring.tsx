@@ -4,12 +4,54 @@ import { useEffect, useRef } from "react";
 import { createStage, fullCanvas, SIDE, UP } from "./barStage";
 
 /**
- * Kevät: pääskyset. Pääskyset laskeutuvat yksitellen istumaan alapalkin päälle kuin
+ * Kevät: auringonsäteet, kimaltava siitepöly ja pääskyset. Pääskyset laskeutuvat yksitellen istumaan alapalkin päälle kuin
  * sähkölangalle, nokkivat ja heilauttavat pyrstöään. Nopea vieritys tai palkin napautus pelästyttää parven
  * lentoon; linnut palaavat hetken päästä.
  */
 
 const BIRDS = 4;
+const POLLEN = 60;
+
+/** Kevätauringon säteet vasemmasta yläkulmasta: piirretään kerran pieneen kuvaan, jota venytetään (pehmeä reuna) */
+const RW = 160;
+const RH = 280;
+const BEAMS = [
+  { a: 0.62, w: 0.07, k: 1 },
+  { a: 0.8, w: 0.045, k: 0.7 },
+  { a: 0.95, w: 0.09, k: 0.9 },
+  { a: 1.12, w: 0.05, k: 0.6 },
+  { a: 1.25, w: 0.035, k: 0.5 },
+];
+function renderRays() {
+  const c = document.createElement("canvas");
+  c.width = RW;
+  c.height = RH;
+  const g = c.getContext("2d");
+  if (!g) return null;
+  const sx = -RW * 0.12;
+  const sy = -RH * 0.08;
+  const L = Math.hypot(RW, RH) * 1.1;
+  g.globalCompositeOperation = "lighter";
+  for (const b of BEAMS)
+    for (const soft of [1.9, 1.35, 1]) {
+      const gr = g.createLinearGradient(sx, sy, sx + Math.cos(b.a) * L, sy + Math.sin(b.a) * L);
+      const al = (0.07 * b.k) / soft;
+      gr.addColorStop(0, `rgba(255,238,200,${al})`);
+      gr.addColorStop(0.45, `rgba(255,236,195,${al * 0.55})`);
+      gr.addColorStop(1, "rgba(255,236,195,0)");
+      g.fillStyle = gr;
+      const hw = b.w * soft;
+      g.beginPath();
+      g.moveTo(sx, sy);
+      g.lineTo(sx + Math.cos(b.a - hw) * L, sy + Math.sin(b.a - hw) * L);
+      g.lineTo(sx + Math.cos(b.a + hw) * L, sy + Math.sin(b.a + hw) * L);
+      g.closePath();
+      g.fill();
+    }
+  return c;
+}
+
+type Mote = { x: number; y: number; vx: number; vy: number; r: number; ph: number; f: number; glow: boolean };
 /** Linnun koko */
 const K = 1.25;
 
@@ -181,7 +223,70 @@ export default function Spring() {
     const ctx = cv?.getContext("2d");
     if (!cv || !ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const full = fullCanvas(cv, ctx, dpr);
+    let motes: Mote[] = [];
+    const mkMote = (w: number, h: number): Mote => {
+      const glow = Math.random() < 0.3;
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.3) * 6,
+        vy: -2 - Math.random() * 5,
+        r: glow ? 1.1 + Math.random() * 0.9 : 0.5 + Math.random() * 0.7,
+        ph: Math.random() * 6.3,
+        f: 0.6 + Math.random() * 1.6,
+        glow,
+      };
+    };
+    const full = fullCanvas(cv, ctx, dpr, (w, h) => {
+      motes = Array.from({ length: POLLEN }, () => mkMote(w, h));
+    });
+    // Säteet omana kerroksenaan: vain läpinäkyvyys ja hidas kääntö animoidaan (näytönohjain hoitaa)
+    const raysCv = renderRays();
+    const rays = document.createElement("div");
+    let lit: Uint8ClampedArray | null = null;
+    if (raysCv) {
+      Object.assign(rays.style, {
+        position: "fixed",
+        inset: "0",
+        pointerEvents: "none",
+        zIndex: "39",
+        backgroundImage: `url(${raysCv.toDataURL()})`,
+        backgroundSize: "100% 100%",
+        transformOrigin: "-12% -8%",
+        opacity: "0",
+      });
+      rays.setAttribute("aria-hidden", "true");
+      cv.parentElement?.insertBefore(rays, cv);
+      rays.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 2500, fill: "forwards", easing: "ease-out" }).finished.then(
+        () => {
+          rays.animate(
+            [
+              { opacity: 1, transform: "rotate(0deg)" },
+              { opacity: 0.55, transform: "rotate(1.6deg)" },
+              { opacity: 1, transform: "rotate(-0.8deg)" },
+            ],
+            { duration: 14000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" },
+          );
+        },
+        () => {},
+      );
+      lit = raysCv.getContext("2d")?.getImageData(0, 0, RW, RH).data ?? null;
+    }
+    // Hehkuva siitepölyhiukkanen valmiiksi piirrettynä
+    const dot = document.createElement("canvas");
+    dot.width = dot.height = 32;
+    {
+      const d = dot.getContext("2d");
+      if (d) {
+        const g = d.createRadialGradient(16, 16, 0, 16, 16, 16);
+        g.addColorStop(0, "rgba(255,248,220,1)");
+        g.addColorStop(0.18, "rgba(255,236,180,0.85)");
+        g.addColorStop(0.45, "rgba(255,225,160,0.22)");
+        g.addColorStop(1, "rgba(255,220,150,0)");
+        d.fillStyle = g;
+        d.fillRect(0, 0, 32, 32);
+      }
+    }
     const st = createStage(dpr);
 
     const now0 = performance.now() / 1000;
@@ -261,6 +366,29 @@ export default function Spring() {
       const t = nowMs / 1000;
       const { w, h } = full.s;
       ctx.clearRect(0, 0, w, h);
+
+      // Siitepöly: leijuu hitaasti ylös ja sivuille, kimaltaa auringonsäteissä
+      for (const m of motes) {
+        m.vx += (Math.sin(t * 0.4 + m.ph) * 2.5 - m.vx) * 0.6 * dt;
+        m.x += (m.vx + Math.sin(t * m.f + m.ph) * 3) * dt;
+        m.y += (m.vy + Math.cos(t * m.f * 0.8 + m.ph) * 2.5) * dt;
+        if (m.y < -10) m.y = h + 10;
+        if (m.x < -10) m.x = w + 10;
+        if (m.x > w + 10) m.x = -10;
+        let light = 0.4;
+        if (lit) {
+          const ix = Math.min(RW - 1, Math.max(0, ((m.x / w) * RW) | 0));
+          const iy = Math.min(RH - 1, Math.max(0, ((m.y / h) * RH) | 0));
+          light += Math.min(1, lit[(iy * RW + ix) * 4 + 3] / 25);
+        }
+        const tw = 0.55 + 0.45 * Math.sin(t * m.f * 2.2 + m.ph);
+        const a = Math.min(1, light * tw);
+        if (a < 0.04) continue;
+        const s = m.r * (m.glow ? 7 : 4.5);
+        ctx.globalAlpha = a * (m.glow ? 0.95 : 0.75);
+        ctx.drawImage(dot, m.x - s / 2, m.y - s / 2, s, s);
+      }
+      ctx.globalAlpha = 1;
       const rect = st && st.bw > 80 ? st.host.getBoundingClientRect() : null;
       const onBar = !!rect && rect.width > 80 && !!st;
 
@@ -348,6 +476,7 @@ export default function Spring() {
       st?.host.removeEventListener("pointerdown", onDown);
       st?.dispose();
       full.dispose();
+      rays.remove();
     };
   }, []);
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-40 h-full w-full" />;
