@@ -10,6 +10,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 const ShootingStar = dynamic(() => import("./ShootingStar"), { ssr: false });
 const Aurora = dynamic(() => import("./Aurora"), { ssr: false });
 const Snow = dynamic(() => import("./Snow"), { ssr: false });
+const NorthernLights = dynamic(() => import("./NorthernLights"), { ssr: false });
 const Spring = dynamic(() => import("./Spring"), { ssr: false });
 const Summer = dynamic(() => import("./Summer"), { ssr: false });
 const Autumn = dynamic(() => import("./Autumn"), { ssr: false });
@@ -115,6 +116,7 @@ export default function EasterEggs() {
         />
       )}
       {moving && theme?.base === "talvi" && <Snow />}
+      {moving && theme?.base === "talvi" && <NorthernLights />}
       {moving && theme?.base === "kevat" && <Spring />}
       {moving && theme?.base === "kesa" && <Summer />}
       {moving && theme?.base === "syksy" && <Autumn />}
