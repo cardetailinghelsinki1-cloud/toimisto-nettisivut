@@ -182,8 +182,8 @@ const blocks: LegalBlock[] = [
           <li>saada antamasi tiedot koneluettavassa muodossa (siirto-oikeus)</li>
         </ul>
         <p>
-          Lähetä pyyntösi osoitteeseen <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, niin vastaamme
-          viimeistään kuukauden kuluessa. Jos katsot, että tietojasi käsitellään lainvastaisesti, voit tehdä valituksen
+          Lähetä pyyntösi osoitteeseen <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, niin käsittelemme sen
+          ilman aiheetonta viivytystä. Jos katsot, että tietojasi käsitellään lainvastaisesti, voit tehdä valituksen
           tietosuojavaltuutetun toimistolle (
           <a href="https://tietosuoja.fi" rel="noopener noreferrer" target="_blank">
             tietosuoja.fi
