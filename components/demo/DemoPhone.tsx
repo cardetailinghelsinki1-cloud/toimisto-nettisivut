@@ -96,7 +96,7 @@ function Hero({ on, lang = "fi" }: { on: boolean; lang?: "fi" | "en" }) {
     <>
       <div className="mx-[4cqw] overflow-hidden rounded-[5cqw]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/demo/vastaanotto.webp" alt="" className={`h-[66cqw] w-full object-cover transition-transform duration-[6000ms] ease-out ${on ? "scale-105" : "scale-100"}`} />
+        <img src="/demo/vastaanotto.webp" alt="" loading="lazy" decoding="async" className={`h-[66cqw] w-full object-cover transition-transform duration-[6000ms] ease-out ${on ? "scale-105" : "scale-100"}`} />
       </div>
       <div className="px-[6cqw] pt-[5cqw]">
         <p className="font-mono text-[2.4cqw] uppercase tracking-[0.16em]" style={{ color: C.muted }}>{t.tag}</p>
@@ -119,7 +119,7 @@ function Hero({ on, lang = "fi" }: { on: boolean; lang?: "fi" | "en" }) {
           ].map(([src, n, p]) => (
             <span key={src} className="block overflow-hidden rounded-[4cqw]" style={{ background: C.card, border: `1px solid ${C.line}` }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="h-[26cqw] w-full object-cover" />
+              <img src={src} alt="" loading="lazy" decoding="async" className="h-[26cqw] w-full object-cover" />
               <span className="block px-[3cqw] py-[2.6cqw]">
                 <span className="block text-[3cqw] leading-tight" style={{ color: C.ink }}>{n}</span>
                 <span className="mt-[1cqw] block font-serif text-[4.2cqw]" style={{ color: C.ink }}>{p}</span>
@@ -198,6 +198,15 @@ function ScreenEtusivu({ on }: { on: boolean }) {
 
 function Screen3d({ on }: { on: boolean }) {
   const v = useRef<HTMLVideoElement>(null);
+  // Video ladataan vasta, kun demo-osio lähestyy näkymää: se ei kilpaile sivun alun kanssa
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = v.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "150% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
   useEffect(() => {
     const el = v.current;
     if (!el) return;
@@ -217,7 +226,7 @@ function Screen3d({ on }: { on: boolean }) {
         muted
         loop
         playsInline
-        preload="auto"
+        preload={near ? "auto" : "none"}
         aria-hidden
         className="absolute inset-0 h-full w-full origin-bottom scale-[1.06] object-cover -translate-y-[4%]"
       />
@@ -245,7 +254,7 @@ function ScreenHinnasto({ on }: { on: boolean }) {
     <div className="absolute inset-0" style={{ background: C.bg }}>
       <StatusBar dark />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/demo/hoitohuone.webp" alt="" className="h-[58cqw] w-full object-cover" />
+      <img src="/demo/hoitohuone.webp" alt="" loading="lazy" decoding="async" className="h-[58cqw] w-full object-cover" />
       <div className="absolute inset-x-0 top-0 h-[58cqw] bg-gradient-to-b from-black/35 to-transparent" />
       <div className="-mt-[8cqw] relative rounded-t-[7cqw] px-[6cqw] pt-[6cqw]" style={{ background: C.bg }}>
         <p className="font-mono text-[2.4cqw] uppercase tracking-[0.16em]" style={{ color: C.muted }}>Hoidot</p>
@@ -587,7 +596,7 @@ export default function DemoPhone({ features, active, live }: { features: DemoFe
         <div className="pointer-events-none absolute inset-0 z-40 bg-[linear-gradient(115deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.04)_28%,transparent_42%)]" />
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/demo/puhelin.webp" alt="" className="pointer-events-none absolute inset-0 z-50 h-full w-full" draggable={false} />
+      <img src="/demo/puhelin.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 z-50 h-full w-full" draggable={false} />
     </div>
   );
 }

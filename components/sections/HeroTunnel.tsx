@@ -201,16 +201,7 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
   }, [showCanvas]);
   // Kuvien tarkkuus näytön leveyden mukaan (sama jako kuin esilatauksessa alla)
   const imgs = small ? images.low : images.high;
-  const preload = (
-    <>
-      {images.high.map((src) => (
-        <link key={src} rel="preload" as="image" href={src} media="(min-width: 768px)" crossOrigin="anonymous" />
-      ))}
-      {images.low.map((src) => (
-        <link key={src} rel="preload" as="image" href={src} media="(max-width: 767px)" crossOrigin="anonymous" />
-      ))}
-    </>
-  );
+  // Tunnelin kuvia ei esiladata: ne haetaan vasta, kun 3D käynnistyy, jotta ne eivät vie kaistaa otsikolta ja fonteilta
 
   // ----- Vähennetty liike: ei sukellusta, sisältö tavallisena tekstinä -----
   if (reduced) {
@@ -244,7 +235,6 @@ export default function HeroTunnel({ eyebrow, title, intro, phrases, images, sta
     // Negatiivinen alamarginaali = logon häivytyksen pituus (7 % skrollialueesta):
     // seuraava osio nousee tunnelin päälle jo häivytyksen aikana eikä väliin jää mustaa.
     <section ref={section} aria-label="Esittely" className="relative -mb-[36vh] h-[620vh] md:-mb-[43vh] md:h-[720vh]">
-      {preload}
       <div className="sticky top-0 h-dvh overflow-hidden">
         {/* Ensimmäinen näkymä: kevyt tunnelikuva samassa asennossa kuin WebGL-tunnelin ensimmäinen ruutu.
             Kuva hengittää hitaasti syvemmälle ja sen päällä kiertää valokeila, kunnes oikea 3D-tunneli liukuu esiin. */}
