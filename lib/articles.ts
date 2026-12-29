@@ -42,6 +42,98 @@ export const author = {
 
 export const articles: Article[] = [
   {
+    slug: "miten-verkkosivut-rakennetaan",
+    title: "Miten verkkosivut rakennetaan vuonna 2026 – ja miten me sen teemme",
+    excerpt:
+      "WordPress, sivustotyökalu, tekoälygeneraattori vai koodattu sivu? Vertailemme tavat nopeuden, tietoturvan, ylläpidon ja omistajuuden kannalta ja kerromme avoimesti, millä tekniikalla ja työtavalla rakennamme asiakkaidemme sivut.",
+    category: "Verkkosivut",
+    date: "2026-12-29",
+    short:
+      "Palveluyrityksen esittelysivu kannattaa rakentaa valmiiksi HTML-sivuiksi, jotka eivät vaadi kävijän puhelimelta raskasta laskentaa. Me rakennamme asiakkaidemme sivut Astro-nimisellä työkalulla, koodaamme tekoälyn avulla ja tarkistamme jokaisen muutoksen itse ennen julkaisua. Muutokset teemme puolestasi, joten sinun ei tarvitse opetella mitään järjestelmää.",
+    body: [
+      { t: "p", text: "Kun yrittäjä hankkii uudet verkkosivut, tekniikka jää yleensä tekijän päätettäväksi. Valinta vaikuttaa kuitenkin pitkään: siihen, kuinka nopeasti sivut aukeavat puhelimella, kuinka helposti ne murretaan, paljonko ylläpito maksaa ja mitä tapahtuu, jos haluat joskus vaihtaa tekijää." },
+      { t: "p", text: "Tässä artikkelissa käymme läpi yleisimmät tavat rakentaa verkkosivut, selitämme ilman jargonia, mitä niiden erot tarkoittavat käytännössä, ja kerromme avoimesti, miten me rakennamme asiakkaidemme sivut." },
+      { t: "h2", text: "Neljä tapaa rakentaa verkkosivut" },
+      {
+        t: "ul",
+        items: [
+          ["Julkaisujärjestelmä, kuten WordPress. ", "Maailman yleisin tapa. Sivu kootaan teemasta ja lisäosista, ja sisältöä muokataan hallintapaneelista. Joustava, mutta jokainen lisäosa on oma ohjelmansa, jota pitää päivittää."],
+          ["Sivustotyökalu, kuten Wix tai Squarespace. ", "Sivu kootaan valmiista palikoista selaimessa kuukausimaksulla. Nopea aloittaa itse, mutta ulkoasu ja tekniikka ovat työkalun rajaamia, eikä sivua voi siirtää muualle."],
+          ["Tekoälygeneraattori. ", "Kirjoitat ohjeen, ja palvelu tekee sivun minuuteissa. Erinomainen luonnosten tekoon, mutta kukaan ei vastaa siitä, onko lopputulos turvallinen, löydettävä ja toimiva kaikilla laitteilla."],
+          ["Koodattu sivu. ", "Tekijä rakentaa sivun ohjelmointityökaluilla juuri sinun tarpeisiisi. Vaatii osaajan, mutta lopputulos on kevyin, nopein ja vapain rajoitteista."],
+        ],
+      },
+      {
+        t: "table",
+        head: ["", "WordPress", "Wix ym.", "Tekoälyllä", "Koodattu"],
+        rows: [
+          ["Nopeus puhelimella", "Vaihtelee, lisäosat hidastavat", "Kohtalainen", "Vaihtelee", "Nopein"],
+          ["Tietoturva", "Vaatii jatkuvat päivitykset", "Palvelun vastuulla", "Kukaan ei tarkista", "Vähiten hyökkäyspintaa"],
+          ["Ulkoasun vapaus", "Teeman rajoissa", "Palikoiden rajoissa", "Vaihtelee", "Täysi"],
+          ["Ylläpito", "Säännöllistä työtä", "Kuukausimaksu", "Jää käyttäjälle", "Kevyttä"],
+          ["Siirrettävyys", "Siirrettävissä", "Ei siirrettävissä", "Vaihtelee", "Siirrettävissä"],
+        ],
+      },
+      { t: "h2", text: "Miksi valmis HTML-sivu on nopea" },
+      { t: "p", text: "Selain näyttää verkkosivun HTML-tiedostosta, joka on ikään kuin painettu esite: teksti, kuvat ja asettelu ovat valmiina. Moni nykyaikainen sivu lähettää esitteen lisäksi myös ison määrän ohjelmakoodia (JavaScriptiä), joka puhelimen täytyy ajaa ennen kuin sivu on täysin käyttövalmis. Kalliilla puhelimella sitä tuskin huomaa, mutta edullisemmalla laitteella sivu voi tuntua pari sekuntia jähmeältä: napautus ei reagoi, eikä vieritys kulje." },
+      { t: "p", text: "Esittelysivulla, jossa kerrotaan palvelut, hinnat ja yhteystiedot, raskaalle ohjelmakoodille ei ole tarvetta. Siksi kevein ratkaisu on rakentaa sivut valmiiksi HTML:ksi ja lisätä ohjelmakoodia vain kohtiin, jotka sitä oikeasti tarvitsevat, kuten yhteydenottolomakkeeseen." },
+      { t: "h3", text: "Mitä Googlen PageSpeed-mittari kertoo" },
+      { t: "p", text: "Googlen ilmainen PageSpeed Insights -työkalu antaa sivulle pisteet 0–100. Se simuloi hidasta puhelinta ja mittaa, kuinka nopeasti sisältö tulee näkyviin, pysyykö asettelu paikallaan ja kuinka kauan puhelin on latauksen aikana jumissa. Pisteet ovat hyödyllinen laatumittari, mutta niitä kannattaa tulkita oikein:" },
+      {
+        t: "ul",
+        items: [
+          ["Pisteet ovat laboratoriomittaus. ", "Ne kuvaavat hidasta testipuhelinta, eivät kävijöidesi todellista kokemusta."],
+          ["Hakusijoitukseen vaikuttavat oikeiden kävijöiden mittaukset. ", "Google käyttää sijoituksissa todellisten käyttäjien kokemaa nopeutta, ja sekin on vain yksi tekijä monien joukossa."],
+          ["Nopeus ei yksin tuo asiakkaita. ", "Se poistaa esteen. Yhteydenotot syntyvät selkeästä viestistä, luottamuksesta ja helposta seuraavasta askeleesta."],
+        ],
+      },
+      { t: "h2", text: "Tietoturva: missä riskit syntyvät" },
+      { t: "p", text: "Pienen yrityksen sivuja ei yleensä murreta kohdistetusti. Murrot tehdään automaattisilla ohjelmilla, jotka etsivät päivittämättömiä järjestelmiä ja lisäosia tuhansilta sivuilta kerrallaan. Riskit syntyvät kolmesta paikasta:" },
+      {
+        t: "ul",
+        items: [
+          ["Päivittämättömät lisäosat. ", "Jokainen julkaisujärjestelmän lisäosa on mahdollinen sisäänpääsy, jos sitä ei päivitetä."],
+          ["Hallintapaneeli ja salasanat. ", "Kirjautumissivu on aina hyökkäyskohde, ja heikot tai kierrätetyt salasanat ovat yleinen murron syy."],
+          ["Tarkistamaton koodi. ", "Tekoäly tuottaa toimivan näköistä koodia nopeasti, mutta ei itsestään huolehdi tietoturvasta. Joku osaava pitää tarkistaa lopputulos ennen julkaisua."],
+        ],
+      },
+      { t: "p", text: "Valmiiksi HTML:ksi rakennetulla sivulla ei ole tietokantaa, lisäosia eikä kävijöille näkyvää kirjautumissivua, joten murtautujalla on huomattavasti vähemmän tarttumapintaa." },
+      { t: "h2", text: "Omistajuus: kuka omistaa mitä" },
+      { t: "p", text: "Ennen sopimusta kannattaa selvittää kolme asiaa, jotka usein sekoittuvat keskenään:" },
+      {
+        t: "ol",
+        items: [
+          ["Verkkotunnus (yrityksesi.fi). ", "Tärkein omaisuus, koska asiakkaat ja Google tuntevat yrityksesi sen kautta. Sen pitää aina olla rekisteröity yrityksesi nimiin, ei tekijän."],
+          ["Sisältö. ", "Tekstit, kuvat ja logot, jotka olet toimittanut. Nämä kuuluvat sinulle."],
+          ["Itse sivusto ja sen koodi. ", "Tämä riippuu sopimuksesta. Kertahintaisessa toteutuksessa koodi siirtyy yleensä asiakkaalle, kuukausihintaisessa palvelussa se on tyypillisesti palveluntarjoajan. Kumpikaan ei ole väärin, kunhan asia on sovittu selvästi."],
+        ],
+      },
+      { t: "h2", text: "Näin me rakennamme asiakkaidemme sivut" },
+      { t: "p", text: "Palveluyrityksen sivun tehtävä on kertoa selkeästi, mitä teet, ja tehdä yhteydenotosta helppoa. Siihen ei tarvita raskasta tekniikkaa, joten olemme valinneet kevyimmän tavan, joka silti antaa täyden vapauden ulkoasuun." },
+      {
+        t: "ul",
+        items: [
+          ["Astro. ", "Rakennamme sivut Astro-nimisellä avoimen lähdekoodin työkalulla. Se tekee sivuista valmiita HTML-sivuja ja lisää ohjelmakoodia vain niihin kohtiin, jotka sitä tarvitsevat. Tavoittelemme, että sivut aukeavat nopeasti myös edullisella puhelimella."],
+          ["Oma ulkoasu, ei valmispohjaa. ", "Jokainen sivusto suunnitellaan yrityksesi mukaan. Koska koodaamme sivut itse, emme ole teeman tai palikoiden rajoissa."],
+          ["Tekoäly työkaluna, ihminen vastuussa. ", "Koodaamme Claude Code -tekoälyavustajan avulla. Se nopeuttaa työtä selvästi, ja säästö näkyy hinnassa ja aikataulussa. Suunnittelemme kuitenkin jokaisen sivun itse ja käymme jokaisen muutoksen läpi ennen kuin se julkaistaan."],
+          ["Testaus ennen julkaisua. ", "Tarkistamme sivut puhelimella, tabletilla ja tietokoneella, mittaamme nopeuden ja varmistamme, että hakukoneet ja tekoälypalvelut pystyvät lukemaan sisällön."],
+          ["Muutokset teemme puolestasi. ", "Sinun ei tarvitse opetella hallintapaneelia tai muistaa salasanoja. Kun haluat vaihtaa tekstin, kuvan tai hinnan, riittää viesti tai soitto."],
+          ["Palvelin, päivitykset ja varmuuskopiot. ", "Sivut julkaistaan maailmanlaajuisen palvelinverkon kautta, joka näyttää sivun kävijää lähimmältä palvelimelta. Hoidamme päivitykset, tietoturvan ja varmuuskopiot."],
+          ["Verkkotunnus sinun nimiisi. ", "Rekisteröimme verkkotunnuksen aina yrityksesi nimiin. Se on sinun myös silloin, jos sopimus joskus päättyy."],
+        ],
+      },
+      { t: "tip", title: "Entä jos tarvitsen enemmän kuin esittelysivun?", text: "Jos tarvitset esimerkiksi ajanvarausjärjestelmän, asiakkaiden kirjautumisen tai muun sovellusmaisen toiminnon, rakennamme sen tarvittaessa raskaammalla Next.js-tekniikalla, joka on tehty juuri sellaiseen. Valitsemme työkalun tarpeen mukaan, emme tottumuksesta." },
+      { t: "dodont", dont: "Valitset tekijän pelkän hinnan perusteella ja huomaat vasta myöhemmin, ettei verkkotunnus ole nimissäsi, lisäosat ovat päivittämättä eikä kukaan vastaa muutoksista.", doo: "Kysyt ennen sopimusta, millä tekniikalla sivut tehdään, kuka ne päivittää, kenen nimissä verkkotunnus on ja mitä tapahtuu, jos haluat lopettaa." },
+    ],
+    faq: [
+      { q: "Miksi ette käytä WordPressiä?", a: "WordPress sopii tilanteisiin, joissa asiakas haluaa muokata sivuja itse paljon tai tarvitsee laajan valikoiman valmiita toimintoja. Koska me teemme muutokset asiakkaan puolesta, hallintapaneelista ja lisäosista olisi lähinnä ylläpitotyötä ja tietoturvariskejä. Koodattu sivu on kevyempi, nopeampi ja vähemmän altis murroille." },
+      { q: "Tekeekö tekoäly sivuni?", a: "Ei yksin. Tekoäly kirjoittaa koodia nopeasti, mutta me suunnittelemme sivuston rakenteen, ulkoasun ja tekstit, ja tarkistamme jokaisen muutoksen ennen julkaisua. Tekoäly on työkalu samalla tavalla kuin kamera on kuvaajalle." },
+      { q: "Voinko päivittää sivuja itse?", a: "Palvelumme lähtökohta on, että sinun ei tarvitse. Kaikki muutokset kuuluvat pakettiin, ja ne hoituvat viestillä tai soitolla. Näin sivut pysyvät yhtenäisinä ja tekniikka kunnossa." },
+      { q: "Mitä tapahtuu sivuille, jos lopetan sopimuksen?", a: "Verkkotunnus on sinun nimissäsi ja jää sinulle, ja autamme sen siirrossa. Saat toimittamasi tekstit, kuvat ja logot takaisin. Itse sivusto on kuukausihintaisessa palvelussamme meidän tuottamamme, joten se poistetaan käytöstä sopimuksen päättyessä. Säilytämme siitä varmuuskopion 30 päivää, jos haluat vielä jatkaa." },
+      { q: "Takaako nopea sivu paremman hakusijoituksen?", a: "Ei yksin. Nopeus on yksi Googlen monista tekijöistä, ja hidas sivu voi heikentää sijoitusta ja karkottaa kävijöitä. Sijoitukseen vaikuttavat kuitenkin enemmän sisältö, sivun rakenne, Google-yritysprofiili ja se, kuinka selkeästi sivu kertoo, mitä teet ja missä." },
+    ],
+  },
+  {
     slug: "mita-verkkokumppani-tuo-palveluyritykselle",
     title: "Mitä verkkokumppani tuo palveluyritykselle – ja mitä jää saamatta ilman",
     excerpt:
