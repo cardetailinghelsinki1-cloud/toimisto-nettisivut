@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadBitmap } from "@/lib/loadBitmap";
 import { currentTheme, themeTint } from "@/lib/season";
 
 /**
@@ -37,11 +38,7 @@ export default function GemPoster({
   useEffect(() => {
     let cancelled = false;
     const start = () => {
-      const img = new Image();
-      img.src = `/media/timantti/timantti-${small ? "m" : "d"}.webp`;
-      img
-        .decode()
-        .then(() => (typeof createImageBitmap === "function" ? createImageBitmap(img).catch(() => img) : img))
+      loadBitmap(`/media/timantti/timantti-${small ? "m" : "d"}.webp`)
         .then((b) => !cancelled && setBmp(b))
         .catch(() => {});
     };

@@ -292,6 +292,34 @@ export default function Snow() {
     size();
     window.addEventListener("resize", size);
 
+    // Hiutaleet valmiiksi piirrettyinä kuvina (koko ja läpinäkyvyys porrastettuina): yksi kuvan kopiointi per hiutale
+    // on paljon kevyempi kuin ympyräpolku, täyttö ja läpinäkyvyyden vaihto joka ruudussa
+    const RS = 8;
+    const AS = 4;
+    const sprites: HTMLCanvasElement[] = [];
+    for (let ri = 0; ri < RS; ri++) {
+      const r = 1 + (ri / (RS - 1)) * 2.4;
+      for (let ai = 0; ai < AS; ai++) {
+        const a = 0.4 + (ai / (AS - 1)) * 0.45;
+        const c = document.createElement("canvas");
+        const px = Math.ceil(r * 2 * dpr) + 2;
+        c.width = c.height = px;
+        const g = c.getContext("2d");
+        if (g) {
+          g.fillStyle = `rgba(255,255,255,${a})`;
+          g.beginPath();
+          g.arc(px / 2, px / 2, r * dpr, 0, 6.283);
+          g.fill();
+        }
+        sprites.push(c);
+      }
+    }
+    const spriteFor = (f: Flake) => {
+      const ri = Math.round(((f.r - 1) / 2.4) * (RS - 1));
+      const ai = Math.round(((f.a - 0.4) / 0.45) * (AS - 1));
+      return sprites[ri * AS + ai];
+    };
+
     // --- Lumikerros alapalkin sisällä ---
     const host = document.querySelector<HTMLElement>(".tabbar");
     const layer = host ? document.createElement("canvas") : null;
@@ -500,17 +528,27 @@ export default function Snow() {
 
     let prev = performance.now();
     let raf = 0;
+    // Palkin sijainti luetaan vain vierityksen ja koon muutoksen aikana (sekä varmuuden vuoksi puolen sekunnin
+    // välein): jokainen luku pakottaa selaimen laskemaan asettelun, ja joka ruudussa se kuormitti pääsäiettä
+    let rect: DOMRect | null = null;
+    let readUntil = 0;
+    let readAt = 0;
+    const wake = () => (readUntil = performance.now() + 700);
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000);
       prev = now;
       const t = now / 1000;
       ctx.clearRect(0, 0, w, h);
       // Palkin sijainti luetaan joka ruudussa, joten laskeutuminen osuu oikeaan kohtaan vierittäessäkin
-      const rect = host && bw > 80 ? host.getBoundingClientRect() : null;
+      if (host && bw > 80 && (!rect || now < readUntil || now - readAt > 500)) {
+        rect = host.getBoundingClientRect();
+        readAt = now;
+      }
       const onBar = !!rect && rect.width > 80;
 
       // Hiutaleet
-      ctx.fillStyle = "#fff";
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.y += f.vy * dt * (0.6 + f.r * 0.25);
@@ -525,12 +563,10 @@ export default function Snow() {
           }
         }
         if (f.y > h + 5) flakes[i] = make(true);
-        ctx.globalAlpha = f.a;
-        ctx.beginPath();
-        ctx.arc(x, f.y, f.r, 0, 6.283);
-        ctx.fill();
+        const sp = spriteFor(f);
+        const d = sp.width / dpr;
+        ctx.drawImage(sp, x - d / 2, f.y - d / 2, d, d);
       }
-      ctx.globalAlpha = 1;
 
       if (lc && layer && onBar) {
         for (let k = 0; k < 4; k++) relax();
@@ -630,6 +666,8 @@ export default function Snow() {
       ro?.disconnect();
       layer?.remove();
       window.removeEventListener("resize", size);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", wake);
     };
   }, []);
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-40 h-full w-full" />;

@@ -1,5 +1,6 @@
 "use client";
 
+import { loadBitmap } from "@/lib/loadBitmap";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -78,13 +79,7 @@ export default function TunnelPoster({ variant, hidden, onSpin }: { variant: Pos
     const start = () => {
       const name = variant;
       const files = ["pohja", ...SETS[name].rings.map((_, i) => String(i))].map((k) => `/media/tunneli/${name}-${k}.webp`);
-      const list = files.map((src) => {
-        const img = new Image();
-        img.src = src;
-        return img;
-      });
-      // Bittikartaksi purku tapahtuu taustasäikeessä; vanhemmissa selaimissa käytetään kuvaa sellaisenaan
-      Promise.all(list.map((img) => img.decode().then(() => (typeof createImageBitmap === "function" ? createImageBitmap(img).catch(() => img) : img))))
+      Promise.all(files.map(loadBitmap))
         .then((ready) => {
           if (cancelled) return;
           imgs.current = ready;
