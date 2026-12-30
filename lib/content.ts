@@ -12,7 +12,7 @@ export const processSteps: Step[] = [
   {
     title: "Suunnittelu",
     duration: "2–5 päivää",
-    text: "Suunnittelemme ilmeen ja kirjoitamme tekstit. Voimme hyödyntää vanhojen sivujesi tekstejä tai kirjoittaa kaiken alusta, ja ohjeesi kulkevat aina mukana. Peak- ja Maximum-paketeissa kuvaamme lisäksi tilasi tai palvelusi paikan päällä. Pidämme sinut ajan tasalla projektin etenemisestä automaattisilla sähköpostiviesteillä.",
+    text: "Suunnittelemme ilmeen ja kirjoitamme tekstit. Voimme hyödyntää vanhojen sivujesi tekstejä tai kirjoittaa kaiken alusta, ja ohjeesi kulkevat aina mukana. Peak- ja Maximum-paketeissa kuvaamme lisäksi tilasi tai palvelusi paikan päällä. Kerromme sinulle sähköpostilla, miten projekti etenee.",
     points: ["Ilme ja ulkoasu puhelimelle ja tietokoneelle", "Tekstit, uudet tai vanhoja hyödyntäen", "Hakukoneoptimoitu sisältö", "Kuvaukset paikan päällä (Peak ja Maximum)"],
   },
   {
