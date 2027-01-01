@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 // [TÄYDENNÄ] Ehdot ovat luonnos. Tarkista ne ennen käyttöönottoa, mieluiten juristin kanssa.
-const updated = "29.12.2026";
+const updated = "1.1.2027";
 
 const blocks: LegalBlock[] = [
   {
