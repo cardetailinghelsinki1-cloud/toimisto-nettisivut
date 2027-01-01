@@ -247,6 +247,7 @@ const blocks: LegalBlock[] = [
           Yhtiö säilyttää sivustosta varmuuskopion 30 päivän ajan sopimuksen päättymisestä. Jos asiakas jatkaa sopimusta tänä aikana,
           sivusto palautetaan käyttöön ilman uutta suunnittelua. Tämän jälkeen sivusto ja sen varmuuskopiot poistetaan.
         </p>
+        <p>Sivustosta kerättyjen tietojen ja raporttien säilyttämisestä sopimuksen päätyttyä sovitaan kohdassa 12.</p>
       </>
     ),
   },
@@ -259,6 +260,7 @@ const blocks: LegalBlock[] = [
           <li>yhtiölle annetut tiedot palveluista, hinnoista ja yrityksestä ovat oikeita ja ajantasaisia</li>
           <li>asiakkaan toimittamien tai asiakkaan nykyisiltä sivuilta käytettävien tekstien, kuvien, logojen ja muiden aineistojen käyttöoikeudet ovat kunnossa</li>
           <li>sivuston sisältö ja asiakkaan liiketoiminta ovat lain ja hyvän tavan mukaisia</li>
+          <li>asiakkaan oma henkilötietojen käsittely on lainmukaista ja sivuston tietosuojaseloste vastaa sitä (kohta 15)</li>
           <li>asiakkaalla on nimetty yhteyshenkilö, joka voi hyväksyä sivuston ja vastata yhtiön kysymyksiin</li>
         </ul>
       </>
@@ -292,11 +294,60 @@ const blocks: LegalBlock[] = [
     title: "Kolmannen osapuolen palvelut",
     body: (
       <p>
-        Sivustolla voidaan käyttää kolmannen osapuolen palveluja, kuten ajanvaraus- ja arvostelupalveluja sekä Peak- ja Maximum-paketeissa kävijätietojen analytiikkaa.
+        Sivustolla voidaan käyttää kolmannen osapuolen palveluja, kuten ajanvaraus- ja arvostelupalveluja sekä kävijätietojen analytiikkaa (kohta 12).
         Näihin palveluihin sovelletaan myös niiden tarjoajien omia ehtoja. Yhtiö ottaa sovitut palvelut käyttöön ja huolehtii niiden
         toimivuudesta sivustolla, mutta ei vastaa kolmansien osapuolten palveluiden katkoksista, muutoksista tai hinnoittelun
         muutoksista. Jos jokin palvelu lakkaa tai muuttuu olennaisesti, yhtiö ehdottaa asiakkaalle korvaavaa ratkaisua.
       </p>
+    ),
+  },
+  {
+    title: "Sivuston tiedot ja raportointi",
+    body: (
+      <>
+        <p>
+          Yhtiöllä on sopimuksen voimassaoloaikana oikeus kerätä, nähdä ja käsitellä asiakkaan sivustoa koskevia tietoja palvelun
+          toteuttamista, ylläpitoa, raportointia ja sivuston kehittämistä varten. Tietoja kerätään kaikissa paketeissa. Raportit
+          sisältyvät Peak- ja Maximum-paketteihin.
+        </p>
+        <p>Näitä tietoja ovat:</p>
+        <ul>
+          <li>kävijätiedot: käyntien ja sivulatausten määrät, katsotut sivut sekä kävijöiden lähteet, maat ja laitteet</li>
+          <li>
+            yhteydenotot: puhelinnumeron, sähköpostiosoitteen sekä yhteydenotto- ja ajanvarauspainikkeiden painallukset ja
+            lomakkeiden aloitusten, lähetysten ja perille menneiden viestien määrät
+          </li>
+          <li>näkyvyys: hakusanat, sijainnit, näyttökerrat ja klikkaukset hakukoneissa sekä näkyvyys tekoälyhauissa</li>
+          <li>tekniset tiedot: sivuston nopeus, käytettävyys, virheet, lokitiedot ja hakukoneiden ilmoitukset</li>
+          <li>julkiset tiedot: asiakkaan Google-yritysprofiilin tiedot sekä arvostelujen määrä ja keskiarvo</li>
+        </ul>
+        <p>
+          Asiakas antaa yhtiölle tähän tarvittavat käyttöoikeudet, kuten pääsyn Google Search Consoleen ja Bing Webmaster Toolsiin,
+          tai luvan ottaa ne käyttöön asiakkaan sivustolle. Jos käyttöoikeus puuttuu, kyseiset tiedot jäävät pois raportista.
+        </p>
+        <p>
+          Kävijätiedot kerätään ensisijaisesti ilman evästeitä ja koostettuina lukuina, joista yksittäistä kävijää ei tunnisteta. Jos
+          sivustolla käytetään palvelua, joka vaatii kävijän suostumuksen, se otetaan käyttöön vasta, kun suostumus pyydetään.
+          Henkilötietojen käsittelystä sovitaan kohdassa 15.
+        </p>
+        <p>
+          Tiedot ovat luottamuksellisia. Niitä ei luovuteta ulkopuolisille muille kuin palvelun tuottamiseen käytettäville
+          palveluntarjoajille, kuten hosting-, analytiikka- ja sähköpostipalveluille sekä raporttien laatimisessa käytettäville
+          tekoälytyökaluille. Yhtiö käyttää asiakkaan lukuja omassa markkinoinnissaan vain asiakkaan luvalla.
+        </p>
+        <p>
+          Luvut perustuvat kolmansien osapuolten mittauksiin ja ovat suuntaa antavia. Yhtiö ei takaa tiettyä kävijämäärää, sijaintia
+          hakutuloksissa, näkyvyyttä tekoälyhauissa tai yhteydenottojen määrää.
+        </p>
+        <p>
+          Tietojen kerääminen päättyy, kun sopimus päättyy. Asiakas saa pitää saamansa raportit ja voi pyytää ne PDF-tiedostoina 30
+          päivän kuluessa sopimuksen päättymisestä. Tämän jälkeen yhtiö sulkee asiakkaan raporttisivun ja poistaa sivuston
+          kävijätiedot hallinnoimistaan palveluista. Palveluntarjoajien omat varmuuskopiot poistuvat niiden omien säilytysaikojen
+          mukaisesti. Yhtiö säilyttää laatimansa raportit enintään 12 kuukautta sopimuksen päättymisestä mahdollisten kysymysten
+          varalta. Yhtiö luopuu asiakkaan palveluihin saamistaan käyttöoikeuksista. Jos yhtiö on avannut seurannan asiakkaan
+          sivustolle omalla tilillään, asiakas saa siihen pyynnöstä omistajan oikeudet, jos palvelu sallii sen.
+        </p>
+      </>
     ),
   },
   {
@@ -331,12 +382,27 @@ const blocks: LegalBlock[] = [
   {
     title: "Luottamuksellisuus ja tietosuoja",
     body: (
-      <p>
-        Osapuolet sitoutuvat pitämään luottamuksellisina toistensa liikesalaisuudet ja muut luottamukselliset tiedot. Yhtiö käsittelee
-        henkilötietoja tietosuojalainsäädännön mukaisesti. Lisätietoja on <Link href="/tietosuoja">tietosuojaselosteessa</Link>.
-        Jos yhtiö käsittelee asiakkaan lukuun tämän asiakkaiden henkilötietoja, esimerkiksi sivuston lomakkeiden kautta, osapuolet
-        sopivat tarvittaessa erillisestä henkilötietojen käsittelysopimuksesta.
-      </p>
+      <>
+        <p>
+          Osapuolet sitoutuvat pitämään luottamuksellisina toistensa liikesalaisuudet ja muut luottamukselliset tiedot. Yhtiö käsittelee
+          henkilötietoja tietosuojalainsäädännön mukaisesti. Lisätietoja yhtiön omasta käsittelystä on{" "}
+          <Link href="/tietosuoja">tietosuojaselosteessa</Link>.
+        </p>
+        <p>
+          Asiakas on sivustonsa kautta kerättävien henkilötietojen rekisterinpitäjä, ja yhtiö käsittelee niitä asiakkaan lukuun
+          esimerkiksi silloin, kun sivuston lomakkeella lähetetty viesti välitetään asiakkaalle. Käsittelystä sovitaan
+          henkilötietojen käsittelysopimuksessa, jonka osapuolet hyväksyvät tilausvahvistuksen yhteydessä ja joka on osa
+          sopimusta. Jos se on ristiriidassa näiden ehtojen tai tilausvahvistuksen kanssa, henkilötietojen käsittelyyn sovelletaan
+          käsittelysopimusta.
+        </p>
+        <p>
+          Yhtiö laatii asiakkaan sivustolle tietosuojaselosteen luonnoksen, joka kuvaa sivuston lomakkeet, kävijätietojen
+          analytiikan ja muut sivustolla käytettävät palvelut. Asiakas täydentää siihen muun henkilötietojen käsittelynsä, tarkistaa
+          selosteen ja hyväksyy sen ennen sivuston julkaisua. Yhtiö ehdottaa selosteeseen päivitystä, kun sen tekemä muutos
+          sivustolla vaikuttaa henkilötietojen käsittelyyn. Asiakas vastaa rekisterinpitäjänä selosteen sisällöstä ja ilmoittaa
+          yhtiölle, jos sen oma käsittely muuttuu. Evästeilmoitus sisältyy Peak- ja Maximum-paketteihin.
+        </p>
+      </>
     ),
   },
   {
