@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/tietosuoja",
 });
 
-const updated = "29.12.2026";
+const updated = "1.1.2027";
 
 const blocks: LegalBlock[] = [
   {
