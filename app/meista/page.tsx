@@ -44,7 +44,6 @@ export default function Page() {
         intro="Olemme helsinkiläinen verkkosivutoimisto. Teemme palveluyritysten verkkosivuista toimivan kasvukanavan – ja hoidamme ne puolestasi, koska tiedämme, ettei kiireisen yrittäjän päivässä ole siihen ylimääräisiä tunteja."
         meta={[
           ["Kotipaikka", "Helsinki"],
-          ["Tiimisi", "2–3 henkeä"],
         ]}
       />
       {/* Avaruusmatka kuten muilla sivuilla: tähtipöly, kulkijat ja koneella timanttimatka osioiden takana.
