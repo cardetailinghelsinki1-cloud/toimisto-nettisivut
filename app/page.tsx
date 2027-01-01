@@ -1,3 +1,5 @@
+import JsonLd from "@/components/ui/JsonLd";
+import { site } from "@/lib/site";
 import Faq from "@/components/sections/Faq";
 import HeroTunnel from "@/components/sections/HeroTunnel";
 import ServicesGrid from "@/components/sections/ServicesGrid";
@@ -59,6 +61,18 @@ const heroStats = stats.map((s) => ({ value: `${s.prefix ?? ""}${s.value}${s.suf
 export default function Home() {
   return (
     <>
+      {/* Sivuston nimi Googlen hakutuloksiin (vain etusivulle) */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${site.url}/#sivusto`,
+          name: site.name,
+          url: `${site.url}/`,
+          inLanguage: "fi",
+          publisher: { "@id": `${site.url}/#yritys` },
+        }}
+      />
       <HeroTunnel
         eyebrow="Verkkokumppani palveluyrityksille — ilman aloitusmaksua"
         title={
