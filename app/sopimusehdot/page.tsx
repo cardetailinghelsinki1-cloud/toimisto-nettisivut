@@ -332,8 +332,8 @@ const blocks: LegalBlock[] = [
         </p>
         <p>
           Tiedot ovat luottamuksellisia. Niitä ei luovuteta ulkopuolisille muille kuin palvelun tuottamiseen käytettäville
-          palveluntarjoajille, kuten hosting-, analytiikka- ja sähköpostipalveluille sekä raporttien laatimisessa käytettäville
-          tekoälytyökaluille. Yhtiö käyttää asiakkaan lukuja omassa markkinoinnissaan vain asiakkaan luvalla.
+          palveluntarjoajille, kuten hosting-, analytiikka- ja sähköpostipalveluille sekä sivuston rakentamisessa,
+          ylläpidossa ja raporttien laatimisessa käytettäville tekoälytyökaluille, kuten Anthropicin Claudelle. Yhtiö käyttää asiakkaan lukuja omassa markkinoinnissaan vain asiakkaan luvalla.
         </p>
         <p>
           Luvut perustuvat kolmansien osapuolten mittauksiin ja ovat suuntaa antavia. Yhtiö ei takaa tiettyä kävijämäärää, sijaintia

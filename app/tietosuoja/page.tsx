@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/tietosuoja",
 });
 
-const updated = "29.12.2026";
+const updated = "1.1.2027";
 
 const blocks: LegalBlock[] = [
   {
@@ -103,8 +103,8 @@ const blocks: LegalBlock[] = [
     body: (
       <>
         <p>
-          Emme luovuta tietoja kolmansille osapuolille muuten kuin palveluntarjoajille, jotka käsittelevät tietoja puolestamme ja
-          lukuunmme:
+          Emme luovuta tietoja kolmansille osapuolille muuten kuin tässä kohdassa kerrotulla tavalla. Nämä palveluntarjoajat
+          käsittelevät tietoja puolestamme ja lukuunmme:
         </p>
         <ul>
           <li>Vercel Inc. – verkkosivuston ylläpito (hosting), evästeetön kävijäanalytiikka ja nopeusmittaus</li>
@@ -112,6 +112,15 @@ const blocks: LegalBlock[] = [
           <li>Google (Google Workspace) – yrityksemme sähköpostipalvelu, jossa lomakeviestit ja sähköpostit vastaanotetaan</li>
           <li>laskutus- ja kirjanpitopalvelujen tarjoajat – asiakkaiden laskutus ja kirjanpito</li>
         </ul>
+        <p>
+          Käytämme työssämme Anthropicin Claude-tekoälytyökalua esimerkiksi viestien ja tarjousten laatimiseen sekä sivustojen
+          rakentamiseen ja ylläpitoon. Sille voi päätyä yhteystietojasi ja viestiesi sisältöä. ETA-alueella palvelun tarjoaa Anthropic
+          Ireland, Limited, joka käsittelee tietoja omien ehtojensa ja{" "}
+          <a href="https://www.anthropic.com/legal/privacy" rel="noopener noreferrer" target="_blank">
+            tietosuojakäytäntönsä
+          </a>{" "}
+          mukaisesti ja siirtää niitä myös Yhdysvaltoihin.
+        </p>
         <p>Lisäksi voimme luovuttaa tietoja viranomaisille, kun laki sitä edellyttää.</p>
         <p>
           Osa palveluntarjoajista sijaitsee Yhdysvalloissa. Tällöin siirrot perustuvat EU:n ja Yhdysvaltojen väliseen
