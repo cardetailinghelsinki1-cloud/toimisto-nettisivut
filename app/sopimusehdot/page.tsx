@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 // [TÄYDENNÄ] Ehdot ovat luonnos. Tarkista ne ennen käyttöönottoa, mieluiten juristin kanssa.
-const updated = "1.1.2027";
+const updated = "2.1.2027";
 
 const blocks: LegalBlock[] = [
   {
@@ -76,6 +76,11 @@ const blocks: LegalBlock[] = [
           Yhtiö esittelee sivuston asiakkaalle ennen julkaisua, ja sivustoa muokataan asiakkaan palautteen perusteella ilman
           rajattua määrää palautekierroksia. Sivusto julkaistaan vasta, kun asiakas on hyväksynyt sen sisällön. Jos asiakas ei vastaa
           30 päivän kuluessa sivuston esittelystä, osapuolet sopivat jatkosta erikseen.
+        </p>
+        <p>
+          Yhtiö laatii asiakkaan sivustolle ehdotuksen sopimusehdoista, jos sivustolle tulee sellaiset. Asiakas tarkistaa ehdot,
+          varmistaa niiden paikkansapitävyyden ja hyväksyy ne ennen julkaisua. Asiakas vastaa ehtojen sisällöstä.
+          Tietosuojaselosteesta sovitaan kohdassa 15.
         </p>
       </>
     ),
